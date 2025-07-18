@@ -10,6 +10,6 @@ public abstract class AView : MonoBehaviour
 
     public virtual void DoShow(object args)
     {
-        gameObject.SetActive(true);
+        gameObject.SetActive(true); 
     }
 }
