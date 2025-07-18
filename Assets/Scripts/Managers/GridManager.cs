@@ -87,11 +87,13 @@ public class GridManager : MonoBehaviour
                             ver_end = piece_ver_start
                         });
 
-                        /*if (willBeRemovedNode == currentNode)
+
+                        if (willBeRemovedNode == currentNode)
                         {
                             list.Remove(willBeRemovedNode);
-                            currentNode = newNode;
-                        }*/
+                        }
+
+                        currentNode = newNode;
 
                         LinkedListNode<Sizes> prevNode = currentNode.Previous;
                         if (RemoveIncludingNodes(newNode, list.First) && currentNode != list.First) currentNode = prevNode;
@@ -108,11 +110,12 @@ public class GridManager : MonoBehaviour
                             ver_end = currentVal.ver_end
                         });
 
-                        /*if (willBeRemovedNode == currentNode)
+                        if (willBeRemovedNode == currentNode)
                         {
                             list.Remove(willBeRemovedNode);
-                            currentNode = newNode;
-                        }*/
+                        }
+                        currentNode = newNode;
+
                         LinkedListNode<Sizes> prevNode = currentNode.Previous;
                         Debug.Log(currentNode.Value.hor_start);
                         if (RemoveIncludingNodes(newNode, list.First) && currentNode != list.First) currentNode = prevNode;
@@ -131,11 +134,12 @@ public class GridManager : MonoBehaviour
                             ver_end = currentVal.ver_end
                         });
 
-                        /*if (willBeRemovedNode == currentNode)
+                        if (willBeRemovedNode == currentNode)
                         {
                             list.Remove(willBeRemovedNode);
-                            currentNode = newNode;
-                        }*/
+                        }
+                        currentNode = newNode;
+
                         LinkedListNode<Sizes> prevNode = currentNode.Previous;
                         if (RemoveIncludingNodes(newNode, list.First) && currentNode != list.First) currentNode = prevNode;
                     }
@@ -151,11 +155,12 @@ public class GridManager : MonoBehaviour
                             ver_end = currentVal.ver_end
                         });
 
-                        /*if (willBeRemovedNode == currentNode)
+                        if (willBeRemovedNode == currentNode)
                         {
                             list.Remove(willBeRemovedNode);
-                            currentNode = newNode;
-                        }*/
+                        }
+                        currentNode = newNode;
+
                         LinkedListNode<Sizes> prevNode = currentNode.Previous;
                         if (RemoveIncludingNodes(newNode, list.First) && currentNode != list.First) currentNode = prevNode;
                     }
