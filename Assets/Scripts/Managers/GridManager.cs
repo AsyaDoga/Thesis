@@ -1,177 +1,144 @@
+using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class GridManager : MonoBehaviour
 {
-    private LinkedList<Sizes> list;
+    private LinkedList<Sizes> availableAreas;
     private int grid_length = 10;
     private int grid_width = 10;
 
+    private ArrayList pieces;
+
     public void Start()
     {
-        UpdateTheList(2,4,5,7);
+        UpdateTheAvailableAreas(new Sizes(2,4,5,7));
         PrintList();
-        //UpdateTheList(7,9, 6, 8);
-        UpdateTheList(1, 2, 1, 2);
+        //UpdateTheAvailableAreas(new Sizes(7,9, 6, 8));
+        UpdateTheAvailableAreas(new Sizes(0, 1, 0, 1));
         PrintList();
     }
-    private void UpdateTheList(int piece_hor_start, int piece_hor_end, int piece_ver_start, int piece_ver_end)
+
+    public void Initialize()
     {
-        if (list == null)
-            list = new LinkedList<Sizes>();
-
-        if (list.Count == 0)
-        {
-            // REGION A
-            if (piece_ver_start > 0)
-            list.AddLast(new Sizes() { 
-                hor_start = 0,
-                hor_end = grid_width,
-                ver_start = 0,
-                ver_end = piece_ver_start
-            });
-            // REGION B
-            if (piece_hor_start > 0)
-            list.AddLast(new Sizes()
-            {
-                hor_start = 0,
-                hor_end = piece_hor_start,
-                ver_start = 0,
-                ver_end = grid_length
-            });
-            // REGION C
-            if (piece_ver_end < grid_length)
-            list.AddLast(new Sizes()
-            {
-                hor_start = 0,
-                hor_end = grid_width,
-                ver_start = piece_ver_end,
-                ver_end = grid_length
-            });
-            // REGION D
-            if (piece_hor_end < grid_width)
-            list.AddLast(new Sizes()
-            {
-                hor_start = piece_hor_end,
-                hor_end = grid_width,
-                ver_start = 0,
-                ver_end = grid_length
-            });
-        }
-        else
-        {
-            LinkedListNode<Sizes> currentNode = list.First;
-            int i = 0;
-            while (currentNode != null)
-            {
-
-                Sizes currentVal = currentNode.Value;
-                if (AreOverlapping(currentVal, new Sizes() {hor_start = piece_hor_start, hor_end = piece_hor_end, ver_start = piece_ver_start, ver_end = piece_ver_end}))
-                {
-                    LinkedListNode<Sizes> willBeRemovedNode = currentNode;
-
-                    Debug.Log("overlapping " + i);
-
-                    LinkedListNode<Sizes> newNode = null;
-
-                    // REGION A
-                    if (piece_ver_start > currentVal.ver_start)
-                    {
-                        newNode = list.AddAfter(currentNode, new Sizes()
-                        {
-                            hor_start = currentVal.hor_start,
-                            hor_end = currentVal.hor_end,
-                            ver_start = currentVal.ver_start,
-                            ver_end = piece_ver_start
-                        });
-
-
-                        if (willBeRemovedNode == currentNode)
-                        {
-                            list.Remove(willBeRemovedNode);
-                        }
-
-                        currentNode = newNode;
-
-                        LinkedListNode<Sizes> prevNode = currentNode.Previous;
-                        if (RemoveIncludingNodes(newNode, list.First) && currentNode != list.First) currentNode = prevNode;
-                    }
-
-                    // REGION B
-                    if (piece_hor_start > currentVal.hor_start)
-                    {
-                        newNode = list.AddAfter(currentNode, new Sizes()
-                        {
-                            hor_start = currentVal.hor_start,
-                            hor_end = piece_hor_start,
-                            ver_start = currentVal.ver_start,
-                            ver_end = currentVal.ver_end
-                        });
-
-                        if (willBeRemovedNode == currentNode)
-                        {
-                            list.Remove(willBeRemovedNode);
-                        }
-                        currentNode = newNode;
-
-                        LinkedListNode<Sizes> prevNode = currentNode.Previous;
-                        Debug.Log(currentNode.Value.hor_start);
-                        if (RemoveIncludingNodes(newNode, list.First) && currentNode != list.First) currentNode = prevNode;
-                        Debug.Log(currentNode.Value.hor_start);
-
-                    }
-
-                    // REGION C
-                    if (piece_ver_end < currentVal.ver_end)
-                    {
-                        newNode = list.AddAfter(currentNode, new Sizes()
-                        {
-                            hor_start = currentVal.hor_start,
-                            hor_end = currentVal.hor_end,
-                            ver_start = piece_ver_end,
-                            ver_end = currentVal.ver_end
-                        });
-
-                        if (willBeRemovedNode == currentNode)
-                        {
-                            list.Remove(willBeRemovedNode);
-                        }
-                        currentNode = newNode;
-
-                        LinkedListNode<Sizes> prevNode = currentNode.Previous;
-                        if (RemoveIncludingNodes(newNode, list.First) && currentNode != list.First) currentNode = prevNode;
-                    }
-
-                    // REGION D
-                    if (piece_hor_end < currentVal.hor_end)
-                    {
-                        newNode = list.AddAfter(currentNode, new Sizes()
-                        {
-                            hor_start = piece_hor_end,
-                            hor_end = currentVal.hor_end,
-                            ver_start = currentVal.ver_start,
-                            ver_end = currentVal.ver_end
-                        });
-
-                        if (willBeRemovedNode == currentNode)
-                        {
-                            list.Remove(willBeRemovedNode);
-                        }
-                        currentNode = newNode;
-
-                        LinkedListNode<Sizes> prevNode = currentNode.Previous;
-                        if (RemoveIncludingNodes(newNode, list.First) && currentNode != list.First) currentNode = prevNode;
-                    }
-                }
-                
-                currentNode = currentNode.Next;
-                i++;
-            }
-        }
     }
 
+    private void ChooseNewPiece()
+    {
+
+    }
+
+    private void AddNewPiece(Sizes newPiece)
+    {
+        if (pieces == null)
+            pieces = new ArrayList();
+
+        pieces.Add(newPiece);
+    }
+
+    private void UpdateTheAvailableAreas(Sizes pieceSizes)
+    {
+        if (availableAreas == null)
+        {
+            availableAreas = new LinkedList<Sizes>();
+            availableAreas.AddLast(new Sizes()
+            {
+                hor_start = 0,
+                hor_end = grid_width,
+                ver_start = 0,
+                ver_end = grid_length
+            });
+        }
+
+        LinkedListNode<Sizes> currentNode = availableAreas.First;
+        int i = 0;
+        while (currentNode != null)
+        {
+            Sizes currentVal = currentNode.Value;
+            if (AreOverlapping(currentVal, pieceSizes))
+            {
+                LinkedListNode<Sizes> willBeRemovedNode = currentNode;
+
+                Debug.Log("overlapping " + i);
+
+                LinkedListNode<Sizes> newNode = null;
+
+                // REGION A
+                if (pieceSizes.ver_start > currentVal.ver_start)
+                {
+                    newNode = availableAreas.AddAfter(currentNode, new Sizes()
+                    {
+                        hor_start = currentVal.hor_start,
+                        hor_end = currentVal.hor_end,
+                        ver_start = currentVal.ver_start,
+                        ver_end = pieceSizes.ver_start
+                    });
+
+                    currentNode = UpdateCurrentNode(currentNode, newNode, willBeRemovedNode);
+                }
+
+                // REGION B
+                if (pieceSizes.hor_start > currentVal.hor_start)
+                {
+                    newNode = availableAreas.AddAfter(currentNode, new Sizes()
+                    {
+                        hor_start = currentVal.hor_start,
+                        hor_end = pieceSizes.hor_start,
+                        ver_start = currentVal.ver_start,
+                        ver_end = currentVal.ver_end
+                    });
+
+                    currentNode = UpdateCurrentNode(currentNode, newNode, willBeRemovedNode);
+                }
+
+                // REGION C
+                if (pieceSizes.ver_end < currentVal.ver_end)
+                {
+                    newNode = availableAreas.AddAfter(currentNode, new Sizes()
+                    {
+                        hor_start = currentVal.hor_start,
+                        hor_end = currentVal.hor_end,
+                        ver_start = pieceSizes.ver_end,
+                        ver_end = currentVal.ver_end
+                    });
+
+                    currentNode = UpdateCurrentNode(currentNode, newNode, willBeRemovedNode);
+                }
+
+                // REGION D
+                if (pieceSizes.hor_end < currentVal.hor_end)
+                {
+                    newNode = availableAreas.AddAfter(currentNode, new Sizes()
+                    {
+                        hor_start = pieceSizes.hor_end,
+                        hor_end = currentVal.hor_end,
+                        ver_start = currentVal.ver_start,
+                        ver_end = currentVal.ver_end
+                    });
+
+                    currentNode = UpdateCurrentNode(currentNode, newNode, willBeRemovedNode);
+                }
+            }
+                
+            currentNode = currentNode.Next;
+            i++;
+        }    
+    }
+
+    private LinkedListNode<Sizes> UpdateCurrentNode(LinkedListNode<Sizes> currentNode, LinkedListNode<Sizes> newNode, LinkedListNode<Sizes> willBeRemovedNode)
+    {
+        if (willBeRemovedNode == currentNode)
+        {
+            availableAreas.Remove(willBeRemovedNode);
+        }
+
+        currentNode = newNode;
+
+        LinkedListNode<Sizes> prevNode = currentNode.Previous;
+        if (RemoveIncludingNodes(newNode, availableAreas.First) && currentNode != availableAreas.First) currentNode = prevNode;
+
+        return currentNode;
+    }
     private bool RemoveIncludingNodes(LinkedListNode<Sizes> newNode, LinkedListNode<Sizes> iteratorNode)
     {
         while (iteratorNode != newNode)
@@ -184,19 +151,15 @@ public class GridManager : MonoBehaviour
             if (iterVal.hor_start <= newVal.hor_start && iterVal.hor_end >= newVal.hor_end
                 && iterVal.ver_start <= newVal.ver_start && iterVal.ver_end >= newVal.ver_end)
             {
-                Debug.Log("AA");
-                
-                list.Remove(newNode);
+                availableAreas.Remove(newNode);
                 return true;
             }
             else if (newVal.hor_start <= iterVal.hor_start && newVal.hor_end >= iterVal.hor_end
                 && newVal.ver_start <= iterVal.ver_start && newVal.ver_end >= iterVal.ver_end)
             {
-                Debug.Log("BB");
-
                 LinkedListNode<Sizes> temp = iteratorNode;
                 iteratorNode = iteratorNode.Next;
-                list.Remove(temp);
+                availableAreas.Remove(temp);
             }
             else
                 iteratorNode = iteratorNode.Next;
@@ -217,7 +180,7 @@ public class GridManager : MonoBehaviour
     private void PrintList()
     {
         Debug.Log("List -----");
-        LinkedListNode<Sizes> currentNode = list.First;
+        LinkedListNode<Sizes> currentNode = availableAreas.First;
         while (currentNode != null)
         {
             Sizes sizes = currentNode.Value;
@@ -233,6 +196,15 @@ public class GridManager : MonoBehaviour
         public int hor_end;
         public int ver_start;
         public int ver_end;
+
+        public Sizes(int hor_start, int hor_end, int ver_start, int ver_end)
+        {
+            this.hor_start = hor_start;
+            this.hor_end = hor_end;
+            this.ver_start = ver_start;
+            this.ver_end = ver_end;
+        }
+
     }
 }
 
