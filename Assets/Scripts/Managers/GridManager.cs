@@ -1,12 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System.Linq;
 
 public class GridManager : MonoBehaviour
 {
-    private LinkedList<Sizes> availableAreas;
-    private int grid_length = 10;
-    private int grid_width = 10;
+    private LinkedList<Sizes> availableAreasList;
+    private Sizes[] availableAreas;
+    private int grid_length = 100;
+    private int grid_width = 100;
 
     private ArrayList pieces;
 
@@ -19,13 +21,52 @@ public class GridManager : MonoBehaviour
         PrintList();
     }
 
-    public void Initialize()
-    {
-    }
 
     private void ChooseNewPiece()
     {
+        bool aPieceFound = false;
+        int randomWidth = Random.Range(2, 8);
+        int randomLength = Random.Range(2, 8);
 
+        ArrayList leftPieces = new ArrayList();
+        for (int i = 0; i < availableAreas.Length; i++) leftPieces.Add(i);
+       
+        int maxWidth = int.MaxValue;
+        int maxLength = int.MaxValue;
+
+        int randomIndex = Random.Range(0, leftPieces.Count);
+        leftPieces.Remove(randomIndex);
+
+        while (!aPieceFound)
+        {
+            Sizes availableArea = availableAreas[randomIndex];
+            if (availableArea.hor_end - availableArea.hor_start >= randomWidth &&
+                availableArea.ver_end - availableArea.ver_start >= randomLength)
+            {
+                int hor_start = Random.Range(availableArea.hor_start, availableArea.hor_end - randomWidth);
+                int ver_start = Random.Range(availableArea.ver_start, availableArea.ver_end - randomLength);
+                AddNewPiece(new Sizes(hor_start, hor_start + randomWidth, ver_start, ver_start + randomLength));
+                aPieceFound = true; 
+            }
+            else
+            {
+                if (leftPieces.Count <= 0)
+                {
+                    randomWidth = Random.Range(2, maxWidth);
+                    randomLength = Random.Range(2, maxLength);
+
+                    availableAreas = availableAreasList.ToArray();
+                }
+                else
+                {
+                    maxWidth = Mathf.Min(maxWidth, availableArea.hor_end - availableArea.hor_start);
+                    maxLength = Mathf.Min(maxLength, availableArea.ver_end - availableArea.ver_start);
+
+                    randomIndex = Random.Range(0, leftPieces.Count);
+                    leftPieces.Remove(randomIndex);
+                }
+            }
+        }
     }
 
     private void AddNewPiece(Sizes newPiece)
@@ -38,10 +79,10 @@ public class GridManager : MonoBehaviour
 
     private void UpdateTheAvailableAreas(Sizes pieceSizes)
     {
-        if (availableAreas == null)
+        if (availableAreasList == null)
         {
-            availableAreas = new LinkedList<Sizes>();
-            availableAreas.AddLast(new Sizes()
+            availableAreasList = new LinkedList<Sizes>();
+            availableAreasList.AddLast(new Sizes()
             {
                 hor_start = 0,
                 hor_end = grid_width,
@@ -50,7 +91,7 @@ public class GridManager : MonoBehaviour
             });
         }
 
-        LinkedListNode<Sizes> currentNode = availableAreas.First;
+        LinkedListNode<Sizes> currentNode = availableAreasList.First;
         int i = 0;
         while (currentNode != null)
         {
@@ -66,7 +107,7 @@ public class GridManager : MonoBehaviour
                 // REGION A
                 if (pieceSizes.ver_start > currentVal.ver_start)
                 {
-                    newNode = availableAreas.AddAfter(currentNode, new Sizes()
+                    newNode = availableAreasList.AddAfter(currentNode, new Sizes()
                     {
                         hor_start = currentVal.hor_start,
                         hor_end = currentVal.hor_end,
@@ -80,7 +121,7 @@ public class GridManager : MonoBehaviour
                 // REGION B
                 if (pieceSizes.hor_start > currentVal.hor_start)
                 {
-                    newNode = availableAreas.AddAfter(currentNode, new Sizes()
+                    newNode = availableAreasList.AddAfter(currentNode, new Sizes()
                     {
                         hor_start = currentVal.hor_start,
                         hor_end = pieceSizes.hor_start,
@@ -94,7 +135,7 @@ public class GridManager : MonoBehaviour
                 // REGION C
                 if (pieceSizes.ver_end < currentVal.ver_end)
                 {
-                    newNode = availableAreas.AddAfter(currentNode, new Sizes()
+                    newNode = availableAreasList.AddAfter(currentNode, new Sizes()
                     {
                         hor_start = currentVal.hor_start,
                         hor_end = currentVal.hor_end,
@@ -108,7 +149,7 @@ public class GridManager : MonoBehaviour
                 // REGION D
                 if (pieceSizes.hor_end < currentVal.hor_end)
                 {
-                    newNode = availableAreas.AddAfter(currentNode, new Sizes()
+                    newNode = availableAreasList.AddAfter(currentNode, new Sizes()
                     {
                         hor_start = pieceSizes.hor_end,
                         hor_end = currentVal.hor_end,
@@ -122,20 +163,22 @@ public class GridManager : MonoBehaviour
                 
             currentNode = currentNode.Next;
             i++;
-        }    
+        }
+
+        availableAreas = availableAreasList.ToArray();
     }
 
     private LinkedListNode<Sizes> UpdateCurrentNode(LinkedListNode<Sizes> currentNode, LinkedListNode<Sizes> newNode, LinkedListNode<Sizes> willBeRemovedNode)
     {
         if (willBeRemovedNode == currentNode)
         {
-            availableAreas.Remove(willBeRemovedNode);
+            availableAreasList.Remove(willBeRemovedNode);
         }
 
         currentNode = newNode;
 
         LinkedListNode<Sizes> prevNode = currentNode.Previous;
-        if (RemoveIncludingNodes(newNode, availableAreas.First) && currentNode != availableAreas.First) currentNode = prevNode;
+        if (RemoveIncludingNodes(newNode, availableAreasList.First) && currentNode != availableAreasList.First) currentNode = prevNode;
 
         return currentNode;
     }
@@ -151,7 +194,7 @@ public class GridManager : MonoBehaviour
             if (iterVal.hor_start <= newVal.hor_start && iterVal.hor_end >= newVal.hor_end
                 && iterVal.ver_start <= newVal.ver_start && iterVal.ver_end >= newVal.ver_end)
             {
-                availableAreas.Remove(newNode);
+                availableAreasList.Remove(newNode);
                 return true;
             }
             else if (newVal.hor_start <= iterVal.hor_start && newVal.hor_end >= iterVal.hor_end
@@ -159,7 +202,7 @@ public class GridManager : MonoBehaviour
             {
                 LinkedListNode<Sizes> temp = iteratorNode;
                 iteratorNode = iteratorNode.Next;
-                availableAreas.Remove(temp);
+                availableAreasList.Remove(temp);
             }
             else
                 iteratorNode = iteratorNode.Next;
@@ -180,7 +223,7 @@ public class GridManager : MonoBehaviour
     private void PrintList()
     {
         Debug.Log("List -----");
-        LinkedListNode<Sizes> currentNode = availableAreas.First;
+        LinkedListNode<Sizes> currentNode = availableAreasList.First;
         while (currentNode != null)
         {
             Sizes sizes = currentNode.Value;
