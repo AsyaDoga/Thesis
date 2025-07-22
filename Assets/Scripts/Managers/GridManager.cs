@@ -14,10 +14,10 @@ public class GridManager : MonoBehaviour
 
     public void Start()
     {
-        UpdateTheAvailableAreas(new Sizes(2,4,5,7));
+        AddNewPiece(new Sizes(2,4,5,7));
         PrintList();
-        //UpdateTheAvailableAreas(new Sizes(7,9, 6, 8));
-        UpdateTheAvailableAreas(new Sizes(0, 1, 0, 1));
+        //AddNewPiece(new Sizes(7,9, 6, 8));
+        AddNewPiece(new Sizes(0, 1, 0, 1));
         PrintList();
     }
 
@@ -75,6 +75,7 @@ public class GridManager : MonoBehaviour
             pieces = new ArrayList();
 
         pieces.Add(newPiece);
+        UpdateTheAvailableAreas(newPiece);
     }
 
     private void UpdateTheAvailableAreas(Sizes pieceSizes)
