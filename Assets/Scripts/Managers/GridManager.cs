@@ -14,11 +14,14 @@ public class GridManager : MonoBehaviour
 
     public void Start()
     {
-        AddNewPiece(new Sizes(2,4,5,7));
-        PrintList();
+        UpdateTheAvailableAreas();
+        //AddNewPiece(new Sizes(2,4,5,7));
+        //PrintList();
         //AddNewPiece(new Sizes(7,9, 6, 8));
-        AddNewPiece(new Sizes(0, 1, 0, 1));
-        PrintList();
+        //AddNewPiece(new Sizes(0, 1, 0, 1));
+        ChooseNewPiece();
+        
+        PrintList(availableAreasList);
     }
 
 
@@ -76,9 +79,11 @@ public class GridManager : MonoBehaviour
 
         pieces.Add(newPiece);
         UpdateTheAvailableAreas(newPiece);
+
+        Debug.Log(newPiece.ver_start + " " + newPiece.ver_end + " " + newPiece.hor_start + " " + newPiece.hor_end);
     }
 
-    private void UpdateTheAvailableAreas(Sizes pieceSizes)
+    private void UpdateTheAvailableAreas()
     {
         if (availableAreasList == null)
         {
@@ -92,6 +97,10 @@ public class GridManager : MonoBehaviour
             });
         }
 
+        availableAreas = availableAreasList.ToArray();
+    }
+    private void UpdateTheAvailableAreas(Sizes pieceSizes)
+    {
         LinkedListNode<Sizes> currentNode = availableAreasList.First;
         int i = 0;
         while (currentNode != null)
@@ -221,10 +230,10 @@ public class GridManager : MonoBehaviour
         return true;
     }
 
-    private void PrintList()
+    private void PrintList(LinkedList<Sizes> list)
     {
         Debug.Log("List -----");
-        LinkedListNode<Sizes> currentNode = availableAreasList.First;
+        LinkedListNode<Sizes> currentNode = list.First;
         while (currentNode != null)
         {
             Sizes sizes = currentNode.Value;
