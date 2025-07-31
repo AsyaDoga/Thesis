@@ -1,18 +1,60 @@
+using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class Utiity : MonoBehaviour
+public class Utility : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    public static Utility Instance { get; private set; }
+
+    public void Awake()
     {
-        
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else if (Instance != this)
+        {
+            Destroy(this.gameObject);
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public GameObject CreateObject(GameObject prefab)
     {
-        
+        return Instantiate(prefab);
     }
+
+    public GameObject CreateObject(GameObject prefab, Transform parent)
+    {
+        return Instantiate(prefab, parent);
+    }
+
+    public GameObject CreateObject(GameObject prefab, Vector3 position, Vector3 eulerAngle)
+    {
+        return Instantiate(prefab, position, Quaternion.Euler(eulerAngle));
+    }
+
+    public void DoActionAfter(float duration, Action action)
+    {
+        StartCoroutine(DoActionAfterCo(duration, action));
+    }
+
+    private IEnumerator DoActionAfterCo(float duration, Action action)
+    {
+        yield return new WaitForSeconds(duration);
+        action();
+    }
+
+    public void DoActionWaitUntil(Func<bool> condition, Action action)
+    {
+        StartCoroutine(DoActionWaitUntilCo(condition, action));
+    }
+
+    private IEnumerator DoActionWaitUntilCo(Func<bool> condition, Action action)
+    {
+        while (condition() == false)
+            yield return new WaitForSeconds(0.1f);
+        action();
+    }
+
 }

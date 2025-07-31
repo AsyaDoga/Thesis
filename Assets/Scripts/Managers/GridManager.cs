@@ -12,7 +12,7 @@ public class GridManager : MonoBehaviour
 
     private ArrayList pieces;
 
-    public void Start()
+    public void Initialize()
     {
         UpdateTheAvailableAreas();
         //AddNewPiece(new Sizes(2,4,5,7));
@@ -20,7 +20,8 @@ public class GridManager : MonoBehaviour
         //AddNewPiece(new Sizes(7,9, 6, 8));
         //AddNewPiece(new Sizes(0, 1, 0, 1));
         ChooseNewPiece();
-        
+        ChooseNewPiece();
+
         PrintList(availableAreasList);
     }
 
@@ -198,9 +199,9 @@ public class GridManager : MonoBehaviour
         {
             Sizes iterVal = iteratorNode.Value;
             Sizes newVal = newNode.Value;
-            Debug.Log("---------------");
-            Debug.Log(iterVal.hor_start + " < " + newVal.hor_start + "   " + iterVal.hor_end + " > " + newVal.hor_end);
-            Debug.Log(iterVal.ver_start + " < " + newVal.ver_start + "   " + iterVal.ver_end + " > " + newVal.ver_end);
+            //Debug.Log("---------------");
+            //Debug.Log(iterVal.hor_start + " < " + newVal.hor_start + "   " + iterVal.hor_end + " > " + newVal.hor_end);
+            //Debug.Log(iterVal.ver_start + " < " + newVal.ver_start + "   " + iterVal.ver_end + " > " + newVal.ver_end);
             if (iterVal.hor_start <= newVal.hor_start && iterVal.hor_end >= newVal.hor_end
                 && iterVal.ver_start <= newVal.ver_start && iterVal.ver_end >= newVal.ver_end)
             {
