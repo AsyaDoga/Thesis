@@ -1,0 +1,37 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class GridUI : MonoBehaviour
+{
+    public Transform table;
+    public GameObject piecePrefab;
+    public Transform pieceContainer;
+
+    private const float LENGTH_MULTIPLIER = 1.0f;
+    private const float WIDTH_MULTIPLIER = 1.0f;
+
+    private int gridLength;
+    private int gridWidth;
+
+    public void Initialize(int gridLength, int gridWidth, ArrayList pieces)
+    {
+        this.gridLength = gridLength;
+        this.gridWidth = gridWidth;
+
+        table.localPosition = new Vector3 (gridLength * LENGTH_MULTIPLIER / 2f, -0.1f, -gridWidth * WIDTH_MULTIPLIER / 2f);
+        table.localScale = new Vector3(gridLength * LENGTH_MULTIPLIER, 0.1f, gridWidth * WIDTH_MULTIPLIER);
+
+        DrawPieces(pieces);
+    }
+
+    private void DrawPieces(ArrayList pieces)
+    {
+        foreach (GridManager.Sizes piece in pieces)
+        {
+            Vector3 piecePos = new Vector3(piece.ver_start, 0, -piece.hor_start);
+            GameObject go = Utility.Instance.CreateObject(piecePrefab, pieceContainer, piecePos);
+            go.transform.localScale = new Vector3((piece.ver_end - piece.ver_start) * WIDTH_MULTIPLIER, 1f, (piece.hor_end - piece.hor_start) * LENGTH_MULTIPLIER);
+        }
+    }
+}

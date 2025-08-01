@@ -5,26 +5,44 @@ using System.Linq;
 
 public class GridManager : MonoBehaviour
 {
+    public GridUI gridUI;
+
     private LinkedList<Sizes> availableAreasList;
     private Sizes[] availableAreas;
-    private int grid_length = 100;
-    private int grid_width = 100;
+    private const int GRID_LENGTH = 100;
+    private const int GRID_WIDTH = 100;
 
     private ArrayList pieces;
+    private int fullArea;
 
     public void Initialize()
     {
-        UpdateTheAvailableAreas();
-        //AddNewPiece(new Sizes(2,4,5,7));
-        //PrintList();
-        //AddNewPiece(new Sizes(7,9, 6, 8));
-        //AddNewPiece(new Sizes(0, 1, 0, 1));
+        Reset();
+
         ChooseNewPiece();
         ChooseNewPiece();
+
+        CreateNewGrid(); // FOR TESTING
 
         PrintList(availableAreasList);
     }
 
+    public void Reset()
+    {
+        fullArea = 0;
+        UpdateTheAvailableAreas();
+        pieces = null;
+    }
+
+    private void CreateNewGrid()
+    {
+        //Reset();
+
+        // TODO
+        // generation of pieces until percentage hit
+
+        gridUI.Initialize(GRID_LENGTH, GRID_WIDTH, pieces);
+    }
 
     private void ChooseNewPiece()
     {
@@ -81,6 +99,7 @@ public class GridManager : MonoBehaviour
         pieces.Add(newPiece);
         UpdateTheAvailableAreas(newPiece);
 
+        fullArea += (newPiece.ver_end - newPiece.ver_start) * (newPiece.hor_end - newPiece.hor_start);
         Debug.Log(newPiece.ver_start + " " + newPiece.ver_end + " " + newPiece.hor_start + " " + newPiece.hor_end);
     }
 
@@ -92,9 +111,9 @@ public class GridManager : MonoBehaviour
             availableAreasList.AddLast(new Sizes()
             {
                 hor_start = 0,
-                hor_end = grid_width,
+                hor_end = GRID_WIDTH,
                 ver_start = 0,
-                ver_end = grid_length
+                ver_end = GRID_LENGTH
             });
         }
 
@@ -231,6 +250,16 @@ public class GridManager : MonoBehaviour
         return true;
     }
 
+    public float GetFullPercentage()
+    {
+        return fullArea * 100f / (GRID_LENGTH * GRID_WIDTH);
+    }
+
+    private bool IsTheGridFullEnough()
+    {
+        return GetFullPercentage() < 60f && GetFullPercentage() > 40f;
+    }
+
     private void PrintList(LinkedList<Sizes> list)
     {
         Debug.Log("List -----");
@@ -244,7 +273,7 @@ public class GridManager : MonoBehaviour
         }
         Debug.Log("-----------------");
     }
-    private struct Sizes
+    public struct Sizes
     {
         public int hor_start;
         public int hor_end;

@@ -28,6 +28,12 @@ public class Utility : MonoBehaviour
     {
         return Instantiate(prefab, parent);
     }
+    public GameObject CreateObject(GameObject prefab, Transform parent, Vector3 position)
+    {
+        GameObject go = Instantiate(prefab, parent);
+        go.transform.localPosition = position;
+        return go;
+    }
 
     public GameObject CreateObject(GameObject prefab, Vector3 position, Vector3 eulerAngle)
     {
