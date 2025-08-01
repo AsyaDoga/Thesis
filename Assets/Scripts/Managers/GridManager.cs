@@ -19,12 +19,12 @@ public class GridManager : MonoBehaviour
     {
         Reset();
 
-        ChooseNewPiece();
-        ChooseNewPiece();
+        /*ChooseNewPiece();
+        ChooseNewPiece();*/
 
         CreateNewGrid(); // FOR TESTING
 
-        PrintList(availableAreasList);
+        //PrintList(availableAreasList);
     }
 
     public void Reset()
@@ -40,6 +40,13 @@ public class GridManager : MonoBehaviour
 
         // TODO
         // generation of pieces until percentage hit
+        int cntr = 0;
+        while (!IsTheGridFullEnough() && cntr < 100)
+        {
+            ChooseNewPiece();
+            cntr++;
+        }
+        Debug.Log(GetFullPercentage() + " " + cntr);
 
         gridUI.Initialize(GRID_LENGTH, GRID_WIDTH, pieces);
     }
@@ -47,8 +54,8 @@ public class GridManager : MonoBehaviour
     private void ChooseNewPiece()
     {
         bool aPieceFound = false;
-        int randomWidth = Random.Range(2, 8);
-        int randomLength = Random.Range(2, 8);
+        int randomWidth = Random.Range(10, 25);
+        int randomLength = Random.Range(10, 25);
 
         ArrayList leftPieces = new ArrayList();
         for (int i = 0; i < availableAreas.Length; i++) leftPieces.Add(i);
@@ -59,6 +66,7 @@ public class GridManager : MonoBehaviour
         int randomIndex = Random.Range(0, leftPieces.Count);
         leftPieces.Remove(randomIndex);
 
+        // TODO DEBUG HERE
         while (!aPieceFound)
         {
             Sizes availableArea = availableAreas[randomIndex];
@@ -74,10 +82,10 @@ public class GridManager : MonoBehaviour
             {
                 if (leftPieces.Count <= 0)
                 {
-                    randomWidth = Random.Range(2, maxWidth);
-                    randomLength = Random.Range(2, maxLength);
+                    randomWidth = Random.Range(10, maxWidth);
+                    randomLength = Random.Range(10, maxLength);
 
-                    availableAreas = availableAreasList.ToArray();
+                    for (int i = 0; i < availableAreas.Length; i++) leftPieces.Add(i);
                 }
                 else
                 {
@@ -85,7 +93,7 @@ public class GridManager : MonoBehaviour
                     maxLength = Mathf.Min(maxLength, availableArea.ver_end - availableArea.ver_start);
 
                     randomIndex = Random.Range(0, leftPieces.Count);
-                    leftPieces.Remove(randomIndex);
+                    leftPieces.RemoveAt(randomIndex);
                 }
             }
         }
@@ -100,7 +108,7 @@ public class GridManager : MonoBehaviour
         UpdateTheAvailableAreas(newPiece);
 
         fullArea += (newPiece.ver_end - newPiece.ver_start) * (newPiece.hor_end - newPiece.hor_start);
-        Debug.Log(newPiece.ver_start + " " + newPiece.ver_end + " " + newPiece.hor_start + " " + newPiece.hor_end);
+       // Debug.Log(newPiece.ver_start + " " + newPiece.ver_end + " " + newPiece.hor_start + " " + newPiece.hor_end);
     }
 
     private void UpdateTheAvailableAreas()
@@ -130,7 +138,7 @@ public class GridManager : MonoBehaviour
             {
                 LinkedListNode<Sizes> willBeRemovedNode = currentNode;
 
-                Debug.Log("overlapping " + i);
+                //Debug.Log("overlapping " + i);
 
                 LinkedListNode<Sizes> newNode = null;
 
