@@ -1,0 +1,10 @@
+
+public enum TerrainComposabilities
+{
+    BASE_ENVIRONMENT,
+    OPTIONAL_ENVIRONMENT,
+    MOSTLY_OTIONAL_ENVIRONMENT,
+    NON_STANDALONE_ENVIRONMENT,
+    BUILDING,
+    RUINS,
+}

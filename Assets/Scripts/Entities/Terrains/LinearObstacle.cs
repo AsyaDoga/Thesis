@@ -1,7 +1,5 @@
-using UnityEngine;
 
-public class LinearObstacle : Structure
+public class LinearObstacle : TerrainType
 {
-    protected float length = 1f;
-    protected float height = 1f;
+
 }

@@ -38,8 +38,6 @@ public class GridManager : MonoBehaviour
     {
         //Reset();
 
-        // TODO
-        // generation of pieces until percentage hit
         int cntr = 0;
         while (!IsTheGridFullEnough() && cntr < 100)
         {
@@ -54,8 +52,12 @@ public class GridManager : MonoBehaviour
     private void ChooseNewPiece()
     {
         bool aPieceFound = false;
+
+        //TODO piece selection
+        Terrain terrain = null;
         int randomWidth = Random.Range(10, 25);
         int randomLength = Random.Range(10, 25);
+
 
         ArrayList leftPieces = new ArrayList();
         for (int i = 0; i < availableAreas.Length; i++) leftPieces.Add(i);
@@ -75,7 +77,7 @@ public class GridManager : MonoBehaviour
             {
                 int hor_start = Random.Range(availableArea.hor_start, availableArea.hor_end - randomWidth);
                 int ver_start = Random.Range(availableArea.ver_start, availableArea.ver_end - randomLength);
-                AddNewPiece(new Sizes(hor_start, hor_start + randomWidth, ver_start, ver_start + randomLength));
+                AddNewPiece(new MapPiece(new Sizes(hor_start, hor_start + randomWidth, ver_start, ver_start + randomLength), terrain));
                 aPieceFound = true; 
             }
             else
@@ -99,15 +101,15 @@ public class GridManager : MonoBehaviour
         }
     }
 
-    private void AddNewPiece(Sizes newPiece)
+    private void AddNewPiece(MapPiece newPiece)
     {
         if (pieces == null)
             pieces = new ArrayList();
 
         pieces.Add(newPiece);
-        UpdateTheAvailableAreas(newPiece);
+        UpdateTheAvailableAreas(newPiece.sizes);
 
-        fullArea += (newPiece.ver_end - newPiece.ver_start) * (newPiece.hor_end - newPiece.hor_start);
+        fullArea += (newPiece.sizes.ver_end - newPiece.sizes.ver_start) * (newPiece.sizes.hor_end - newPiece.sizes.hor_start);
        // Debug.Log(newPiece.ver_start + " " + newPiece.ver_end + " " + newPiece.hor_start + " " + newPiece.hor_end);
     }
 
@@ -296,6 +298,18 @@ public class GridManager : MonoBehaviour
             this.ver_end = ver_end;
         }
 
+    }
+
+    public struct MapPiece
+    {
+        public Sizes sizes;
+        public Terrain terrain;
+
+        public MapPiece(Sizes sizes, Terrain terrain)
+        {
+            this .sizes = sizes;
+            this .terrain = terrain;
+        }
     }
 }
 

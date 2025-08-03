@@ -27,11 +27,11 @@ public class GridUI : MonoBehaviour
 
     private void DrawPieces(ArrayList pieces)
     {
-        foreach (GridManager.Sizes piece in pieces)
+        foreach (GridManager.MapPiece piece in pieces)
         {
-            Vector3 piecePos = new Vector3(piece.ver_start, 0, -piece.hor_start);
+            Vector3 piecePos = new Vector3(piece.sizes.ver_start, 0, -piece.sizes.hor_start);
             GameObject go = Utility.Instance.CreateObject(piecePrefab, pieceContainer, piecePos);
-            go.transform.localScale = new Vector3((piece.ver_end - piece.ver_start) * WIDTH_MULTIPLIER, 1f, (piece.hor_end - piece.hor_start) * LENGTH_MULTIPLIER);
+            go.transform.localScale = new Vector3((piece.sizes.ver_end - piece.sizes.ver_start) * WIDTH_MULTIPLIER, 1f, (piece.sizes.hor_end - piece.sizes.hor_start) * LENGTH_MULTIPLIER);
         }
     }
 }

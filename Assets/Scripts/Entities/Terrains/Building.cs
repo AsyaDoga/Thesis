@@ -1,7 +1,6 @@
 
-using UnityEngine;
 
-public class Building : Structure
+public class Building : TerrainType
 {
 
 }

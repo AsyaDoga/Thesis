@@ -1,0 +1,5 @@
+
+public class ProfaneMiasma : TerrainType
+{
+   
+}
