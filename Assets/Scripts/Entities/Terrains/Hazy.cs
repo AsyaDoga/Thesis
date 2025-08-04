@@ -1,5 +1,0 @@
-
-public class Hazy : TerrainType
-{
-
-}

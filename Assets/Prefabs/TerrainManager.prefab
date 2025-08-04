@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5540904027891836197
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5698741678757819746}
+  - component: {fileID: 8134700485573050057}
+  m_Layer: 0
+  m_Name: TerrainManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5698741678757819746
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5540904027891836197}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8134700485573050057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5540904027891836197}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7775af9a5b1f4648b3d5c8917963895, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  baseEnvironments:
+  - {fileID: 11400000, guid: 96d1a9fd337281c4bae47dee1423e96d, type: 2}
+  - {fileID: 11400000, guid: 9ebc8904ead1cd347a79ebb53dd27387, type: 2}
+  - {fileID: 11400000, guid: 63db97d49c505df4982eb7a935fb9394, type: 2}
+  optionalEnvironments:
+  - {fileID: 11400000, guid: d431daefd46ed7c4e96de2744f1a517c, type: 2}
+  - {fileID: 11400000, guid: 44cae197a0c236841bdc07ef969c9932, type: 2}
+  - {fileID: 11400000, guid: 0d00f0afa2d5de44081e4cccd63f9e62, type: 2}
+  - {fileID: 11400000, guid: c97f2257468ec6a4abda0ce5c6e828b3, type: 2}
+  - {fileID: 11400000, guid: 6271f82da15427a4885ad043cfd85fb6, type: 2}
+  - {fileID: 11400000, guid: 112ca753005fdc846a2a184b7f3c3215, type: 2}
+  mostlyOptionalEnvironments:
+  - {fileID: 11400000, guid: b1b5a87f98e524344818f26aac7a43ea, type: 2}
+  - {fileID: 11400000, guid: a347679dc143a6e40819a9fd9d708192, type: 2}
+  nonStandaloneEnvironments:
+  - {fileID: 11400000, guid: 6c6270e10ab07f04fae6baaec3b67ed4, type: 2}
+  - {fileID: 11400000, guid: 5bde71acc4669de43a98ce6b14febd25, type: 2}
+  buildings: []
+  ruins: []

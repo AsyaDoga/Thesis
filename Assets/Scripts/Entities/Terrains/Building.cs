@@ -1,6 +1,0 @@
-
-
-public class Building : TerrainType
-{
-
-}

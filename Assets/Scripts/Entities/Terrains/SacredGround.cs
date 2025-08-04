@@ -1,5 +1,0 @@
-
-public class SacredGround : TerrainType
-{
-   
-}

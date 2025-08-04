@@ -1,6 +1,0 @@
-
-
-public class Aquatic : TerrainType
-{
-
-}
