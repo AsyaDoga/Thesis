@@ -14,6 +14,10 @@ public class TerrainManager : MonoBehaviour
     private const float baseAsBaseProb = 0.6f; 
     private const float optionalAsBaseProb = 0.3f;
     private const float mostlyOptionalAsBaseProb = 0.1f;
+    
+    // Probability of having a second terrain type on top of it
+    private const float secondTerrainProb = 0.5f;
+
 
 
     public TerrainType ChooseBaseTerrain()
@@ -31,5 +35,10 @@ public class TerrainManager : MonoBehaviour
         {
             return mostlyOptionalEnvironments[Random.Range(0, baseEnvironments.Length)];
         }
+    }
+
+    public bool ChooseWhetherToAddASecondTerrain()
+    {
+        return Random.Range(0, 100) / 100f < secondTerrainProb;
     }
 }
