@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minWidth: 0
   maxWidth: 0
-  minHeight: 0
-  maxHeight: 0
+  minLength: 0
+  maxLength: 0
+  combinableTerrains: []
   composability: 0
+  material: {fileID: 2100000, guid: c595a5967385a7743b21881a58b6a96a, type: 2}

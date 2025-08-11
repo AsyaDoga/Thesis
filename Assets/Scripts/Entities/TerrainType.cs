@@ -8,8 +8,12 @@ public class TerrainType : ScriptableObject
 {
     public int minWidth;
     public int maxWidth;
-    public int minHeight;
-    public int maxHeight;
+    public int minLength;
+    public int maxLength;
+
+    public TerrainType[] combinableTerrains;
 
     public TerrainComposabilities composability;
+
+    public Material material;
 }

@@ -12,4 +12,12 @@ public class Terrain : MonoBehaviour
     public int height;
 
     public ArrayList terrainTypes;
+
+    public  Terrain(int width, int length, int height, ArrayList terrainTypes)
+    {
+        this.width = width;
+        this.length = length;   
+        this.height = height;
+        this.terrainTypes = terrainTypes;
+    }
 }
