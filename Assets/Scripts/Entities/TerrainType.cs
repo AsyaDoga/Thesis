@@ -11,6 +11,9 @@ public class TerrainType : ScriptableObject
     public int minLength;
     public int maxLength;
 
+    public int minCountOnMap;
+    public int maxCountOnMap;
+
     public TerrainType[] combinableTerrains;
 
     public TerrainComposabilities composability;

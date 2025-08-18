@@ -31,17 +31,18 @@ public class TerrainManager : MonoBehaviour
         if (IsThereASecondTerrain())
         {
             secondTerrain = ChooseAdditionalTerrain(baseTerrain);
-        }
-        if (IsThereAThirdTerrain() && secondTerrain.combinableTerrains.Length > 0 && secondTerrain.composability != TerrainComposabilities.NON_STANDALONE_ENVIRONMENT)
-        {
-            thirdTerrain = ChooseAdditionalTerrain(secondTerrain);
+
+            if (IsThereAThirdTerrain() && secondTerrain.combinableTerrains.Length > 0 && secondTerrain.composability != TerrainComposabilities.NON_STANDALONE_ENVIRONMENT)
+            {
+                thirdTerrain = ChooseAdditionalTerrain(secondTerrain);
+            }
         }
 
         ArrayList arrayList = new ArrayList{baseTerrain, secondTerrain, thirdTerrain};
 
         return new Terrain(Random.Range(baseTerrain.minWidth, baseTerrain.maxWidth),
                             Random.Range(baseTerrain.minLength, baseTerrain.maxLength),
-                            0, arrayList);
+                            0, arrayList, baseTerrain.material);
     }
 
     private TerrainType ChooseBaseTerrain()
@@ -49,15 +50,15 @@ public class TerrainManager : MonoBehaviour
         float randProb = Random.Range(0, 100) / 100f;
         if (randProb < baseAsBaseProb)
         {
-            return baseEnvironments[Random.Range(0, baseEnvironments.Length)];
+            return baseEnvironments[Random.Range(0, baseEnvironments.Length - 1)];
         }
         else if (randProb < optionalAsBaseProb)
         {
-            return optionalEnvironments[Random.Range(0, baseEnvironments.Length)];
+            return optionalEnvironments[Random.Range(0, baseEnvironments.Length - 1)];
         }
         else 
         {
-            return mostlyOptionalEnvironments[Random.Range(0, baseEnvironments.Length)];
+            return mostlyOptionalEnvironments[Random.Range(0, baseEnvironments.Length - 1)];
         }
     }
 
@@ -68,7 +69,7 @@ public class TerrainManager : MonoBehaviour
 
     private TerrainType ChooseAdditionalTerrain(TerrainType baseTerrain)
     {
-        TerrainType randTerrain = baseTerrain.combinableTerrains[Random.Range(0, baseTerrain.combinableTerrains.Length)];
+        TerrainType randTerrain = baseTerrain.combinableTerrains[Random.Range(0, baseTerrain.combinableTerrains.Length - 1)];
 
         return randTerrain;
     }

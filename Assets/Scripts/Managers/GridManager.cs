@@ -15,12 +15,17 @@ public class GridManager : MonoBehaviour
     private ArrayList pieces;
     private int fullArea;
 
+    private TerrainManager terrainManager;
+    public GameObject terrainManagerPrefab;
+
     public void Initialize()
     {
         Reset();
 
         /*ChooseNewPiece();
         ChooseNewPiece();*/
+
+        terrainManager = Utility.Instance.CreateObject(terrainManagerPrefab).GetComponent<TerrainManager>();
 
         CreateNewGrid(); // FOR TESTING
 
@@ -54,9 +59,10 @@ public class GridManager : MonoBehaviour
         bool aPieceFound = false;
 
         //TODO piece selection
-        Terrain terrain = null;
-        int randomWidth = Random.Range(10, 25);
-        int randomLength = Random.Range(10, 25);
+
+        Terrain terrain = terrainManager.CreateATerrain();
+        int randomWidth = terrain.width;
+        int randomLength = terrain.length;
 
 
         ArrayList leftPieces = new ArrayList();
@@ -65,7 +71,7 @@ public class GridManager : MonoBehaviour
         int maxWidth = int.MaxValue;
         int maxLength = int.MaxValue;
 
-        int randomIndex = Random.Range(0, leftPieces.Count);
+        int randomIndex = Random.Range(0, leftPieces.Count - 1);
         leftPieces.Remove(randomIndex);
 
         // TODO DEBUG HERE
@@ -94,7 +100,7 @@ public class GridManager : MonoBehaviour
                     maxWidth = Mathf.Min(maxWidth, availableArea.hor_end - availableArea.hor_start);
                     maxLength = Mathf.Min(maxLength, availableArea.ver_end - availableArea.ver_start);
 
-                    randomIndex = Random.Range(0, leftPieces.Count);
+                    randomIndex = Random.Range(0, leftPieces.Count - 1);
                     leftPieces.RemoveAt(randomIndex);
                 }
             }

@@ -48,6 +48,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gridUI: {fileID: 7200553623309493649}
+  terrainManagerPrefab: {fileID: 5540904027891836197, guid: 245969f863bf4554199c95941383d9dc,
+    type: 3}
 --- !u!114 &7200553623309493649
 MonoBehaviour:
   m_ObjectHideFlags: 0

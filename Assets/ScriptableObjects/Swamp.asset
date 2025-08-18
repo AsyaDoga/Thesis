@@ -12,10 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b689979640d241c4a82951ca8487ee59, type: 3}
   m_Name: Swamp
   m_EditorClassIdentifier: 
-  minWidth: 0
-  maxWidth: 0
-  minLength: 0
-  maxLength: 0
-  combinableTerrains: []
-  composability: 0
+  minWidth: 2
+  maxWidth: 6
+  minLength: 2
+  maxLength: 6
+  minCountOnMap: 0
+  maxCountOnMap: 3
+  combinableTerrains:
+  - {fileID: 11400000, guid: 112ca753005fdc846a2a184b7f3c3215, type: 2}
+  - {fileID: 11400000, guid: 6c6270e10ab07f04fae6baaec3b67ed4, type: 2}
+  - {fileID: 11400000, guid: 44cae197a0c236841bdc07ef969c9932, type: 2}
+  composability: 1
   material: {fileID: 2100000, guid: 9c80561bf46e534498e9868e6e9ac7db, type: 2}

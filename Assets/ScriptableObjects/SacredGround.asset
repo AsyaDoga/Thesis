@@ -12,10 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b689979640d241c4a82951ca8487ee59, type: 3}
   m_Name: SacredGround
   m_EditorClassIdentifier: 
-  minWidth: 0
-  maxWidth: 0
-  minLength: 0
-  maxLength: 0
-  combinableTerrains: []
-  composability: 0
+  minWidth: 2
+  maxWidth: 6
+  minLength: 2
+  maxLength: 6
+  minCountOnMap: 0
+  maxCountOnMap: 2
+  combinableTerrains:
+  - {fileID: 11400000, guid: 6c6270e10ab07f04fae6baaec3b67ed4, type: 2}
+  composability: 1
   material: {fileID: 2100000, guid: 25a44986d86d2a7498e3dc930ee19c38, type: 2}

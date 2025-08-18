@@ -12,10 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b689979640d241c4a82951ca8487ee59, type: 3}
   m_Name: Forest
   m_EditorClassIdentifier: 
-  minWidth: 0
-  maxWidth: 0
-  minLength: 0
-  maxLength: 0
-  combinableTerrains: []
+  minWidth: 2
+  maxWidth: 8
+  minLength: 2
+  maxLength: 8
+  minCountOnMap: 0
+  maxCountOnMap: 4
+  combinableTerrains:
+  - {fileID: 11400000, guid: 6c6270e10ab07f04fae6baaec3b67ed4, type: 2}
+  - {fileID: 11400000, guid: 112ca753005fdc846a2a184b7f3c3215, type: 2}
+  - {fileID: 11400000, guid: 6271f82da15427a4885ad043cfd85fb6, type: 2}
+  - {fileID: 11400000, guid: d431daefd46ed7c4e96de2744f1a517c, type: 2}
+  - {fileID: 11400000, guid: a347679dc143a6e40819a9fd9d708192, type: 2}
   composability: 0
   material: {fileID: 2100000, guid: b2ccbfc908509df44acf1d278f24569e, type: 2}
