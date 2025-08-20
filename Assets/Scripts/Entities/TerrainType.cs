@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 [CreateAssetMenu(menuName = "ScriptableObjects/TerrainType")]
 
@@ -19,4 +20,6 @@ public class TerrainType : ScriptableObject
     public TerrainComposabilities composability;
 
     public Material material;
+
+    public Sprite image;
 }

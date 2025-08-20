@@ -16,6 +16,9 @@ MonoBehaviour:
   maxWidth: 0
   minLength: 0
   maxLength: 0
+  minCountOnMap: 0
+  maxCountOnMap: 0
   combinableTerrains: []
   composability: 3
   material: {fileID: 0}
+  image: {fileID: 21300000, guid: 149fe0e4b79f1664dbe343da4ecf1ed6, type: 3}

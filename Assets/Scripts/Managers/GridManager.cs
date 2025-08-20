@@ -11,6 +11,7 @@ public class GridManager : MonoBehaviour
     private Sizes[] availableAreas;
     private const int GRID_LENGTH = 100;
     private const int GRID_WIDTH = 100;
+    private const int PIECE_MULTIPLIER = 5;
 
     private ArrayList pieces;
     private int fullArea;
@@ -34,12 +35,14 @@ public class GridManager : MonoBehaviour
 
     public void Reset()
     {
+        gridUI.Reset();
+
         fullArea = 0;
         UpdateTheAvailableAreas();
         pieces = null;
     }
 
-    private void CreateNewGrid()
+    public void CreateNewGrid()
     {
         //Reset();
 
@@ -58,12 +61,9 @@ public class GridManager : MonoBehaviour
     {
         bool aPieceFound = false;
 
-        //TODO piece selection
-
         Terrain terrain = terrainManager.CreateATerrain();
-        int randomWidth = terrain.width;
-        int randomLength = terrain.length;
-
+        int randomWidth = terrain.width * PIECE_MULTIPLIER;
+        int randomLength = terrain.length * PIECE_MULTIPLIER;
 
         ArrayList leftPieces = new ArrayList();
         for (int i = 0; i < availableAreas.Length; i++) leftPieces.Add(i);
@@ -74,7 +74,6 @@ public class GridManager : MonoBehaviour
         int randomIndex = Random.Range(0, leftPieces.Count - 1);
         leftPieces.Remove(randomIndex);
 
-        // TODO DEBUG HERE
         while (!aPieceFound)
         {
             Sizes availableArea = availableAreas[randomIndex];
@@ -90,8 +89,12 @@ public class GridManager : MonoBehaviour
             {
                 if (leftPieces.Count <= 0)
                 {
+                    // TODO DEBUG HERE
+
                     randomWidth = Random.Range(10, maxWidth);
                     randomLength = Random.Range(10, maxLength);
+
+                    Debug.Log(randomWidth + "   --  " + randomLength);
 
                     for (int i = 0; i < availableAreas.Length; i++) leftPieces.Add(i);
                 }
@@ -121,18 +124,15 @@ public class GridManager : MonoBehaviour
 
     private void UpdateTheAvailableAreas()
     {
-        if (availableAreasList == null)
+        availableAreasList = new LinkedList<Sizes>();
+        availableAreasList.AddLast(new Sizes()
         {
-            availableAreasList = new LinkedList<Sizes>();
-            availableAreasList.AddLast(new Sizes()
-            {
-                hor_start = 0,
-                hor_end = GRID_WIDTH,
-                ver_start = 0,
-                ver_end = GRID_LENGTH
-            });
-        }
-
+            hor_start = 0,
+            hor_end = GRID_WIDTH,
+            ver_start = 0,
+            ver_end = GRID_LENGTH
+        });
+        
         availableAreas = availableAreasList.ToArray();
     }
     private void UpdateTheAvailableAreas(Sizes pieceSizes)
@@ -313,8 +313,8 @@ public class GridManager : MonoBehaviour
 
         public MapPiece(Sizes sizes, Terrain terrain)
         {
-            this .sizes = sizes;
-            this .terrain = terrain;
+            this.sizes = sizes;
+            this.terrain = terrain;
         }
     }
 }

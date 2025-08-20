@@ -50,15 +50,15 @@ public class TerrainManager : MonoBehaviour
         float randProb = Random.Range(0, 100) / 100f;
         if (randProb < baseAsBaseProb)
         {
-            return baseEnvironments[Random.Range(0, baseEnvironments.Length - 1)];
+            return baseEnvironments[Random.Range(0, baseEnvironments.Length)];
         }
-        else if (randProb < optionalAsBaseProb)
+        else if (randProb < optionalAsBaseProb + baseAsBaseProb)
         {
-            return optionalEnvironments[Random.Range(0, baseEnvironments.Length - 1)];
+            return optionalEnvironments[Random.Range(0, optionalEnvironments.Length)];
         }
         else 
         {
-            return mostlyOptionalEnvironments[Random.Range(0, baseEnvironments.Length - 1)];
+            return mostlyOptionalEnvironments[Random.Range(0, mostlyOptionalEnvironments.Length)];
         }
     }
 
@@ -69,7 +69,7 @@ public class TerrainManager : MonoBehaviour
 
     private TerrainType ChooseAdditionalTerrain(TerrainType baseTerrain)
     {
-        TerrainType randTerrain = baseTerrain.combinableTerrains[Random.Range(0, baseTerrain.combinableTerrains.Length - 1)];
+        TerrainType randTerrain = baseTerrain.combinableTerrains[Random.Range(0, baseTerrain.combinableTerrains.Length)];
 
         return randTerrain;
     }

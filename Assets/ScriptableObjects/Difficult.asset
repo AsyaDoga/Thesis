@@ -23,3 +23,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b1b5a87f98e524344818f26aac7a43ea, type: 2}
   composability: 1
   material: {fileID: 2100000, guid: 8d3c7551ba34a7c4a813321605f68afa, type: 2}
+  image: {fileID: 21300000, guid: a52aabe2671154d4fada4533843eac2f, type: 3}
