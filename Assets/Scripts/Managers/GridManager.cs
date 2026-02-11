@@ -90,11 +90,15 @@ public class GridManager : MonoBehaviour
                 if (leftPieces.Count <= 0)
                 {
                     // TODO DEBUG HERE
+                    int minWidth = ((TerrainType)terrain.terrainTypes[0]).minWidth;
+                    int minLength = ((TerrainType)terrain.terrainTypes[0]).minLength;
 
-                    randomWidth = Random.Range(10, maxWidth);
-                    randomLength = Random.Range(10, maxLength);
+                    Debug.Log(randomWidth + "   ++  " + randomLength);
 
-                    Debug.Log(randomWidth + "   --  " + randomLength);
+                    randomWidth = Random.Range(minWidth, maxWidth) * PIECE_MULTIPLIER;
+                    randomLength = Random.Range(minLength, maxLength) * PIECE_MULTIPLIER;
+
+                    Debug.Log(minWidth + "   --  " + maxWidth);
 
                     for (int i = 0; i < availableAreas.Length; i++) leftPieces.Add(i);
                 }
