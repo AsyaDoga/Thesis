@@ -4,7 +4,16 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/MainMenuScene.unity
+    guid: 3e9fd62df0dd9f24f8f194e57cd0b315
+  - enabled: 1
+    path: Assets/Scenes/MapBuildingScene.unity
+    guid: c850ee8c3b14cc8459e7e186857cf567
+  - enabled: 1
+    path: Assets/Scenes/TutorialScene.unity
+    guid: 1bee13b0f9290ca498ceddf7d1cba11f
   m_configObjects:
     com.unity.adaptiveperformance.simulator.provider_settings: {fileID: 11400000,
       guid: 35220fac32dccaa40a8bceb213a4cd45, type: 2}
