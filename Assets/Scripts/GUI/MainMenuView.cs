@@ -17,8 +17,8 @@ public class MainMenuView : AView
         tutorialButton.onClick.RemoveAllListeners();
         guidanceButton.onClick.RemoveAllListeners();
 
-        generateMapButton.onClick.AddListener(() => SceneManager.LoadScene(gameManager.MAP_SCENE_NO));
-        tutorialButton.onClick.AddListener(() => SceneManager.LoadScene(gameManager.TUTORIAL_SCENE_NO));
-        guidanceButton.onClick.AddListener(() => SceneManager.LoadScene(gameManager.GUIDANCE_SCENE_NO));
+        generateMapButton.onClick.AddListener(() => SceneManager.LoadScene(gameManager.MapSceneNo()));
+        tutorialButton.onClick.AddListener(() => SceneManager.LoadScene(gameManager.TutorialSceneNo()));
+        guidanceButton.onClick.AddListener(() => SceneManager.LoadScene(gameManager.GuidanceSceneNo()));
     }
 }

@@ -2,56 +2,54 @@ using Unity.VisualScripting;
 using UnityEditor.Playables;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    public readonly int MAIN_MENU_SCENE_NO = 0;
-    public readonly int MAP_SCENE_NO = 1 ;
-    public readonly int TUTORIAL_SCENE_NO = 2;
-    public readonly int GUIDANCE_SCENE_NO = 2;
 
-    public GameObject gridPrefab; 
+    [HideInInspector]public const int MAIN_MENU_SCENE_NO = 0;
+    [HideInInspector] public const int MAP_SCENE_NO = 1 ;
+    [HideInInspector] public const int TUTORIAL_SCENE_NO = 2;
+    [HideInInspector] public const int GUIDANCE_SCENE_NO = 3;
 
-    private GridManager gridManager;
+    [HideInInspector] public int MainMenuSceneNo() => MAIN_MENU_SCENE_NO;
+    [HideInInspector] public int MapSceneNo() => MAP_SCENE_NO;
+    [HideInInspector] public int TutorialSceneNo() => TUTORIAL_SCENE_NO;
+    [HideInInspector] public int GuidanceSceneNo() => GUIDANCE_SCENE_NO;
 
-    //! this will be removed from here later
-    public Button reshuffleButton;
+    [Header("Prefabs")]
+    GameObject gridPrefab;
+    
 
     public void Start()
     {
         DontDestroyOnLoad(gameObject);
-        //! this will be removed from here later
-        //.....
-        //CreateNewMap();
-
-        //reshuffleButton.onClick.RemoveAllListeners();
-        //reshuffleButton.onClick.AddListener(ButtonClickAction);
-        //.....
     }
 
     public void Update()
     {
-        if (Input.GetMouseButtonDown(0)){
-            RaycastHit2D hit;
+    }
 
-            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-            if (hit = Physics2D.Raycast(ray.origin, new Vector2(0, 0)))
-                Debug.Log(hit.collider.name);
-          
+    void LoadNextPhase()
+    {
+        switch (SceneManager.GetActiveScene().buildIndex)
+        {
+            case MAIN_MENU_SCENE_NO:
+                break;
+            case MAP_SCENE_NO:
+                CreateNewMap();
+                break;
+            case TUTORIAL_SCENE_NO:
+                break;
+            case GUIDANCE_SCENE_NO:
+                break;
         }
     }
 
     private void CreateNewMap()
     {
-        gridManager = Utility.Instance.CreateObject(gridPrefab).GetComponent<GridManager>();
+        GridManager gridManager = Utility.Instance.CreateObject(gridPrefab).GetComponent<GridManager>();
         Utility.Instance.DoActionAfter(0.1f, () => gridManager.Initialize());
-    }
-
-    //! this will be removed from here later
-    private void ButtonClickAction()
-    {
-        gridManager.Reset();
-        gridManager.CreateNewGrid();
     }
 }

@@ -23,12 +23,10 @@ public class GridManager : MonoBehaviour
     {
         Reset();
 
-        /*ChooseNewPiece();
-        ChooseNewPiece();*/
+        if(terrainManager == null)
+            terrainManager = Utility.Instance.CreateObject(terrainManagerPrefab).GetComponent<TerrainManager>();
 
-        terrainManager = Utility.Instance.CreateObject(terrainManagerPrefab).GetComponent<TerrainManager>();
-
-        CreateNewGrid(); // FOR TESTING
+        CreateNewGrid(); 
 
         //PrintList(availableAreasList);
     }
@@ -42,10 +40,12 @@ public class GridManager : MonoBehaviour
         pieces = null;
     }
 
+    /// <summary>
+    /// Creates the new grid from scratch
+    /// </summary>
     public void CreateNewGrid()
     {
         //Reset();
-
         int cntr = 0;
         while (!IsTheGridFullEnough() && cntr < 100)
         {
@@ -57,7 +57,7 @@ public class GridManager : MonoBehaviour
         gridUI.Initialize(GRID_LENGTH, GRID_WIDTH, pieces);
     }
 
-    private void ChooseNewPiece()
+    void ChooseNewPiece()
     {
         bool aPieceFound = false;
 
@@ -114,7 +114,7 @@ public class GridManager : MonoBehaviour
         }
     }
 
-    private void AddNewPiece(MapPiece newPiece)
+    void AddNewPiece(MapPiece newPiece)
     {
         if (pieces == null)
             pieces = new ArrayList();
@@ -126,7 +126,7 @@ public class GridManager : MonoBehaviour
        // Debug.Log(newPiece.ver_start + " " + newPiece.ver_end + " " + newPiece.hor_start + " " + newPiece.hor_end);
     }
 
-    private void UpdateTheAvailableAreas()
+    void UpdateTheAvailableAreas()
     {
         availableAreasList = new LinkedList<Sizes>();
         availableAreasList.AddLast(new Sizes()
@@ -139,7 +139,7 @@ public class GridManager : MonoBehaviour
         
         availableAreas = availableAreasList.ToArray();
     }
-    private void UpdateTheAvailableAreas(Sizes pieceSizes)
+    void UpdateTheAvailableAreas(Sizes pieceSizes)
     {
         LinkedListNode<Sizes> currentNode = availableAreasList.First;
         int i = 0;
@@ -218,7 +218,7 @@ public class GridManager : MonoBehaviour
         availableAreas = availableAreasList.ToArray();
     }
 
-    private LinkedListNode<Sizes> UpdateCurrentNode(LinkedListNode<Sizes> currentNode, LinkedListNode<Sizes> newNode, LinkedListNode<Sizes> willBeRemovedNode)
+    LinkedListNode<Sizes> UpdateCurrentNode(LinkedListNode<Sizes> currentNode, LinkedListNode<Sizes> newNode, LinkedListNode<Sizes> willBeRemovedNode)
     {
         if (willBeRemovedNode == currentNode)
         {
@@ -232,7 +232,7 @@ public class GridManager : MonoBehaviour
 
         return currentNode;
     }
-    private bool RemoveIncludingNodes(LinkedListNode<Sizes> newNode, LinkedListNode<Sizes> iteratorNode)
+    bool RemoveIncludingNodes(LinkedListNode<Sizes> newNode, LinkedListNode<Sizes> iteratorNode)
     {
         while (iteratorNode != newNode)
         {
@@ -259,7 +259,7 @@ public class GridManager : MonoBehaviour
         }
         return false;
     }
-    private bool AreOverlapping(Sizes a, Sizes b)
+    bool AreOverlapping(Sizes a, Sizes b)
     {
         if (a.hor_end <= b.hor_start || b.hor_end <= a.hor_start)
             return false;
@@ -270,17 +270,17 @@ public class GridManager : MonoBehaviour
         return true;
     }
 
-    public float GetFullPercentage()
+    float GetFullPercentage()
     {
         return fullArea * 100f / (GRID_LENGTH * GRID_WIDTH);
     }
 
-    private bool IsTheGridFullEnough()
+    bool IsTheGridFullEnough()
     {
         return GetFullPercentage() < 60f && GetFullPercentage() > 40f;
     }
 
-    private void PrintList(LinkedList<Sizes> list)
+    void PrintList(LinkedList<Sizes> list)
     {
         Debug.Log("List -----");
         LinkedListNode<Sizes> currentNode = list.First;
