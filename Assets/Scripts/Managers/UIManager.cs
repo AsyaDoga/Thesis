@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
@@ -7,6 +8,8 @@ public class UIManager : MonoBehaviour
 
     [SerializeField] private AView startingView;
     [SerializeField] private List<AView> views;
+    [SerializeField] private Button backButton;
+    [SerializeField] private Button nextButton;
     private AView _currentView;
     private readonly Stack<AView> _history = new Stack<AView>();
 
@@ -33,6 +36,20 @@ public class UIManager : MonoBehaviour
 
         if (startingView == null) return;
         Show(startingView, true);
+
+        InitializeButtons();
+    }
+
+    private void InitializeButtons()
+    {
+        if (backButton == null || nextButton == null)
+            return;
+
+        backButton.onClick.RemoveAllListeners();
+        nextButton.onClick.RemoveAllListeners();
+
+        backButton.onClick.AddListener(ShowLast);
+        nextButton.onClick.AddListener(ShowNext);
     }
 
     public static T GetView<T>() where T : AView
@@ -85,6 +102,13 @@ public class UIManager : MonoBehaviour
         if (Instance._history.Count <= 0) return;
         AView view = Instance._history.Pop();
         Show(view, false, false);
+    }
+
+    public static void ShowNext()
+    {
+        if (Instance._history.Count == Instance.views.Count - 1) return;
+        AView view = Instance.views[Instance._history.Count + 1];
+        Show(view, false, true);
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
