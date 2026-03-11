@@ -5,19 +5,22 @@ using UnityEngine;
 
 public class TutorialMapView : AView
 {
+    [SerializeField] GameObject gridPrefab;
     public override void Initialize()
     {
+        GridManager gridManager = Utility.Instance.CreateObject(gridPrefab).GetComponent<GridManager>();
+        Utility.Instance.DoActionAfter(0.1f, () => gridManager.Initialize());
     }
 
-    // Start is called before the first frame update
-    void Start()
+    public override void DoShow(object args)
     {
-        
+        base.DoShow(args);
+        UIManager.Instance.canvas.renderMode = RenderMode.ScreenSpaceCamera;
     }
 
-    // Update is called once per frame
-    void Update()
+    public override void DoHide()
     {
-        
+        base.DoHide();
+        UIManager.Instance.canvas.renderMode = RenderMode.ScreenSpaceOverlay;
     }
 }

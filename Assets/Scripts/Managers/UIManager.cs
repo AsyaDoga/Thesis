@@ -6,6 +6,8 @@ public class UIManager : MonoBehaviour
 {
     public static UIManager Instance { get; private set; }
 
+    public Canvas canvas;
+
     [SerializeField] private AView startingView;
     [SerializeField] private List<AView> views;
     [SerializeField] private Button backButton;

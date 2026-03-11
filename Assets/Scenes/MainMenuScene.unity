@@ -942,6 +942,8 @@ MonoBehaviour:
   startingView: {fileID: 4466270955638453164}
   views:
   - {fileID: 4466270955638453164}
+  backButton: {fileID: 0}
+  nextButton: {fileID: 0}
 --- !u!114 &3012619747093921403
 MonoBehaviour:
   m_ObjectHideFlags: 0
