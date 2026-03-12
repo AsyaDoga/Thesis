@@ -1,17 +1,26 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class InitiativeCheckView : AView
 {
     [SerializeField] InitiativeCheckPlayer[] players;
     [SerializeField] GameObject beforeRollView;
     [SerializeField] GameObject afterRollView;
+    [SerializeField] Button turnOrderButton;
+    [SerializeField] Button deploymentButton;
 
     public override void Initialize()
     {
         beforeRollView.SetActive(true);
         afterRollView.SetActive(false);
+
+        turnOrderButton.onClick.RemoveAllListeners();
+        turnOrderButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<ChooseTurnOrderView>(), false, true));
+
+        deploymentButton.onClick.RemoveAllListeners();
+        deploymentButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<ChooseDeploymentView>(), false, true));
 
         for (int i = 0; i < players.Length; i++)
             players[i].Initialize(() => CheckAllDiceRolled());

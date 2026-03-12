@@ -130,6 +130,11 @@ public class UIManager : MonoBehaviour
         Instance.backButton.gameObject.SetActive(activate);
     }
 
+    public static AView GetPrevView()
+    {
+        return Instance._history.Peek();
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void AutoCreateManager()
     {

@@ -23,9 +23,10 @@ public class GameManager : MonoBehaviour
     public GameObject gridPrefab;
     public GameObject chManagerPrefab;
 
-    private GridManager gridManager;
-    //[SerializeField] CharacterManager characterManager;
+    [HideInInspector] public int startingPlayerIndex;
+    [HideInInspector] public int activePlayerIndex; 
 
+    private GridManager gridManager;
 
     public void Start()
     {
