@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
+    public static GameManager Instance { get; private set; }
 
     [HideInInspector]public const int MAIN_MENU_SCENE_NO = 0;
     [HideInInspector] public const int MAP_SCENE_NO = 1 ;
@@ -19,19 +20,32 @@ public class GameManager : MonoBehaviour
     [HideInInspector] public int GuidanceSceneNo() => GUIDANCE_SCENE_NO;
 
     [Header("Prefabs")]
-    GameObject gridPrefab;
-    
+    public GameObject gridPrefab;
+    public GameObject chManagerPrefab;
+
+    private GridManager gridManager;
+    //[SerializeField] CharacterManager characterManager;
+
 
     public void Start()
     {
-        DontDestroyOnLoad(gameObject);
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else if (Instance != this)
+        {
+            Destroy(this.gameObject);
+        }
     }
 
     public void Update()
     {
     }
 
-    void LoadNextPhase()
+    //! depreciated
+    /*public void LoadNextPhase()
     {
         switch (SceneManager.GetActiveScene().buildIndex)
         {
@@ -41,15 +55,22 @@ public class GameManager : MonoBehaviour
                 CreateNewMap();
                 break;
             case TUTORIAL_SCENE_NO:
+                CreateTutorial();
                 break;
             case GUIDANCE_SCENE_NO:
                 break;
         }
+    }*/
+
+    public void CreateNewMap()
+    {
+        if (gridManager == null) gridManager = Utility.Instance.CreateObject(gridPrefab).GetComponent<GridManager>();
+        Utility.Instance.DoActionAfter(Time.deltaTime, () => gridManager.Initialize());
     }
 
-    private void CreateNewMap()
+    public void CreateTutorial()
     {
-        GridManager gridManager = Utility.Instance.CreateObject(gridPrefab).GetComponent<GridManager>();
-        Utility.Instance.DoActionAfter(0.1f, () => gridManager.Initialize());
+        /*if (characterManager == null) characterManager = Utility.Instance.CreateObject(chManagerPrefab).GetComponent<CharacterManager>();
+        Utility.Instance.DoActionAfter(Time.deltaTime, () => characterManager.Initialize());*/
     }
 }

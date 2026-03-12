@@ -939,6 +939,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b41ddb3cd357d92418e19a43771ead8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  canvas: {fileID: 0}
   startingView: {fileID: 4466270955638453164}
   views:
   - {fileID: 4466270955638453164}
@@ -1279,6 +1280,7 @@ MonoBehaviour:
   generateMapButton: {fileID: 3239533110260745137}
   tutorialButton: {fileID: 1187193659501522823}
   guidanceButton: {fileID: 3418085719494227392}
+  gameManager: {fileID: 8044672426474625625}
 --- !u!222 &5190200606588635023
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1468,6 +1470,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68633801fa873de49af017167ec22cae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gridPrefab: {fileID: 3309676032470422947, guid: d012c07f2be8de2459ba459fc39eb81f,
+    type: 3}
+  chManagerPrefab: {fileID: 5696109827274888307, guid: dca35b5ecc5d0444ea2791dee2f2f283,
+    type: 3}
+  gridManager: {fileID: 0}
+  characterManager: {fileID: 0}
 --- !u!114 &8044672426474625626
 MonoBehaviour:
   m_ObjectHideFlags: 0

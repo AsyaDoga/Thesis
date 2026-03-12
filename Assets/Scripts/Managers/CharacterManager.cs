@@ -1,0 +1,25 @@
+using System.Collections;
+using UnityEngine;
+
+public class CharacterManager : MonoBehaviour
+{
+    [SerializeField] Character[] tutorialStartCharacters1;
+    [SerializeField] Character[] tutorialStartCharacters2;
+
+    public void Initialize()
+    {
+
+    } 
+
+    public Character GetPartyLeader(int playerIndex)
+    {
+        switch(playerIndex)
+        {
+            case 0:
+                return tutorialStartCharacters1[0];
+            case 1:
+                return tutorialStartCharacters2[0];
+        }
+        return null;
+    }
+}

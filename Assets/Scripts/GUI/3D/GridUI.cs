@@ -44,7 +44,7 @@ public class GridUI : MonoBehaviour
             gp.SetMaterial(piece.terrain.material);
             gp.AddUI();
 
-            Debug.Log(piece.terrain.width + " " + piece.terrain.length);
+            //Debug.Log(piece.terrain.width + " " + piece.terrain.length);
 
             TerrainType tp2 = (TerrainType)piece.terrain.terrainTypes[1];
             TerrainType tp3 = (TerrainType)piece.terrain.terrainTypes[2];

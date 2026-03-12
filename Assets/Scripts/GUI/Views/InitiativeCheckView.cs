@@ -4,10 +4,6 @@ using UnityEngine;
 
 public class InitiativeCheckView : AView
 {
-    //? you'll delete them later
-    public int playerMorale1 = 3;
-    public int playerMorale2 = 4;
-
     [SerializeField] InitiativeCheckPlayer[] players;
     [SerializeField] GameObject beforeRollView;
     [SerializeField] GameObject afterRollView;
@@ -19,6 +15,20 @@ public class InitiativeCheckView : AView
 
         for (int i = 0; i < players.Length; i++)
             players[i].Initialize(() => CheckAllDiceRolled());
+    }
+
+    public override void DoShow(object args)
+    {
+        base.DoShow(args);
+
+        UIManager.ActivateNextButton(false);
+    }
+
+    public override void DoHide()
+    {
+        base.DoHide();
+
+        Initialize();
     }
 
     bool CheckAllDiceRolled()
@@ -34,11 +44,12 @@ public class InitiativeCheckView : AView
 
     void DecideWhoStartsFirst()
     {
-        int startingPlayer = players[0].dice.GetResult() + playerMorale1 < players[1].dice.GetResult() + playerMorale2 ? 1 : 0;
+        int startingPlayer = players[0].GetInitiativeTotal() < players[1].GetInitiativeTotal() ? 1 : 0;
         for (int i = 0; i < players.Length; i++)
             if (i != startingPlayer) players[i].SetInactive();
 
         beforeRollView.SetActive(false);
         afterRollView.SetActive(true);
+        UIManager.ActivateBackButton(false);
     }
 }

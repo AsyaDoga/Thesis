@@ -2,6 +2,8 @@ using UnityEngine;
 
 public abstract class AView : MonoBehaviour
 {
+    protected GameManager gameManager;
+
     public abstract void Initialize();
     public virtual void DoHide()
     {

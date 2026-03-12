@@ -8,7 +8,6 @@ public class MainMenuView : AView
     public Button tutorialButton;
     public Button guidanceButton;
 
-    private GameManager gameManager;
     public override void Initialize()
     {
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
@@ -20,5 +19,9 @@ public class MainMenuView : AView
         generateMapButton.onClick.AddListener(() => SceneManager.LoadScene(gameManager.MapSceneNo()));
         tutorialButton.onClick.AddListener(() => SceneManager.LoadScene(gameManager.TutorialSceneNo()));
         guidanceButton.onClick.AddListener(() => SceneManager.LoadScene(gameManager.GuidanceSceneNo()));
+
+        generateMapButton.onClick.AddListener(() => Utility.Instance.DoActionAfter(Time.deltaTime, gameManager.CreateNewMap));
+        //tutorialButton.onClick.AddListener(() => Utility.Instance.DoActionAfter(Time.deltaTime, gameManager.CreateTutorial));
+        //guidanceButton.onClick.AddListener(() => gameManager.LoadNextPhase());
     }
 }

@@ -5,20 +5,30 @@ using UnityEngine;
 
 public class InitiativeCheckPlayer : MonoBehaviour
 {
-    //? you'll delete them later
-    public int morale = 3;
+    [SerializeField] int playerIndex ;
 
     [SerializeField] TextMeshProUGUI moraleObj;
     public Dice dice;
 
     public void Initialize(System.Action action = null)
     {
-        moraleObj.text = "+ Morale: " + morale;
+        moraleObj.text = "+ Morale: " + GetMorale();
         dice.Initialize(action);
     }
+
 
     public void SetInactive()
     {
         gameObject.SetActive(false);
+    }
+
+    public int GetInitiativeTotal()
+    {
+        return dice.GetResult() + GetMorale();
+    }
+
+    int GetMorale()
+    {
+        return GameObject.Find("CharacterManager").GetComponent<CharacterManager>().GetPartyLeader(playerIndex).Morale;
     }
 }

@@ -102,6 +102,7 @@ public class UIManager : MonoBehaviour
     public static void ShowLast()
     {
         if (Instance._history.Count <= 0) return;
+        ActivateNextBackButtons();
         AView view = Instance._history.Pop();
         Show(view, false, false);
     }
@@ -109,8 +110,24 @@ public class UIManager : MonoBehaviour
     public static void ShowNext()
     {
         if (Instance._history.Count == Instance.views.Count - 1) return;
+        ActivateNextBackButtons();
         AView view = Instance.views[Instance._history.Count + 1];
         Show(view, false, true);
+    }
+
+    public static void ActivateNextBackButtons()
+    {
+        ActivateNextButton(true);
+        ActivateBackButton(true);
+    }
+    public static void ActivateNextButton(bool activate)
+    {
+        Instance.nextButton.gameObject.SetActive(activate);
+    }
+
+    public static void ActivateBackButton(bool activate)
+    {
+        Instance.backButton.gameObject.SetActive(activate);
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]

@@ -39,7 +39,6 @@ public class Dice: MonoBehaviour
     {
         int result = Random.Range(1,7);
         RollDiceAnim(result);
-        Debug.Log("dice " + result);
     }
 
     void RollDiceAnim(int result)

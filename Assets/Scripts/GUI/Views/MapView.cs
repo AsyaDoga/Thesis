@@ -5,10 +5,11 @@ using UnityEngine.UI;
 public class MapView : AView
 {
     [SerializeField] public Button reshuffleButton;
-    [SerializeField] public GridManager gridManager;
 
     public override void Initialize()
-    {      
+    {
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+
         reshuffleButton.onClick.RemoveAllListeners();
         reshuffleButton.onClick.AddListener(ButtonClickAction);
         ButtonClickAction();
@@ -16,6 +17,6 @@ public class MapView : AView
 
     void ButtonClickAction()
     {
-        gridManager.Initialize();
+        gameManager.CreateNewMap();
     }
 }
