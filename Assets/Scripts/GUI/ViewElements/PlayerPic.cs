@@ -12,6 +12,6 @@ public class PlayerPic : MonoBehaviour
     {
         image.sprite = sprite;
         button.onClick.RemoveAllListeners();
-        button.onClick.AddListener(() => buttonAction());
+        if (buttonAction != null) button.onClick.AddListener(() => buttonAction());
     }
 }

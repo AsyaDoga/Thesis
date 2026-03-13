@@ -22,4 +22,16 @@ public class CharacterManager : MonoBehaviour
         }
         return null;
     }
+
+    public Character[] GetParty(int playerIndex)
+    {
+        switch (playerIndex)
+        {
+            case 0:
+                return tutorialStartCharacters1;
+            case 1:
+                return tutorialStartCharacters2;
+        }
+        return null;
+    }
 }
