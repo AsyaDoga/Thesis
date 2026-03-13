@@ -8,14 +8,7 @@ public class PlayerPic : MonoBehaviour
     [SerializeField] Button button;
     [SerializeField] Image image;
 
-    public void Initialize(System.Action buttonAction)
-    {
-        button.onClick.RemoveAllListeners();
-        button.onClick.AddListener(() => buttonAction());
-    }
-
-    // TODO fix by adding sprite
-    public void Initialize(Sprite sprite, System.Action buttonAction)
+    public void Initialize(Sprite sprite, System.Action buttonAction = null)
     {
         image.sprite = sprite;
         button.onClick.RemoveAllListeners();

@@ -1,9 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class StrategicPhaseView : AView
 {
+    [SerializeField] PlayerPic activePlayer;
     public override void Initialize()
     {
     }
@@ -13,5 +15,7 @@ public class StrategicPhaseView : AView
         base.DoShow(args);
 
         UIManager.ActivateBackButton(false);
+
+        activePlayer.Initialize(characterManager.GetPartyLeader(gameManager.activePlayerIndex).sprite);
     }
 }

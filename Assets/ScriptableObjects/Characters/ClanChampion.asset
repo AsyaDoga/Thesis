@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32f597d9a69cc3b43a5038441a34fc1b, type: 3}
   m_Name: ClanChampion
   m_EditorClassIdentifier: 
+  sprite: {fileID: 21300000, guid: 0449875cb97300245b23cd18b27fd051, type: 3}
   roles: 00000000
   size: 1
   Stamina: 2

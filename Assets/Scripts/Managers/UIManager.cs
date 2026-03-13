@@ -32,6 +32,7 @@ public class UIManager : MonoBehaviour
     {
         foreach (var view in views)
         {
+            view.Set();
             view.Initialize();
             view.DoHide();
         }

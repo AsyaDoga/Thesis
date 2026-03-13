@@ -4,19 +4,13 @@ using UnityEngine;
 
 public class LeaderSelectionView : AView
 {
+    [SerializeField] PlayerPic[] playerPics;
+
     public override void Initialize()
     {
-    }
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        for (int i = 0; i < playerPics.Length; i++)
+        {
+            playerPics[i].Initialize(characterManager.GetPartyLeader(i).sprite);
+        }
     }
 }

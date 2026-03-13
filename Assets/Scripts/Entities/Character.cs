@@ -6,6 +6,7 @@ using UnityEngine;
 
 public class Character : ScriptableObject
 {
+    public Sprite sprite;
     public Role[] roles;
     public Size size;
     public int Stamina;

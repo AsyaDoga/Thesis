@@ -11,7 +11,8 @@ public class ChooseTurnOrderView : AView
 
         for (int i = 0; i < playerPics.Length; i++)
         {
-            playerPics[i].Initialize(() => PlayerPicClickAction(i));
+            int a = i;
+            playerPics[i].Initialize(characterManager.GetPartyLeader(i).sprite, () => PlayerPicClickAction(a));
         }
     }
     public override void DoShow(object args)
@@ -24,7 +25,10 @@ public class ChooseTurnOrderView : AView
 
     void PlayerPicClickAction(int playerIndex)
     {
+        Debug.Log(playerIndex);
         gameManager.startingPlayerIndex = playerIndex;
+        gameManager.activePlayerIndex = playerIndex;
+
         if (UIManager.GetPrevView() == UIManager.GetView<ChangePlayerView>())
             UIManager.ShowNext();
         else

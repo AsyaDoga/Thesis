@@ -23,7 +23,10 @@ public class InitiativeCheckView : AView
         deploymentButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<ChooseDeploymentView>(), false, true));
 
         for (int i = 0; i < players.Length; i++)
-            players[i].Initialize(() => CheckAllDiceRolled());
+        {
+            Character partyLeader = characterManager.GetPartyLeader(i);
+            players[i].Initialize(partyLeader.sprite, partyLeader.Morale, () => CheckAllDiceRolled());
+        }
     }
 
     public override void DoShow(object args)

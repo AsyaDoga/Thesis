@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32f597d9a69cc3b43a5038441a34fc1b, type: 3}
   m_Name: Onitaoshi
   m_EditorClassIdentifier: 
+  sprite: {fileID: 21300000, guid: 7b795dab4b9235b44a5dadc4ec5416c5, type: 3}
   roles: 0000000001000000
   size: 1
   Stamina: 2
