@@ -15,6 +15,7 @@ public class TPActivationView : AView
     public override void DoShow(object args)
     {
         base.DoShow(args);
+        UIManager.ActivateNextButton(false);
 
         activePlayer.Initialize(characterManager.GetPartyLeader(gameManager.activePlayerIndex).sprite);
 
@@ -23,8 +24,13 @@ public class TPActivationView : AView
 
         for (int i = 0; i < playerCharacters.Length; i++)
         {
+            int a = i;
             PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, continerPlayer).GetComponent<PlayerPic>();
-            pic.Initialize(characterManager.GetParty(reactivePlayerIndex)[i].sprite);
+            pic.Initialize(characterManager.GetParty(reactivePlayerIndex)[i].sprite, delegate
+            {
+                gameManager.activePlayerActiveModelIndex = a;
+                UIManager.Show(UIManager.GetView<TPMovementView>(), false, true);
+            });
         }
     }
 }

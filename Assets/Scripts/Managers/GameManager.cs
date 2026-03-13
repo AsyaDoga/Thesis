@@ -24,7 +24,8 @@ public class GameManager : MonoBehaviour
     public GameObject chManagerPrefab;
 
     [HideInInspector] public int startingPlayerIndex;
-    [HideInInspector] public int activePlayerIndex; 
+    [HideInInspector] public int activePlayerIndex;
+    [HideInInspector] public int activePlayerActiveModelIndex;
 
     private GridManager gridManager;
 

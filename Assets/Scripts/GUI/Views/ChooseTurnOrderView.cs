@@ -25,7 +25,6 @@ public class ChooseTurnOrderView : AView
 
     void PlayerPicClickAction(int playerIndex)
     {
-        Debug.Log(playerIndex);
         gameManager.startingPlayerIndex = playerIndex;
         gameManager.activePlayerIndex = playerIndex;
 
