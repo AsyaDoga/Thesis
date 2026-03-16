@@ -13,3 +13,7 @@ MonoBehaviour:
   m_Name: Gargoyle
   m_EditorClassIdentifier: 
   targetPriority: 2
+  activeActions: []
+  references:
+    version: 2
+    RefIds: []
