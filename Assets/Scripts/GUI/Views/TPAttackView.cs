@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public class TPAttackView : AView
 {
-    [SerializeField] PlayerPic reactivePlayer;
+    [SerializeField] PlayerPic playerPic;
     [SerializeField] Transform continerPlayer;
     [SerializeField] GameObject playerPicPrefab;
 
@@ -15,6 +15,8 @@ public class TPAttackView : AView
     [SerializeField] Button noBtn;
 
     [SerializeField] GameObject[] views;
+
+    bool isReaction;
 
     public override void Initialize()
     {
@@ -37,9 +39,13 @@ public class TPAttackView : AView
     {
         base.DoShow(args);
 
+        Show(0);
         UIManager.ActivateNextButton(false);
 
-        reactivePlayer.Initialize(characterManager.GetPartyLeader(gameManager.activePlayerIndex).sprite);
+        isReaction = UIManager.GetPrevView() == UIManager.GetView<TPReactionView>();
+        int reactivePlayerIndex = gameManager.activePlayerIndex == 0 ? 1 : 0;
+
+        playerPic.Initialize(characterManager.GetPartyLeader(isReaction ? gameManager.activePlayerIndex : reactivePlayerIndex).sprite);
 
         Character[] playerCharacters = characterManager.GetParty(gameManager.activePlayerIndex);
 
@@ -47,7 +53,7 @@ public class TPAttackView : AView
         {
             int a = i;
             PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, continerPlayer).GetComponent<PlayerPic>();
-            pic.Initialize(characterManager.GetParty(gameManager.activePlayerIndex)[i].sprite, delegate
+            pic.Initialize(characterManager.GetParty(isReaction ? gameManager.activePlayerIndex : reactivePlayerIndex)[i].sprite, delegate
             {
                 Show(1);
             });
@@ -57,5 +63,25 @@ public class TPAttackView : AView
     void Show(int viewNo)
     {
         for (int i = 0; i < views.Length; i++) { views[i].SetActive(i == viewNo); }
+
+        CheckIfLastView(viewNo);
+    }
+
+    void CheckIfLastView(int viewNo)
+    {
+        if (viewNo == views.Length - 1)
+        {
+            UIManager.OverrideNextButton(() => UIManager.Show(isReaction ? UIManager.GetView<TPActionView>() : UIManager.GetView<TPResolutionView>(), false, true));
+            UIManager.ActivateNextButton(true);
+        }
+    }
+    public override void DoHide()
+    {
+        base.DoHide();
+
+        foreach (Transform child in continerPlayer)
+        {
+            Destroy(child.gameObject);
+        }
     }
 }

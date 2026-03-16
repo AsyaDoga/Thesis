@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -27,7 +28,10 @@ public class UIManager : MonoBehaviour
             Destroy(this.gameObject);
         }
     }
-
+    public static int getHistCount()
+    {
+        return Instance._history.Count;
+    }
     private void Start()
     {
         foreach (var view in views)
@@ -53,6 +57,15 @@ public class UIManager : MonoBehaviour
 
         backButton.onClick.AddListener(ShowLast);
         nextButton.onClick.AddListener(ShowNext);
+
+        ActivateBackButton(true);
+        ActivateNextButton(true);
+    }
+
+    public static void OverrideNextButton(Action action)
+    {
+        Instance.nextButton.onClick.RemoveAllListeners();
+        Instance.nextButton.onClick.AddListener(() => action());
     }
 
     public static T GetView<T>() where T : AView
@@ -96,6 +109,7 @@ public class UIManager : MonoBehaviour
             Instance._currentView.DoHide();
         }
 
+        Instance.InitializeButtons();
         view.DoShow(args);
         Instance._currentView = view;
     }
@@ -110,6 +124,7 @@ public class UIManager : MonoBehaviour
 
     public static void ShowNext()
     {
+        Debug.Log(Instance._history.Count);
         if (Instance._history.Count == Instance.views.Count - 1) return;
         ActivateNextBackButtons();
         AView view = Instance.views[Instance._history.Count + 1];
@@ -129,6 +144,14 @@ public class UIManager : MonoBehaviour
     public static void ActivateBackButton(bool activate)
     {
         Instance.backButton.gameObject.SetActive(activate);
+    }
+
+    public static void CleanUpTill(AView view)
+    {
+        while (Instance._history.Count > 0 && GetPrevView() != view)
+        {
+            Instance._history.Pop();
+        }
     }
 
     public static AView GetPrevView()

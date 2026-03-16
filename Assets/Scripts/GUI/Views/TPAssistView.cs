@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class TPAssistView : AView
 {
-    [SerializeField] PlayerPic reactivePlayer;
+    [SerializeField] PlayerPic playerPic;
     [SerializeField] Transform continerPlayer;
     [SerializeField] GameObject playerPicPrefab;
 
@@ -19,9 +19,11 @@ public class TPAssistView : AView
 
         UIManager.ActivateNextButton(false);
 
+        bool isReaction = UIManager.GetPrevView() == UIManager.GetView<TPReactionView>();
+        Debug.Log("is reaction " + isReaction);
         int reactivePlayerIndex = gameManager.activePlayerIndex == 0 ? 1 : 0;
 
-        reactivePlayer.Initialize(characterManager.GetPartyLeader(reactivePlayerIndex).sprite);
+        playerPic.Initialize(characterManager.GetPartyLeader(isReaction ? reactivePlayerIndex : gameManager.activePlayerIndex).sprite);
 
         Character[] playerCharacters = characterManager.GetParty(reactivePlayerIndex);
 
@@ -29,10 +31,23 @@ public class TPAssistView : AView
         {
             int a = i;
             PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, continerPlayer).GetComponent<PlayerPic>();
-            pic.Initialize(characterManager.GetParty(reactivePlayerIndex)[i].sprite, delegate
+            pic.Initialize(characterManager.GetParty(isReaction ? reactivePlayerIndex : gameManager.activePlayerIndex)[i].sprite, delegate
             {
-                UIManager.Show(UIManager.GetView<TPActionView>(), false, true);
+                if (isReaction)
+                    UIManager.Show(UIManager.GetView<TPActionView>(), false, true);
+                else
+                    UIManager.Show(UIManager.GetView<TPResolutionView>(), false, true);
             });
+        }
+    }
+
+    public override void DoHide()
+    {
+        base.DoHide();
+
+        foreach (Transform child in continerPlayer)
+        {
+            Destroy(child.gameObject);
         }
     }
 }

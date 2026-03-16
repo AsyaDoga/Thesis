@@ -29,6 +29,8 @@ public class TPReactionView : AView
         dodgeButton.onClick.RemoveAllListeners();
         dodgeButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPDodgeView>(), false, true));
     }
+
+    // TODO HANDLE NEXT button
     public override void DoShow(object args)
     {
         base.DoShow(args);
@@ -36,7 +38,6 @@ public class TPReactionView : AView
         UIManager.ActivateNextButton(true);
 
         int reactivePlayerIndex = gameManager.activePlayerIndex == 0 ? 1 : 0;
-
         reactivePlayer.Initialize(characterManager.GetPartyLeader(reactivePlayerIndex).sprite);
 
         Character[] playerCharacters = characterManager.GetParty(reactivePlayerIndex);
