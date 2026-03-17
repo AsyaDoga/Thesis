@@ -5,7 +5,7 @@ using UnityEngine;
 
 [CreateAssetMenu(menuName = "ScriptableObjects/Enemy")]
 
-class Enemy : ScriptableObject
+public class Enemy : ScriptableObject
 {
     [SerializeField] Target targetPriority;
     [SerializeReference] public List<CharacterAction> activeActions;

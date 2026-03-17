@@ -27,6 +27,9 @@ public class GameManager : MonoBehaviour
     [HideInInspector] public int activePlayerIndex;
     [HideInInspector] public int activePlayerActiveModelIndex;
 
+    [HideInInspector] public bool isTutorial;
+    [HideInInspector] public bool isPvP;
+
     private GridManager gridManager;
 
     public void Start()
@@ -46,23 +49,23 @@ public class GameManager : MonoBehaviour
     {
     }
 
-    //! depreciated
-    /*public void LoadNextPhase()
+    public void LoadNextPhase()
     {
-        switch (SceneManager.GetActiveScene().buildIndex)
+        //! depreciated
+        /*switch (SceneManager.GetActiveScene().buildIndex)
         {
             case MAIN_MENU_SCENE_NO:
                 break;
             case MAP_SCENE_NO:
-                CreateNewMap();
                 break;
             case TUTORIAL_SCENE_NO:
-                CreateTutorial();
                 break;
             case GUIDANCE_SCENE_NO:
                 break;
-        }
-    }*/
+        }*/
+        Debug.Log("aa");
+        isTutorial = SceneManager.GetActiveScene().buildIndex == TUTORIAL_SCENE_NO;
+    }
 
     public void CreateNewMap()
     {
@@ -70,9 +73,4 @@ public class GameManager : MonoBehaviour
         Utility.Instance.DoActionAfter(Time.deltaTime, () => gridManager.Initialize());
     }
 
-    public void CreateTutorial()
-    {
-        /*if (characterManager == null) characterManager = Utility.Instance.CreateObject(chManagerPrefab).GetComponent<CharacterManager>();
-        Utility.Instance.DoActionAfter(Time.deltaTime, () => characterManager.Initialize());*/
-    }
 }

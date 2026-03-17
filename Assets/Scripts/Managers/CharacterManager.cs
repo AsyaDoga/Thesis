@@ -6,20 +6,26 @@ public class CharacterManager : MonoBehaviour
     [SerializeField] Character[] tutorialStartCharacters1;
     [SerializeField] Character[] tutorialStartCharacters2;
 
-    public void Initialize()
-    {
+    GameManager gameManager;
 
-    } 
+    public void Awake()
+    {
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+    }
 
     public Character GetPartyLeader(int playerIndex)
     {
-        switch(playerIndex)
+        if(gameManager.isTutorial)
         {
-            case 0:
-                return tutorialStartCharacters1[0];
-            case 1:
-                return tutorialStartCharacters2[0];
+            switch (playerIndex)
+            {
+                case 0:
+                    return tutorialStartCharacters1[0];
+                case 1:
+                    return tutorialStartCharacters2[0];
+            }
         }
+        
         return null;
     }
 

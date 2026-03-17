@@ -666,7 +666,7 @@ GameObject:
   - component: {fileID: 8294430793931236170}
   - component: {fileID: 3418085719494227392}
   m_Layer: 5
-  m_Name: Guidance Button
+  m_Name: Assistant Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1279,8 +1279,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   generateMapButton: {fileID: 3239533110260745137}
   tutorialButton: {fileID: 1187193659501522823}
-  guidanceButton: {fileID: 3418085719494227392}
-  gameManager: {fileID: 8044672426474625625}
+  assistantButton: {fileID: 3418085719494227392}
 --- !u!222 &5190200606588635023
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1474,8 +1473,11 @@ MonoBehaviour:
     type: 3}
   chManagerPrefab: {fileID: 5696109827274888307, guid: dca35b5ecc5d0444ea2791dee2f2f283,
     type: 3}
-  gridManager: {fileID: 0}
-  characterManager: {fileID: 0}
+  startingPlayerIndex: 0
+  activePlayerIndex: 0
+  activePlayerActiveModelIndex: 0
+  isTutorial: 0
+  isPvP: 0
 --- !u!114 &8044672426474625626
 MonoBehaviour:
   m_ObjectHideFlags: 0
