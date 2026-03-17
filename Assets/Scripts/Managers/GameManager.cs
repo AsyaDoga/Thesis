@@ -21,7 +21,6 @@ public class GameManager : MonoBehaviour
 
     [Header("Prefabs")]
     public GameObject gridPrefab;
-    public GameObject chManagerPrefab;
 
     [HideInInspector] public int startingPlayerIndex;
     [HideInInspector] public int activePlayerIndex;
@@ -63,8 +62,10 @@ public class GameManager : MonoBehaviour
             case GUIDANCE_SCENE_NO:
                 break;
         }*/
-        Debug.Log("aa");
+        
         isTutorial = SceneManager.GetActiveScene().buildIndex == TUTORIAL_SCENE_NO;
+
+        GameObject.Find("CharacterManager").GetComponent<CharacterManager>().SetCharacters(this);
     }
 
     public void CreateNewMap()

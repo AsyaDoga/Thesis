@@ -1,29 +1,78 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using Alchemy.Editor;
+using Alchemy.Serialization;
 
-public class CharacterManager : MonoBehaviour
+[AlchemySerialize]
+public partial class CharacterManager : MonoBehaviour
 {
     [SerializeField] Character[] tutorialStartCharacters1;
     [SerializeField] Character[] tutorialStartCharacters2;
 
-    GameManager gameManager;
+    List<Character> player1Characters;
+    List<Character> player2Characters;
 
-    public void Awake()
+    Character player1Leader;
+    Character player2Leader;
+
+    // TODO implement character selections for factions
+    [AlchemySerializeField, NonSerialized] Dictionary<Faction, List<Character>> characterDictionary = new();
+
+    public void SetCharacters(GameManager gameManager)
     {
-        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+        if (gameManager.isTutorial)
+        {
+            player1Characters = new List<Character>(tutorialStartCharacters1);
+            player2Characters = new List<Character>(tutorialStartCharacters2);
+            player1Leader = tutorialStartCharacters1[0];
+            player2Leader = tutorialStartCharacters2[0];
+        }
+        else
+        {
+            player1Characters = new List<Character>();
+            if (gameManager.isPvP)
+            {
+                player2Characters = new List<Character>();
+            }
+        }
+    }
+
+    public void AddToParty(int playerIndex, Character newCh)
+    {
+        switch (playerIndex)
+        {
+            case 0:
+                player1Characters.Add(newCh);
+                break;
+            case 1:
+                player2Characters.Add(newCh);
+                break;
+        }
+    }
+
+    public void SelectLeader(int playerIndex, int leaderIndex)
+    {
+        switch (playerIndex)
+        {
+            case 0:
+                player1Leader = player1Characters[leaderIndex];
+                break;
+            case 1:
+                player2Leader = player2Characters[leaderIndex];
+                break;
+        }
     }
 
     public Character GetPartyLeader(int playerIndex)
     {
-        if(gameManager.isTutorial)
+        switch (playerIndex)
         {
-            switch (playerIndex)
-            {
-                case 0:
-                    return tutorialStartCharacters1[0];
-                case 1:
-                    return tutorialStartCharacters2[0];
-            }
+            case 0:
+                return player1Leader;
+            case 1:
+                return player2Leader;
         }
         
         return null;
@@ -34,10 +83,19 @@ public class CharacterManager : MonoBehaviour
         switch (playerIndex)
         {
             case 0:
-                return tutorialStartCharacters1;
+                return player1Characters.ToArray();
             case 1:
-                return tutorialStartCharacters2;
+                return player2Characters.ToArray();
         }
         return null;
+    }
+
+    enum Faction
+    {
+        SandKingdom,
+        EmpireofSoga,
+        CoalitionofThenion,
+        HelianLeague,
+        Neutral,
     }
 }

@@ -2,24 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PartySelectionView : CarouselView
+public class PartySelectionView : PartySelectionTutorialView
 {
-    public override void Initialize()
+    protected override Character[] GetCharactersToShow(int playerIndex)
     {
-        for (int i = 0; i < GetPlayerCount(); i++)
-        {
-            GameObject player = Utility.Instance.CreateObject(playerModelsPrefab, container);
-            Character[] playerCharacters = characterManager.GetParty(i);
-
-            for (int j = 0; j < playerCharacters.Length; j++)
-            {
-                PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, player.GetComponent<Carousel>().contentArea).GetComponent<PlayerPic>();
-                pic.Initialize(characterManager.GetParty(i)[j].sprite);
-            }
-        }
+        return characterManager.GetParty(playerIndex);
     }
 
-    protected virtual int GetPlayerCount()
+    protected override int GetPlayerCount()
     {
         return gameManager.isPvP ? 2 : 1; 
     }

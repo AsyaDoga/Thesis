@@ -11008,6 +11008,12 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1246076509705076822, guid: dca35b5ecc5d0444ea2791dee2f2f283,
+        type: 3}
+      propertyPath: __alchemySerializationData_CharacterManager.characterDictionary.data
+      value: "[\n    {\n        \"Key\": 0,\n        \"Value\": {\n            \"characters\":
+        null\n        }\n    }\n]"
+      objectReference: {fileID: 0}
     - target: {fileID: 5696109827274888307, guid: dca35b5ecc5d0444ea2791dee2f2f283,
         type: 3}
       propertyPath: m_Name
@@ -12073,7 +12079,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canvas: {fileID: 61169625371729986}
-  startingView: {fileID: 0}
+  startingView: {fileID: 324302711}
   views:
   - {fileID: 324302711}
   - {fileID: 229902502}
