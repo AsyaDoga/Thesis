@@ -21,7 +21,7 @@ public class PartySelectionTutorialView : CarouselView
             for (int j = 0; j < playerCharacters.Length; j++)
             {
                 PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, player.GetComponent<Carousel>().contentArea).GetComponent<PlayerPic>();
-                pic.Initialize(characterManager.GetParty(i)[j].sprite);
+                pic.Initialize(GetSprite(i, j)); //? issue getParty
             }
         }
     }
@@ -29,5 +29,9 @@ public class PartySelectionTutorialView : CarouselView
     protected virtual Character[] GetCharactersToShow(int playerIndex)
     {
         return characterManager.GetParty(playerIndex);
+    }
+    protected virtual Sprite GetSprite(int playerIndex, int spriteIndex)
+    {
+        return characterManager.GetParty(playerIndex)[spriteIndex].sprite;
     }
 }

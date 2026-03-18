@@ -6,7 +6,11 @@ public class PartySelectionView : PartySelectionTutorialView
 {
     protected override Character[] GetCharactersToShow(int playerIndex)
     {
-       // Character[] characters = characterManager.GetFactionCharacters()
-        return characterManager.GetParty(playerIndex);
+        return characterManager.GetFactionCharacters(gameManager.players[playerIndex].faction);
+    }
+
+    protected override Sprite GetSprite(int playerIndex, int spriteIndex)
+    {
+        return GetCharactersToShow(playerIndex)[spriteIndex].sprite;
     }
 }

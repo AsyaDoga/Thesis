@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    CharacterManager.Faction faction;
+    [HideInInspector] public CharacterManager.Faction faction { private set; get; }
     Character[] characters;
     int leaderIndex;
 
