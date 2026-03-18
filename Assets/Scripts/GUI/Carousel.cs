@@ -1,7 +1,9 @@
 
 using System;
+using System.ComponentModel;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 
@@ -18,9 +20,10 @@ public class Carousel : MonoBehaviour
     [Header("Page Settings")]
     public float swipeThreshold = 50f;
     public float snapForce;
-    private bool isSnapped;
 
-    private float snapSpeed;  
+    private bool isSnapped;
+    private float snapSpeed;
+    private int chosenPicCount;
 
     void Start()
     {
@@ -54,5 +57,33 @@ public class Carousel : MonoBehaviour
     public void SetText(String text)
     {
         this.text.text = text; 
+    }
+
+    public void HandleSelection(PlayerPic pic, bool moreThanOne = false)
+    {
+        if (!pic.IsSelected()) chosenPicCount++;
+
+        if (!moreThanOne)
+        {
+            foreach (Transform child in contentArea)
+            {
+                PlayerPic p = child.GetComponent<PlayerPic>();
+                if(p != pic)
+                {
+                    if (p.IsSelected()) chosenPicCount--;
+                }     
+                p.SetSelected(false);
+            }
+        }
+
+        if (moreThanOne && pic.IsSelected()) chosenPicCount--;
+        pic.SetSelected(!pic.IsSelected());
+
+        Debug.Log(chosenPicCount);
+    }
+
+    public bool HasChosenAtLeastOne()
+    {
+        return chosenPicCount > 0;
     }
 }

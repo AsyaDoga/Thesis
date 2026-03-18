@@ -1342,7 +1342,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &229902501
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11008,14 +11008,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1246076509705076822, guid: dca35b5ecc5d0444ea2791dee2f2f283,
-        type: 3}
-      propertyPath: __alchemySerializationData_CharacterManager.characterDictionary.data
-      value: "[\n    {\n        \"Key\": 0,\n        \"Value\": [\n            0,\n           
-        1,\n            2\n        ]\n    },\n    {\n        \"Key\": 1,\n       
-        \"Value\": [\n            1,\n            0,\n            2\n        ]\n   
-        }\n]"
-      objectReference: {fileID: 0}
     - target: {fileID: 5696109827274888307, guid: dca35b5ecc5d0444ea2791dee2f2f283,
         type: 3}
       propertyPath: m_Name

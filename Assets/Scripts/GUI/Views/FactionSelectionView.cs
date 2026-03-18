@@ -1,11 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Xml;
+using Unity.VisualScripting;
 using UnityEngine;
 using static CharacterManager;
 
 public class FactionSelectionView : CarouselView
 {
+    int factionsChosen;
     public override void Initialize()
     {
     }
@@ -27,8 +29,11 @@ public class FactionSelectionView : CarouselView
                 PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, player.GetComponent<Carousel>().contentArea).GetComponent<PlayerPic>();
                 pic.Initialize(fact.Value, delegate
                 {
+                    player.GetComponent<Carousel>().HandleSelection(pic);
+
                     gameManager.players[a].SetFaction(fact.Key);
-                    UIManager.ShowNext();
+
+                    CheckForNextScreen();
                 });
             }
         }

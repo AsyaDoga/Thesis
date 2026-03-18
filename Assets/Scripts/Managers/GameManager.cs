@@ -83,9 +83,13 @@ public class GameManager : MonoBehaviour
 
         for (int i = 0; i < playerCount; i++)
         {
-            players[i] = new Player();
+            players[i] = isTutorial ? new Player(GameObject.Find("CharacterManager").GetComponent<CharacterManager>().GetTutorialCharacters(i))
+                                    : new Player();
         }
 
+        //? will be depreciated
         GameObject.Find("CharacterManager").GetComponent<CharacterManager>().SetCharacters(this);
+
+
     }
 }

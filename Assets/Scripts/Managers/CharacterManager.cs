@@ -8,9 +8,10 @@ using Alchemy.Serialization;
 [AlchemySerialize]
 public partial class CharacterManager : MonoBehaviour
 {
-    [SerializeField] Character[] tutorialStartCharacters1;
-    [SerializeField] Character[] tutorialStartCharacters2;
+    [AlchemySerializeField, NonSerialized]
+    List<List<Character>> tutorialCharacters;
 
+    //? will be depreciated (taking them to each player)
     List<Character> player1Characters;
     List<Character> player2Characters;
 
@@ -20,15 +21,15 @@ public partial class CharacterManager : MonoBehaviour
     [AlchemySerializeField, NonSerialized] Dictionary<Faction, List<Character>> characterDictionary = new();
     [AlchemySerializeField, NonSerialized] Dictionary<Faction, Sprite> factionPics = new();
 
-
+    //? will be depreciated
     public void SetCharacters(GameManager gameManager)
     {
         if (gameManager.isTutorial)
         {
-            player1Characters = new List<Character>(tutorialStartCharacters1);
-            player2Characters = new List<Character>(tutorialStartCharacters2);
-            player1Leader = tutorialStartCharacters1[0];
-            player2Leader = tutorialStartCharacters2[0];
+            player1Characters = new List<Character>(tutorialCharacters[0]);
+            player2Characters = new List<Character>(tutorialCharacters[1]);
+            player1Leader = tutorialCharacters[0][0];
+            player2Leader = tutorialCharacters[1][0];
         }
         else
         {
@@ -40,6 +41,11 @@ public partial class CharacterManager : MonoBehaviour
         }
     }
 
+    public List<Character> GetTutorialCharacters(int playerIndex)
+    {
+        return tutorialCharacters[playerIndex];
+    }
+  
     public void AddToParty(int playerIndex, Character newCh)
     {
         switch (playerIndex)

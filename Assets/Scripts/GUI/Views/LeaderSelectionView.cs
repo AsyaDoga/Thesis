@@ -2,9 +2,20 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class LeaderSelectionView : CarouselView
+public class LeaderSelectionView : LeaderSelectionTutorialView
 {
     public override void Initialize()
+    {
+    }
+    protected override Character[] GetLeaderSelections(int playerIndex)
+    {
+        return gameManager.players[playerIndex].party.ToArray();
+    }
+    protected override Sprite GetSprite(int playerIndex, int spriteIndex)
+    {
+        return gameManager.players[playerIndex].party[spriteIndex].sprite;
+    }
+    protected override void ButtonAction()
     {
     }
 }

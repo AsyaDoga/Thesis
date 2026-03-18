@@ -2017,6 +2017,8 @@ MonoBehaviour:
   container: {fileID: 546281756}
   playerPicPrefab: {fileID: 4287531985285804547, guid: 40ee012b0f144c748b0d97da9245f34a,
     type: 3}
+  playerModelsPrefab: {fileID: 5998216893556978586, guid: 8f3b4d72883ef264a851fd60f1d11abb,
+    type: 3}
 --- !u!1 &424192046
 GameObject:
   m_ObjectHideFlags: 0

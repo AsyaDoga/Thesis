@@ -21,17 +21,20 @@ public class PartySelectionTutorialView : CarouselView
             for (int j = 0; j < playerCharacters.Length; j++)
             {
                 PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, player.GetComponent<Carousel>().contentArea).GetComponent<PlayerPic>();
-                pic.Initialize(GetSprite(i, j)); //? issue getParty
+                pic.Initialize(GetSprite(i, j), () => ButtonAction(player, pic)); 
             }
         }
     }
 
     protected virtual Character[] GetCharactersToShow(int playerIndex)
     {
-        return characterManager.GetParty(playerIndex);
+        return gameManager.players[playerIndex].party.ToArray();
     }
     protected virtual Sprite GetSprite(int playerIndex, int spriteIndex)
     {
-        return characterManager.GetParty(playerIndex)[spriteIndex].sprite;
+        return gameManager.players[playerIndex].party[spriteIndex].sprite;
+    }
+    protected virtual void ButtonAction(GameObject player, PlayerPic pic)
+    {
     }
 }

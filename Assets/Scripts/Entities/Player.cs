@@ -6,15 +6,39 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     [HideInInspector] public CharacterManager.Faction faction { private set; get; }
-    Character[] characters;
+    [HideInInspector] public List<Character> party { private set; get; }
     int leaderIndex;
 
     PlayerAction reaction;
     PlayerAction action;
 
+    public Player()
+    {
+        party = new List<Character>();
+    }
+
+    public Player(List<Character> party)
+    {
+        this.party = party;
+    }
+
     public void SetFaction(CharacterManager.Faction faction)
     {
         this.faction = faction;
+    }
+    public void SetLeader(int leaderIndex)
+    {
+        this.leaderIndex = leaderIndex;
+    }
+    public void AddCharacter(Character character)
+    {
+        if (party == null) party = new List<Character>();
+
+        party.Add(character);
+    }
+    public Character GetLeader()
+    {
+        return party[leaderIndex];
     }
 
     enum PlayerAction
