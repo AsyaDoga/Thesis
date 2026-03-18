@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
@@ -116,7 +117,7 @@ public class UIManager : MonoBehaviour
 
     public static void ShowLast()
     {
-        if (Instance._history.Count <= 0) return;
+        if (Instance._history.Count <= 0) { SceneManager.LoadScene(0); return; }
         ActivateNextBackButtons();
         AView view = Instance._history.Pop();
         Show(view, false, false);
@@ -124,7 +125,6 @@ public class UIManager : MonoBehaviour
 
     public static void ShowNext()
     {
-        Debug.Log(Instance._history.Count);
         if (Instance._history.Count == Instance.views.Count - 1) return;
         ActivateNextBackButtons();
         AView view = Instance.views[Instance._history.Count + 1];

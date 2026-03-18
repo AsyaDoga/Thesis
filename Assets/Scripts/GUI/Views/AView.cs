@@ -10,7 +10,7 @@ public abstract class AView : MonoBehaviour
     public void Set()
     {
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
-        try { characterManager = GameObject.Find("CharacterManager").GetComponent<CharacterManager>(); } catch { Debug.Log("oh no"); };
+        try { characterManager = GameObject.Find("CharacterManager").GetComponent<CharacterManager>(); } catch {  };
 }
     public virtual void DoHide()
     {

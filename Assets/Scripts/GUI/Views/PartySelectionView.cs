@@ -6,11 +6,7 @@ public class PartySelectionView : PartySelectionTutorialView
 {
     protected override Character[] GetCharactersToShow(int playerIndex)
     {
+       // Character[] characters = characterManager.GetFactionCharacters()
         return characterManager.GetParty(playerIndex);
-    }
-
-    protected override int GetPlayerCount()
-    {
-        return gameManager.isPvP ? 2 : 1; 
     }
 }

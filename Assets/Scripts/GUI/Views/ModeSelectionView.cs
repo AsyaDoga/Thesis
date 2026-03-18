@@ -13,14 +13,14 @@ public class ModeSelectionView : AView
         pvPModeBtn.onClick.RemoveAllListeners();
         pvPModeBtn.onClick.AddListener(delegate
         {
-            gameManager.isPvP = true;
+            gameManager.SetPlayers(2);
             UIManager.ShowNext();
         });
 
         enemyModeBtn.onClick.RemoveAllListeners();
         enemyModeBtn.onClick.AddListener(delegate
         {
-            gameManager.isPvP = false;
+            gameManager.SetPlayers(1);
             UIManager.ShowNext();
         });
     }

@@ -7,6 +7,4 @@ public class LeaderSelectionView : CarouselView
     public override void Initialize()
     {
     }
-
-  
 }

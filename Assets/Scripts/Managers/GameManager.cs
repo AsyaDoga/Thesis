@@ -29,6 +29,8 @@ public class GameManager : MonoBehaviour
     [HideInInspector] public bool isTutorial;
     [HideInInspector] public bool isPvP;
 
+    [HideInInspector] public Player[] players;
+
     private GridManager gridManager;
 
     public void Start()
@@ -64,8 +66,7 @@ public class GameManager : MonoBehaviour
         }*/
         
         isTutorial = SceneManager.GetActiveScene().buildIndex == TUTORIAL_SCENE_NO;
-
-        GameObject.Find("CharacterManager").GetComponent<CharacterManager>().SetCharacters(this);
+        if (isTutorial) SetPlayers(2);
     }
 
     public void CreateNewMap()
@@ -74,4 +75,17 @@ public class GameManager : MonoBehaviour
         Utility.Instance.DoActionAfter(Time.deltaTime, () => gridManager.Initialize());
     }
 
+    public void SetPlayers(int playerCount)
+    {
+        isPvP = playerCount == 2;
+
+        players = new Player[playerCount];
+
+        for (int i = 0; i < playerCount; i++)
+        {
+            players[i] = new Player();
+        }
+
+        GameObject.Find("CharacterManager").GetComponent<CharacterManager>().SetCharacters(this);
+    }
 }

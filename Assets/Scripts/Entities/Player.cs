@@ -5,11 +5,17 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    [SerializeField] Character[] characters;
+    CharacterManager.Faction faction;
+    Character[] characters;
     int leaderIndex;
 
     PlayerAction reaction;
     PlayerAction action;
+
+    public void SetFaction(CharacterManager.Faction faction)
+    {
+        this.faction = faction;
+    }
 
     enum PlayerAction
     {

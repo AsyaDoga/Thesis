@@ -17,8 +17,9 @@ public partial class CharacterManager : MonoBehaviour
     Character player1Leader;
     Character player2Leader;
 
-    // TODO implement character selections for factions
     [AlchemySerializeField, NonSerialized] Dictionary<Faction, List<Character>> characterDictionary = new();
+    [AlchemySerializeField, NonSerialized] Dictionary<Faction, Sprite> factionPics = new();
+
 
     public void SetCharacters(GameManager gameManager)
     {
@@ -90,7 +91,17 @@ public partial class CharacterManager : MonoBehaviour
         return null;
     }
 
-    enum Faction
+    public Character[] GetFactionCharacters(Faction faction)
+    {
+        return characterDictionary[faction].ToArray();
+    }
+
+    public Dictionary<Faction, Sprite> GetFactionsWithSprites()
+    {
+        return factionPics;
+    }
+
+    public enum Faction
     {
         SandKingdom,
         EmpireofSoga,

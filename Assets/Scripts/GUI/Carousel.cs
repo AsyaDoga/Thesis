@@ -1,10 +1,14 @@
 
+using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 
 public class Carousel : MonoBehaviour
 {
+    public TextMeshProUGUI text;
+
     [Header("Content Vieport")]
     public ScrollRect scrollRect;
     public RectTransform contentArea;
@@ -13,8 +17,8 @@ public class Carousel : MonoBehaviour
 
     [Header("Page Settings")]
     public float swipeThreshold = 50f;
-    private bool isSnapped;
     public float snapForce;
+    private bool isSnapped;
 
     private float snapSpeed;  
 
@@ -45,5 +49,10 @@ public class Carousel : MonoBehaviour
             isSnapped = false;
         }
 
+    }
+
+    public void SetText(String text)
+    {
+        this.text.text = text; 
     }
 }
