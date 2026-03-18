@@ -12,16 +12,16 @@ public class LeaderSelectionTutorialView : CarouselView
     {
         base.DoShow(args);
 
-        for (int i = 0; i < GetPlayerCount(); i++)
-        {
+        for (int i = 0; i < GetPlayerCount(); i++){ int a = i;
+
             GameObject player = Utility.Instance.CreateObject(playerModelsPrefab, container);
             Character[] characters = GetLeaderSelections(i);
             player.GetComponent<Carousel>().SetText("Player " + (i + 1));
 
-            for (int j = 0; j < characters.Length; j++)
-            {
+            for (int j = 0; j < characters.Length; j++) {int b = j;
+
                 PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, player.GetComponent<Carousel>().contentArea).GetComponent<PlayerPic>();
-                pic.Initialize(GetSprite(i, j));
+                pic.Initialize(GetSprite(i, j), () => ButtonAction(a, b, player, pic));
             }
         }
     }
@@ -34,7 +34,8 @@ public class LeaderSelectionTutorialView : CarouselView
     {
         return gameManager.players[playerIndex].GetLeader().sprite;
     }
-    protected virtual void ButtonAction()
+    protected virtual void ButtonAction(int playerIndex, int leaderIndex, GameObject player, PlayerPic pic)
     {
+
     }
 }

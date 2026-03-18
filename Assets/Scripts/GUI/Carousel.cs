@@ -59,7 +59,7 @@ public class Carousel : MonoBehaviour
         this.text.text = text; 
     }
 
-    public void HandleSelection(PlayerPic pic, bool moreThanOne = false)
+    public bool HandleSelection(PlayerPic pic, bool moreThanOne = false)
     {
         if (!pic.IsSelected()) chosenPicCount++;
 
@@ -77,9 +77,10 @@ public class Carousel : MonoBehaviour
         }
 
         if (moreThanOne && pic.IsSelected()) chosenPicCount--;
-        pic.SetSelected(!pic.IsSelected());
 
-        Debug.Log(chosenPicCount);
+        bool isAdding = !pic.IsSelected();
+        pic.SetSelected(isAdding);
+        return isAdding;
     }
 
     public bool HasChosenAtLeastOne()

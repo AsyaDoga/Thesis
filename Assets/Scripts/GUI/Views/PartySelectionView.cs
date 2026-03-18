@@ -20,9 +20,12 @@ public class PartySelectionView : PartySelectionTutorialView
         return GetCharactersToShow(playerIndex)[spriteIndex].sprite;
     }
 
-    protected override void ButtonAction(GameObject player, PlayerPic pic) // TODO 
+    protected override void ButtonAction(int playerIndex, Character character, GameObject player, PlayerPic pic)  
     {
-        player.GetComponent<Carousel>().HandleSelection(pic, true);
+        bool isAdding = player.GetComponent<Carousel>().HandleSelection(pic, true);
         CheckForNextScreen();
+
+        if (isAdding) gameManager.players[playerIndex].AddCharacter(character);
+        else gameManager.players[playerIndex].RemoveCharacter(character);
     }
 }

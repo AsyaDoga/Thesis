@@ -36,6 +36,10 @@ public class Player : MonoBehaviour
 
         party.Add(character);
     }
+    public void RemoveCharacter(Character character)
+    {
+        party.Remove(character);
+    }
     public Character GetLeader()
     {
         return party[leaderIndex];

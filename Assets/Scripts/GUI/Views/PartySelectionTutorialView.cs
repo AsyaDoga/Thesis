@@ -14,14 +14,16 @@ public class PartySelectionTutorialView : CarouselView
 
         for (int i = 0; i < GetPlayerCount(); i++)
         {
+            int a = i;
             GameObject player = Utility.Instance.CreateObject(playerModelsPrefab, container);
             Character[] playerCharacters = GetCharactersToShow(i);
             player.GetComponent<Carousel>().SetText("Player " + (i + 1));
 
             for (int j = 0; j < playerCharacters.Length; j++)
             {
+                int b = j;
                 PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, player.GetComponent<Carousel>().contentArea).GetComponent<PlayerPic>();
-                pic.Initialize(GetSprite(i, j), () => ButtonAction(player, pic)); 
+                pic.Initialize(GetSprite(i, j), () => ButtonAction(a, playerCharacters[b], player, pic)); 
             }
         }
     }
@@ -34,7 +36,7 @@ public class PartySelectionTutorialView : CarouselView
     {
         return gameManager.players[playerIndex].party[spriteIndex].sprite;
     }
-    protected virtual void ButtonAction(GameObject player, PlayerPic pic)
+    protected virtual void ButtonAction(int playerIndex, Character character, GameObject player, PlayerPic pic)
     {
     }
 }

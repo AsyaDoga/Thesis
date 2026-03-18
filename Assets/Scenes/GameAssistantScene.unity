@@ -590,7 +590,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &25053057
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1135,7 +1135,7 @@ GameObject:
   - component: {fileID: 134038965}
   - component: {fileID: 134038966}
   m_Layer: 5
-  m_Name: TutorialMapView
+  m_Name: MapView
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3393,7 +3393,7 @@ PrefabInstance:
     - target: {fileID: 1756455464184693559, guid: d542c544b29fdd74fbb3936bc57c4181,
         type: 3}
       propertyPath: m_text
-      value: These are your leaders
+      value: Choose a leader
       objectReference: {fileID: 0}
     - target: {fileID: 4037913482993317134, guid: d542c544b29fdd74fbb3936bc57c4181,
         type: 3}
@@ -12079,6 +12079,7 @@ MonoBehaviour:
   - {fileID: 229902502}
   - {fileID: 25053058}
   - {fileID: 395684032}
+  - {fileID: 134038966}
   backButton: {fileID: 1964754117}
   nextButton: {fileID: 1278490944}
 --- !u!114 &585967508148118252

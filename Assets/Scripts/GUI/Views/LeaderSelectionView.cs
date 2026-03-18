@@ -15,7 +15,11 @@ public class LeaderSelectionView : LeaderSelectionTutorialView
     {
         return gameManager.players[playerIndex].party[spriteIndex].sprite;
     }
-    protected override void ButtonAction()
+    protected override void ButtonAction(int playerIndex, int leaderIndex, GameObject player, PlayerPic pic)
     {
+        player.GetComponent<Carousel>().HandleSelection(pic);
+        CheckForNextScreen();
+
+        gameManager.players[playerIndex].SetLeader(leaderIndex);
     }
 }
