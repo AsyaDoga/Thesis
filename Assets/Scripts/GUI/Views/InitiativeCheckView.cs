@@ -5,11 +5,14 @@ using UnityEngine.UI;
 
 public class InitiativeCheckView : AView
 {
-    [SerializeField] InitiativeCheckPlayer[] players;
+    [SerializeField] GameObject initiativeCheckPlayerPrefab;
+    [SerializeField] Transform container;
     [SerializeField] GameObject beforeRollView;
     [SerializeField] GameObject afterRollView;
     [SerializeField] Button turnOrderButton;
     [SerializeField] Button deploymentButton;
+
+    InitiativeCheckPlayer[] icps;
 
     public override void Initialize()
     {
@@ -20,13 +23,7 @@ public class InitiativeCheckView : AView
         turnOrderButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<ChooseTurnOrderView>(), false, true));
 
         deploymentButton.onClick.RemoveAllListeners();
-        deploymentButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<ChooseDeploymentView>(), false, true));
-
-        for (int i = 0; i < players.Length; i++)
-        {
-            Character partyLeader = characterManager.GetPartyLeader(i);
-            players[i].Initialize(partyLeader.sprite, partyLeader.Morale, () => CheckAllDiceRolled());
-        }
+        deploymentButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<ChooseDeploymentView>(), false, true));          
     }
 
     public override void DoShow(object args)
@@ -34,6 +31,18 @@ public class InitiativeCheckView : AView
         base.DoShow(args);
 
         UIManager.ActivateNextButton(false);
+
+        icps = new InitiativeCheckPlayer[gameManager.players.Length];
+
+        container.gameObject.GetComponent<HorizontalLayoutGroup>().enabled = true;
+
+        for (int i = 0; i < gameManager.players.Length; i++)
+        {
+            InitiativeCheckPlayer icp = Utility.Instance.CreateObject(initiativeCheckPlayerPrefab, container).GetComponent<InitiativeCheckPlayer>();
+            Character partyLeader = gameManager.players[i].GetLeader();
+            icp.Initialize(partyLeader.sprite, partyLeader.Morale, () => CheckAllDiceRolled());
+            icps[i] = icp;
+        }
     }
 
     public override void DoHide()
@@ -45,9 +54,9 @@ public class InitiativeCheckView : AView
 
     bool CheckAllDiceRolled()
     {
-        for (int i = 0; i < players.Length; i++)
+        for (int i = 0; i < icps.Length; i++)
         {
-            if (!players[i].dice.IsRolled())
+            if (!icps[i].dice.IsRolled())
                 return false;
         }
         DecideWhoStartsFirst();
@@ -56,9 +65,17 @@ public class InitiativeCheckView : AView
 
     void DecideWhoStartsFirst()
     {
-        int startingPlayer = players[0].GetInitiativeTotal() < players[1].GetInitiativeTotal() ? 1 : 0;
-        for (int i = 0; i < players.Length; i++)
-            if (i != startingPlayer) players[i].SetInactive();
+        container.gameObject.GetComponent<HorizontalLayoutGroup>().enabled = false;
+        if (icps.Length > 1)
+        {
+            int startingPlayer = icps[0].GetInitiativeTotal() < icps[1].GetInitiativeTotal() ? 1 : 0;
+            for (int i = 0; i < icps.Length; i++)
+                if (i != startingPlayer) icps[i].SetInactive();
+        }
+        else
+        {
+            // TODO include enemy init check here
+        }
 
         beforeRollView.SetActive(false);
         afterRollView.SetActive(true);
