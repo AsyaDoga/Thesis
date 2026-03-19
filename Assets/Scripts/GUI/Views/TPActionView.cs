@@ -6,7 +6,6 @@ public class TPActionView : AView
 {
     [SerializeField] PlayerPic activePlayer;
 
-
     [SerializeField] Button assistButton;
     [SerializeField] Button attackButton;
     [SerializeField] Button dodgeButton;

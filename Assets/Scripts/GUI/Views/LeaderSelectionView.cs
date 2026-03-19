@@ -7,6 +7,11 @@ public class LeaderSelectionView : LeaderSelectionTutorialView
     public override void Initialize()
     {
     }
+    public override void DoShow(object args)
+    {
+        base.DoShow(args);
+        UIManager.ActivateNextButton(false);
+    }
     protected override Character[] GetLeaderSelections(int playerIndex)
     {
         return gameManager.players[playerIndex].party.ToArray();

@@ -25,6 +25,7 @@ public class GameManager : MonoBehaviour
     [HideInInspector] public int startingPlayerIndex;
     [HideInInspector] public int activePlayerIndex;
     [HideInInspector] public int activePlayerActiveModelIndex;
+    [HideInInspector] public int initiativeCheckWinnerIndex;
 
     [HideInInspector] public bool isTutorial;
     [HideInInspector] public bool isPvP;
@@ -86,10 +87,5 @@ public class GameManager : MonoBehaviour
             players[i] = isTutorial ? new Player(GameObject.Find("CharacterManager").GetComponent<CharacterManager>().GetTutorialCharacters(i))
                                     : new Player();
         }
-
-        //? will be depreciated
-        GameObject.Find("CharacterManager").GetComponent<CharacterManager>().SetCharacters(this);
-
-
     }
 }

@@ -6,7 +6,6 @@ public class TPDodgeView : AView
 {
     [SerializeField] PlayerPic playerPic;
     [SerializeField] Transform continerPlayer;
-    [SerializeField] GameObject playerPicPrefab;
 
     public override void Initialize()
     {

@@ -23,7 +23,7 @@ public class InitiativeCheckView : AView
         turnOrderButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<ChooseTurnOrderView>(), false, true));
 
         deploymentButton.onClick.RemoveAllListeners();
-        deploymentButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<ChooseDeploymentView>(), false, true));          
+        deploymentButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<ChooseDeploymentView>(), false, true));  
     }
 
     public override void DoShow(object args)
@@ -50,6 +50,11 @@ public class InitiativeCheckView : AView
         base.DoHide();
 
         Initialize();
+
+        foreach (Transform child in container)
+        {
+            Destroy(child.gameObject);
+        }
     }
 
     bool CheckAllDiceRolled()
@@ -69,6 +74,7 @@ public class InitiativeCheckView : AView
         if (icps.Length > 1)
         {
             int startingPlayer = icps[0].GetInitiativeTotal() < icps[1].GetInitiativeTotal() ? 1 : 0;
+            gameManager.initiativeCheckWinnerIndex = startingPlayer;
             for (int i = 0; i < icps.Length; i++)
                 if (i != startingPlayer) icps[i].SetInactive();
         }

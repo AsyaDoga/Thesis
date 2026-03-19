@@ -7,7 +7,6 @@ public class TPReactionView : AView
 {
     [SerializeField] PlayerPic reactivePlayer;
     [SerializeField] Transform continerPlayer;
-    [SerializeField] GameObject playerPicPrefab;
 
     [SerializeField] Button assistButton;
     [SerializeField] Button attackButton;

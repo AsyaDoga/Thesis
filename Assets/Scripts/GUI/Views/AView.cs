@@ -2,6 +2,8 @@ using UnityEngine;
 
 public abstract class AView : MonoBehaviour
 {
+    [SerializeField] protected GameObject playerPicPrefab;
+
     protected GameManager gameManager;
     protected CharacterManager characterManager;
 

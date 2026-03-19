@@ -6,7 +6,6 @@ public class TPActivationView : AView
 {
     [SerializeField] PlayerPic activePlayer;
     [SerializeField] Transform continerPlayer;
-    [SerializeField] GameObject playerPicPrefab;
 
     public override void Initialize()
     {

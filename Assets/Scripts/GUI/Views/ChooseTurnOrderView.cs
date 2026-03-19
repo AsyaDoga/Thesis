@@ -4,16 +4,10 @@ using UnityEngine;
 
 public class ChooseTurnOrderView : AView
 {
-    [SerializeField] PlayerPic[] playerPics;
+    [SerializeField] Transform container;
+
     public override void Initialize()
     {
-        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
-
-        for (int i = 0; i < playerPics.Length; i++)
-        {
-            int a = i;
-            playerPics[i].Initialize(characterManager.GetPartyLeader(i).sprite, () => PlayerPicClickAction(a));
-        }
     }
     public override void DoShow(object args)
     {
@@ -21,6 +15,13 @@ public class ChooseTurnOrderView : AView
 
         UIManager.ActivateNextButton(false);
         UIManager.ActivateBackButton(false);
+
+        for (int i = 0; i < gameManager.players.Length; i++)
+        {
+            int a = i;
+            PlayerPic pp = Utility.Instance.CreateObject(playerPicPrefab, container).GetComponent<PlayerPic>();
+            pp.Initialize(gameManager.players[i].GetLeader().sprite, () => PlayerPicClickAction(a));
+        }
     }
 
     void PlayerPicClickAction(int playerIndex)

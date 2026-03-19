@@ -7,7 +7,6 @@ public class TPAttackView : AView
 {
     [SerializeField] PlayerPic playerPic;
     [SerializeField] Transform continerPlayer;
-    [SerializeField] GameObject playerPicPrefab;
 
     [SerializeField] Button meleeBtn;
     [SerializeField] Button rangedAttackBtn;

@@ -7,7 +7,9 @@ public class Player : MonoBehaviour
 {
     [HideInInspector] public CharacterManager.Faction faction { private set; get; }
     [HideInInspector] public List<Character> party { private set; get; }
+    
     int leaderIndex;
+    int deploymentArea;
 
     PlayerAction reaction;
     PlayerAction action;
@@ -20,6 +22,8 @@ public class Player : MonoBehaviour
     public Player(List<Character> party)
     {
         this.party = party;
+
+        leaderIndex = 0;
     }
 
     public void SetFaction(CharacterManager.Faction faction)
@@ -29,6 +33,11 @@ public class Player : MonoBehaviour
     public void SetLeader(int leaderIndex)
     {
         this.leaderIndex = leaderIndex;
+    }
+    public void SetDeploymentArea(int areaIndex)
+    {
+        deploymentArea = areaIndex;
+        deploymentArea = areaIndex;
     }
     public void AddCharacter(Character character)
     {

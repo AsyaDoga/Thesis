@@ -22,24 +22,6 @@ public partial class CharacterManager : MonoBehaviour
     [AlchemySerializeField, NonSerialized] Dictionary<Faction, Sprite> factionPics = new();
 
     //? will be depreciated
-    public void SetCharacters(GameManager gameManager)
-    {
-        if (gameManager.isTutorial)
-        {
-            player1Characters = new List<Character>(tutorialCharacters[0]);
-            player2Characters = new List<Character>(tutorialCharacters[1]);
-            player1Leader = tutorialCharacters[0][0];
-            player2Leader = tutorialCharacters[1][0];
-        }
-        else
-        {
-            player1Characters = new List<Character>();
-            if (gameManager.isPvP)
-            {
-                player2Characters = new List<Character>();
-            }
-        }
-    }
 
     public List<Character> GetTutorialCharacters(int playerIndex)
     {
@@ -72,8 +54,10 @@ public partial class CharacterManager : MonoBehaviour
         }
     }
 
+    //? depreciated
     public Character GetPartyLeader(int playerIndex)
     {
+        return tutorialCharacters[0][0];
         switch (playerIndex)
         {
             case 0:
