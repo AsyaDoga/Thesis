@@ -28,6 +28,6 @@ public class TPMovementView : AView
 
         UIManager.ActivateNextButton(false);
 
-        activePlayer.Initialize(characterManager.GetPartyLeader(gameManager.activePlayerIndex).sprite);
+        activePlayer.Initialize(gameManager.players[gameManager.activePlayerIndex].GetLeader().sprite);
     }
 }

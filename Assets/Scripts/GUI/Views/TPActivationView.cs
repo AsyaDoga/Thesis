@@ -1,35 +1,34 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
-public class TPActivationView : AView
+public class TPActivationView : TacticalPhaseView
 {
-    [SerializeField] PlayerPic activePlayer;
-    [SerializeField] Transform continerPlayer;
-
     public override void Initialize()
     {
     }
 
-    public override void DoShow(object args)
+    protected override int GetCurrentPlayerIndex()
     {
-        base.DoShow(args);
-        UIManager.ActivateNextButton(false);
-
-        activePlayer.Initialize(characterManager.GetPartyLeader(gameManager.activePlayerIndex).sprite);
-
-        int reactivePlayerIndex = gameManager.activePlayerIndex == 0 ? 1 : 0;
-        Character[] playerCharacters = characterManager.GetParty(reactivePlayerIndex);
-
-        for (int i = 0; i < playerCharacters.Length; i++)
-        {
-            int a = i;
-            PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, continerPlayer).GetComponent<PlayerPic>();
-            pic.Initialize(characterManager.GetParty(reactivePlayerIndex)[i].sprite, delegate
-            {
-                gameManager.activePlayerActiveModelIndex = a;
-                UIManager.Show(UIManager.GetView<TPMovementView>(), false, true);
-            });
-        }
+        return GetActivePlayerIndex();
     }
+    protected override int GetShownPlayerIndex()
+    {
+        return GetCurrentPlayerIndex();
+    }
+    /*protected override AView GetNextView()
+    {
+        return UIManager.GetView<TPMovementView>();
+    }*/
+
+    protected override void ButtonAction(PlayerPic pic, int index)
+    {
+        base.ButtonAction(pic, index);
+        gameManager.activePlayerActiveModelIndex = index;
+        playerModels.HandleSelection(pic);
+        CheckForNextScreen();
+    }
+
+    
 }

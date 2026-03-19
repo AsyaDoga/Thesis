@@ -16,6 +16,6 @@ public class StrategicPhaseView : AView
 
         UIManager.ActivateBackButton(false);
 
-        activePlayer.Initialize(characterManager.GetPartyLeader(gameManager.activePlayerIndex).sprite);
+        activePlayer.Initialize(gameManager.players[gameManager.activePlayerIndex].GetLeader().sprite);
     }
 }

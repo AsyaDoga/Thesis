@@ -4,12 +4,30 @@ using UnityEngine;
 
 public class UpkeepPhaseView : AView
 {
-    [SerializeField] PlayerPic[] playerPics;
+    [SerializeField] Transform container;
+    [SerializeField] GameObject playerUI;
     public override void Initialize()
     {
-        for (int i = 0; i < playerPics.Length; i++)
+    }
+
+    public override void DoShow(object args)
+    {
+        base.DoShow(args);
+
+        for (int i = 0; i < gameManager.players.Length; i++)
         {
-            playerPics[i].Initialize(characterManager.GetPartyLeader(i).sprite);
+            UpkeepPhasePlayer upp = Utility.Instance.CreateObject(playerUI, container).GetComponent<UpkeepPhasePlayer>();
+            upp.Initialize(gameManager.players[i].GetLeader().sprite);
+        }
+    }
+
+    public override void DoHide()
+    {
+        base.DoHide();
+
+        foreach (Transform child in container)
+        {
+            Destroy(child.gameObject);
         }
     }
 }

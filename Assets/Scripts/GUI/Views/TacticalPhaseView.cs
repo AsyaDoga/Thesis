@@ -1,0 +1,54 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public abstract class TacticalPhaseView : CarouselView
+{
+    [SerializeField] protected PlayerPic currentPlayer;
+    [SerializeField] protected Carousel playerModels;
+
+    public override void DoShow(object args)
+    {
+        base.DoShow(args);
+        UIManager.ActivateNextButton(false);
+
+        currentPlayer.Initialize(gameManager.players[GetCurrentPlayerIndex()].GetLeader().sprite);
+
+        List<Character> playerCharacters = gameManager.players[GetShownPlayerIndex()].party;
+
+        for (int i = 0; i < playerCharacters.Count; i++)
+        {
+            int a = i;
+            PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, container).GetComponent<PlayerPic>();
+            pic.Initialize(playerCharacters[a].sprite, delegate
+            {
+                ButtonAction(pic, a);
+                //UIManager.Show(GetNextView(), false, true);
+            }); 
+        }
+    }
+
+    protected abstract int GetCurrentPlayerIndex();
+    protected abstract int GetShownPlayerIndex();
+
+    protected int GetActivePlayerIndex()
+    {
+        return gameManager.activePlayerIndex;
+    }
+    protected int GetReactivePlayerIndex()
+    {
+        return GetActivePlayerIndex() == 0 ? 1 : 0;
+    }
+
+    //protected abstract AView GetNextView();
+
+    protected override void CheckForNextScreen()
+    {
+        UIManager.ActivateNextButton(playerModels.HasChosenAtLeastOne());
+    }
+    protected virtual void ButtonAction(PlayerPic pic, int index)
+    {
+
+    }
+
+}

@@ -3,9 +3,8 @@ using UnityEngine;
 
 public abstract class CarouselView : AView
 {
-    [SerializeField] protected Transform container;
-    
     [SerializeField] protected GameObject playerModelsPrefab;
+    [SerializeField] protected Transform container;  
 
     [HideInInspector] protected List<Player> players;
     protected int GetPlayerCount()
@@ -13,7 +12,7 @@ public abstract class CarouselView : AView
         return gameManager.players.Length;
     }
 
-    protected void CheckForNextScreen()
+    protected virtual void CheckForNextScreen()
     {
         if (GetPlayerCount() == 1)
             UIManager.ActivateNextButton(true);
