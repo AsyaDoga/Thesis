@@ -23,22 +23,10 @@ public abstract class TacticalPhaseView : CarouselView
             pic.Initialize(playerCharacters[a].sprite, delegate
             {
                 ButtonAction(pic, a);
-                //UIManager.Show(GetNextView(), false, true);
             }); 
         }
     }
-
-    protected abstract int GetCurrentPlayerIndex();
-    protected abstract int GetShownPlayerIndex();
-
-    protected int GetActivePlayerIndex()
-    {
-        return gameManager.activePlayerIndex;
-    }
-    protected int GetReactivePlayerIndex()
-    {
-        return GetActivePlayerIndex() == 0 ? 1 : 0;
-    }
+  
     protected override void CheckForNextScreen()
     {
         UIManager.ActivateNextButton(playerModels.HasChosenAtLeastOne());
@@ -49,5 +37,16 @@ public abstract class TacticalPhaseView : CarouselView
     protected virtual bool isReaction()
     {
         return UIManager.GetPrevView() == UIManager.GetView<TPReactionView>();
+    }
+    protected abstract int GetCurrentPlayerIndex();
+    protected abstract int GetShownPlayerIndex();
+
+    protected int GetActivePlayerIndex()
+    {
+        return gameManager.activePlayerIndex;
+    }
+    protected int GetReactivePlayerIndex()
+    {
+        return GetActivePlayerIndex() == 0 ? 1 : 0;
     }
 }

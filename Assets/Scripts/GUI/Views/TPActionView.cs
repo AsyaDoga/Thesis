@@ -2,10 +2,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TPActionView : AView
+public class TPActionView : ViewWithPic
 {
-    [SerializeField] PlayerPic activePlayer;
-
     [SerializeField] Button assistButton;
     [SerializeField] Button attackButton;
     [SerializeField] Button dodgeButton;
@@ -21,12 +19,9 @@ public class TPActionView : AView
         dodgeButton.onClick.RemoveAllListeners();
         dodgeButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPDodgeView>(), false, true));
     }
-    public override void DoShow(object args)
+
+    protected override Character GetCurrentPlayer()
     {
-        base.DoShow(args);
-
-        UIManager.ActivateNextButton(false);
-
-        activePlayer.Initialize(characterManager.GetPartyLeader(gameManager.activePlayerActiveModelIndex).sprite);
+        return gameManager.players[gameManager.activePlayerIndex].GetActiveModel();
     }
 }

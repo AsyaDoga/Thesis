@@ -10,6 +10,7 @@ public class Player : MonoBehaviour
     
     int leaderIndex;
     int deploymentArea;
+    int activeModelIndex;
 
     PlayerAction reaction;
     PlayerAction action;
@@ -53,7 +54,14 @@ public class Player : MonoBehaviour
     {
         return party[leaderIndex];
     }
-
+    public Character GetActiveModel()
+    {
+        return party[activeModelIndex];
+    }
+    public void SetActiveModel(int index)
+    {
+        activeModelIndex = index;
+    }
     enum PlayerAction
     {
         Assist,

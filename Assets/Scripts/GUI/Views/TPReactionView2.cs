@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TPReactionView2 : AView
+public class TPReactionView2 : ViewWithPic
 {
     [Header ("Buttons")]
     [SerializeField] Button assistButton;
@@ -21,10 +21,9 @@ public class TPReactionView2 : AView
         dodgeButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPDodgeView>(), false, true));
     }
 
-    public override void DoShow(object args)
+    protected override Character GetCurrentPlayer()
     {
-        base.DoShow(args);
-
-        UIManager.ActivateNextButton(false);
+        int active = gameManager.activePlayerIndex == 0 ? 1 : 0;
+        return gameManager.players[active].GetLeader();  
     }
 }

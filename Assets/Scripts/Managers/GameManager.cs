@@ -24,7 +24,6 @@ public class GameManager : MonoBehaviour
 
     [HideInInspector] public int startingPlayerIndex;
     [HideInInspector] public int activePlayerIndex;
-    [HideInInspector] public int activePlayerActiveModelIndex;
     [HideInInspector] public int initiativeCheckWinnerIndex;
 
     [HideInInspector] public bool isTutorial;

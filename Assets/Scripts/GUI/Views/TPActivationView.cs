@@ -17,15 +17,11 @@ public class TPActivationView : TacticalPhaseView
     {
         return GetCurrentPlayerIndex();
     }
-    /*protected override AView GetNextView()
-    {
-        return UIManager.GetView<TPMovementView>();
-    }*/
 
     protected override void ButtonAction(PlayerPic pic, int index)
     {
         base.ButtonAction(pic, index);
-        gameManager.activePlayerActiveModelIndex = index;
+        gameManager.players[gameManager.activePlayerIndex].SetActiveModel(index);
         playerModels.HandleSelection(pic);
         CheckForNextScreen();
     }   

@@ -7,7 +7,6 @@ using static CharacterManager;
 
 public class FactionSelectionView : CarouselView
 {
-    int factionsChosen;
     public override void Initialize()
     {
     }

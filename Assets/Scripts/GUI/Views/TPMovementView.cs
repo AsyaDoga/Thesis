@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TPMovementView : AView
+public class TPMovementView : ViewWithPic
 {
-    [SerializeField] PlayerPic currentPlayer;
-
     [SerializeField] Button walkButton;
     [SerializeField] Button idleButton;
     [SerializeField] Button runButton;
@@ -23,12 +21,9 @@ public class TPMovementView : AView
         runButton.onClick.RemoveAllListeners();
         runButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPReactionView>(), false, true));
     }
-    public override void DoShow(object args)
+
+    protected override Character GetCurrentPlayer()
     {
-        base.DoShow(args);
-
-        UIManager.ActivateNextButton(false);
-
-        currentPlayer.Initialize(gameManager.players[gameManager.activePlayerIndex].GetLeader().sprite);
+        return gameManager.players[gameManager.activePlayerIndex].GetLeader();
     }
 }
