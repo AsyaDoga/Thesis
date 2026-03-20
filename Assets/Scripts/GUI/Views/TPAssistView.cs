@@ -2,51 +2,33 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TPAssistView : AView
+public class TPAssistView : TacticalPhaseView
 {
-    [SerializeField] PlayerPic playerPic;
-    [SerializeField] Transform continerPlayer;
-
     public override void Initialize()
     {
     }
 
     // TODO exclude current chosen model as reactive
-    public override void DoShow(object args)
+
+    protected override int GetCurrentPlayerIndex()
     {
-        base.DoShow(args);
-
-        UIManager.ActivateNextButton(false);
-
-        bool isReaction = UIManager.GetPrevView() == UIManager.GetView<TPReactionView>();
-        Debug.Log("is reaction " + isReaction);
-        int reactivePlayerIndex = gameManager.activePlayerIndex == 0 ? 1 : 0;
-
-        playerPic.Initialize(characterManager.GetPartyLeader(isReaction ? reactivePlayerIndex : gameManager.activePlayerIndex).sprite);
-
-        Character[] playerCharacters = characterManager.GetParty(reactivePlayerIndex);
-
-        for (int i = 0; i < playerCharacters.Length; i++)
-        {
-            int a = i;
-            PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, continerPlayer).GetComponent<PlayerPic>();
-            pic.Initialize(characterManager.GetParty(isReaction ? reactivePlayerIndex : gameManager.activePlayerIndex)[i].sprite, delegate
-            {
-                if (isReaction)
-                    UIManager.Show(UIManager.GetView<TPActionView>(), false, true);
-                else
-                    UIManager.Show(UIManager.GetView<TPResolutionView>(), false, true);
-            });
-        }
+        return isReaction() ? GetReactivePlayerIndex() : GetActivePlayerIndex();
     }
 
-    public override void DoHide()
+    protected override int GetShownPlayerIndex()
     {
-        base.DoHide();
+        return GetCurrentPlayerIndex();
+    }
+    protected override void ButtonAction(PlayerPic pic, int index)
+    {
+        base.ButtonAction(pic, index);
 
-        foreach (Transform child in continerPlayer)
-        {
-            Destroy(child.gameObject);
-        }
+        if (isReaction())
+            UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPActionView>(), false, true));
+        else
+            UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPResolutionView>(), false, true));
+
+        playerModels.HandleSelection(pic);
+        CheckForNextScreen();
     }
 }

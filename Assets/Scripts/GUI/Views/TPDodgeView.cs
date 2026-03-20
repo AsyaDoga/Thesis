@@ -2,16 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TPDodgeView : AView
+public class TPDodgeView : TacticalPhaseView
 {
-    [SerializeField] PlayerPic playerPic;
-    [SerializeField] Transform continerPlayer;
-
     public override void Initialize()
     {
     }
 
-    public override void DoShow(object args)
+    /*public override void DoShow(object args)
     {
         base.DoShow(args);
 
@@ -36,14 +33,28 @@ public class TPDodgeView : AView
                     UIManager.Show(UIManager.GetView<TPResolutionView>(), false, true);
             });
         }
-    }
-    public override void DoHide()
-    {
-        base.DoHide();
+    }*/
 
-        foreach (Transform child in continerPlayer)
-        {
-            Destroy(child.gameObject);
-        }
+    
+    protected override int GetCurrentPlayerIndex()
+    {
+        return isReaction() ? GetReactivePlayerIndex() : GetActivePlayerIndex();
+    }
+
+    protected override int GetShownPlayerIndex()
+    {
+        return isReaction() ? GetActivePlayerIndex() : GetReactivePlayerIndex();
+    }
+    protected override void ButtonAction(PlayerPic pic, int index)
+    {
+        base.ButtonAction(pic, index);
+
+        if (isReaction())
+            UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPActionView>(), false, true));
+        else
+            UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPResolutionView>(), false, true));
+
+        playerModels.HandleSelection(pic);
+        CheckForNextScreen();
     }
 }

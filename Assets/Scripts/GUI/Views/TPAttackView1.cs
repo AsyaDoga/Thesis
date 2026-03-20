@@ -1,0 +1,27 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class TPAttackView1 : TacticalPhaseView
+{
+    public override void Initialize()
+    {      
+    }
+
+    protected override int GetCurrentPlayerIndex()
+    {
+        return isReaction() ? GetReactivePlayerIndex() : GetActivePlayerIndex();
+    }
+
+    protected override int GetShownPlayerIndex()
+    {
+        return isReaction() ? GetActivePlayerIndex() : GetReactivePlayerIndex();
+    }
+    protected override void ButtonAction(PlayerPic pic, int index)
+    {
+        base.ButtonAction(pic, index);
+        playerModels.HandleSelection(pic);
+        CheckForNextScreen();
+    }
+}

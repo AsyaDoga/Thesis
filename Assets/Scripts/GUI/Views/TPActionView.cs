@@ -16,7 +16,7 @@ public class TPActionView : AView
         assistButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPAssistView>(), false, true));
 
         attackButton.onClick.RemoveAllListeners();
-        attackButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPAttackView>(), false, true));
+        attackButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPAttackView4>(), false, true));
 
         dodgeButton.onClick.RemoveAllListeners();
         dodgeButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPDodgeView>(), false, true));

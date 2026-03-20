@@ -5,10 +5,11 @@ using UnityEngine.UI;
 
 public class TPMovementView : AView
 {
+    [SerializeField] PlayerPic currentPlayer;
+
     [SerializeField] Button walkButton;
     [SerializeField] Button idleButton;
     [SerializeField] Button runButton;
-    [SerializeField] PlayerPic activePlayer;
 
     public override void Initialize()
     {
@@ -28,6 +29,6 @@ public class TPMovementView : AView
 
         UIManager.ActivateNextButton(false);
 
-        activePlayer.Initialize(gameManager.players[gameManager.activePlayerIndex].GetLeader().sprite);
+        currentPlayer.Initialize(gameManager.players[gameManager.activePlayerIndex].GetLeader().sprite);
     }
 }

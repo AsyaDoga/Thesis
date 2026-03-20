@@ -39,16 +39,15 @@ public abstract class TacticalPhaseView : CarouselView
     {
         return GetActivePlayerIndex() == 0 ? 1 : 0;
     }
-
-    //protected abstract AView GetNextView();
-
     protected override void CheckForNextScreen()
     {
         UIManager.ActivateNextButton(playerModels.HasChosenAtLeastOne());
     }
     protected virtual void ButtonAction(PlayerPic pic, int index)
     {
-
     }
-
+    protected virtual bool isReaction()
+    {
+        return UIManager.GetPrevView() == UIManager.GetView<TPReactionView>();
+    }
 }

@@ -28,7 +28,5 @@ public class TPActivationView : TacticalPhaseView
         gameManager.activePlayerActiveModelIndex = index;
         playerModels.HandleSelection(pic);
         CheckForNextScreen();
-    }
-
-    
+    }   
 }
