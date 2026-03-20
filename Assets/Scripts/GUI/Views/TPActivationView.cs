@@ -27,8 +27,10 @@ public class TPActivationView : TacticalPhaseView
     protected override void ButtonAction(PlayerPic pic, int index)
     {
         base.ButtonAction(pic, index);
-        gameManager.players[gameManager.activePlayerIndex].SetActiveModel(index);
+
+        gameManager.players[GetCurrentPlayerIndex()].SetActiveCharacter(index);
+
         playerModels.HandleSelection(pic);
         CheckForNextScreen();
-    }   
+    }
 }

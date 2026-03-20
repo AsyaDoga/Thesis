@@ -8,17 +8,19 @@ public class Player : MonoBehaviour
     [HideInInspector] public CharacterManager.Faction faction { private set; get; }
     [HideInInspector] public List<Character> party { private set; get; }
 
-    [HideInInspector] public PlayerAction reaction { private set; get; }
     [HideInInspector] public PlayerAction action { private set; get; }
     [HideInInspector] public PlayerMovement movement { private set; get; }
 
+    [HideInInspector] public int activeCharacterIndex { private set; get; }
+    [HideInInspector] public int relatedCharacterIndex { private set; get; }
+
     int leaderIndex;
     int deploymentArea;
-    int activeModelIndex;
 
     public Player()
     {
         party = new List<Character>();
+        ResetRound();
     }
 
     public Player(List<Character> party)
@@ -26,6 +28,8 @@ public class Player : MonoBehaviour
         this.party = party;
 
         leaderIndex = 0;
+
+        ResetRound();
     }
 
     public void SetFaction(CharacterManager.Faction faction)
@@ -57,11 +61,7 @@ public class Player : MonoBehaviour
     }
     public Character GetActiveModel()
     {
-        return party[activeModelIndex];
-    }
-    public void SetActiveModel(int index)
-    {
-        activeModelIndex = index;
+        return party[activeCharacterIndex];
     }
 
     public void SetMovement(PlayerMovement movement)
@@ -72,13 +72,25 @@ public class Player : MonoBehaviour
     {
         this.action = action;
     }
-    public void SetReaction(PlayerAction reaction)
+
+    public void SetActiveCharacter(int index)
     {
-        this.reaction = reaction;
+       activeCharacterIndex = index;
+    }
+    public void SetRelatedCharacter(int index)
+    {
+        relatedCharacterIndex = index;
+    }
+    public void ResetRound()
+    {
+        action = PlayerAction.None;
+        activeCharacterIndex = -1;
+        relatedCharacterIndex = -1;
     }
 
     public enum PlayerAction
     {
+        None,
         Assist,
         Dodge,
         Attack,

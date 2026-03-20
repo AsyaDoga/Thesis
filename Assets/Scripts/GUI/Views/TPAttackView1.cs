@@ -21,8 +21,12 @@ public class TPAttackView1 : TacticalPhaseView
     protected override void ButtonAction(PlayerPic pic, int index)
     {
         base.ButtonAction(pic, index);
+
         playerModels.HandleSelection(pic);
         UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPAttackView2>(), false, true));
         CheckForNextScreen();
+
+        gameManager.players[GetCurrentPlayerIndex()].SetRelatedCharacter(index);
+        gameManager.players[GetCurrentPlayerIndex()].SetAction(Player.PlayerAction.Attack);
     }
 }

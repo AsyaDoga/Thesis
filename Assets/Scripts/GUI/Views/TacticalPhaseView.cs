@@ -14,7 +14,7 @@ public abstract class TacticalPhaseView : CarouselView
 
         currentPlayer.Initialize(gameManager.players[GetCurrentPlayerIndex()].GetLeader().sprite);
 
-        List<Character> playerCharacters = gameManager.players[GetShownPlayerIndex()].party;
+        List<Character> playerCharacters = Modify(gameManager.players[GetShownPlayerIndex()].party);
 
         for (int i = 0; i < playerCharacters.Count; i++)
         {
@@ -48,5 +48,9 @@ public abstract class TacticalPhaseView : CarouselView
     protected int GetReactivePlayerIndex()
     {
         return GetActivePlayerIndex() == 0 ? 1 : 0;
+    }
+    protected virtual List<Character> Modify(List<Character> list)
+    {
+        return list;
     }
 }

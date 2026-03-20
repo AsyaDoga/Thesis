@@ -13,9 +13,10 @@ public class TPReactionView : TacticalPhaseView
         gameManager.isReacting = true;
 
         base.DoShow(args);
-    }
 
-    // TODO HANDLE NEXT button
+        UIManager.ActivateNextButton(true);
+        UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPActionView>(), false, true));
+    }
 
     protected override int GetCurrentPlayerIndex()
     {
@@ -31,8 +32,13 @@ public class TPReactionView : TacticalPhaseView
 
         // TODO handle more than 1 character selection and save them
         playerModels.HandleSelection(pic);
-        CheckForNextScreen();
+
+        if (playerModels.HasChosenAtLeastOne())
+            UIManager.OverrideNextButton(UIManager.ShowNext);
+
+        gameManager.players[GetCurrentPlayerIndex()].SetActiveCharacter(index);
     }
+
     protected override bool isReaction()
     {
         return true;

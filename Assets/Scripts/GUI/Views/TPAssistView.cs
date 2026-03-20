@@ -8,7 +8,10 @@ public class TPAssistView : TacticalPhaseView
     {
     }
 
-    // TODO exclude current chosen model as reactive
+    public override void DoShow(object args)
+    {
+        base.DoShow(args);
+    }
 
     protected override int GetCurrentPlayerIndex()
     {
@@ -30,5 +33,14 @@ public class TPAssistView : TacticalPhaseView
 
         playerModels.HandleSelection(pic);
         CheckForNextScreen();
+
+        gameManager.players[GetCurrentPlayerIndex()].SetRelatedCharacter(index);
+        gameManager.players[GetCurrentPlayerIndex()].SetAction(Player.PlayerAction.Assist);
+    }
+    protected override List<Character> Modify(List<Character> list)
+    {
+        List<Character> result = list;
+        list.RemoveAt(gameManager.players[GetCurrentPlayerIndex()].activeCharacterIndex);
+        return result;
     }
 }

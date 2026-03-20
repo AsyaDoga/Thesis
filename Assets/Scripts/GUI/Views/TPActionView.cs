@@ -10,6 +10,7 @@ public class TPActionView : ViewWithPic
 
     public override void Initialize()
     {
+        assistButton.enabled = true;
         assistButton.onClick.RemoveAllListeners();
         assistButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPAssistView>(), false, true));
 
@@ -25,6 +26,8 @@ public class TPActionView : ViewWithPic
         gameManager.isReacting = false;
 
         base.DoShow(args);
+
+        assistButton.enabled = gameManager.players[GetActivePlayerIndex()].party.Count > 1;
     }
 
     protected override Character GetCurrentPlayer()

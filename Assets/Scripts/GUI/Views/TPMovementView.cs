@@ -30,6 +30,5 @@ public class TPMovementView : ViewWithPic
     {
         UIManager.Show(UIManager.GetView<TPReactionView>(), false, true);
         gameManager.players[GetActivePlayerIndex()].SetMovement(movement);
-
     }
 }

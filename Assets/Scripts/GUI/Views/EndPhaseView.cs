@@ -13,6 +13,9 @@ public class EndPhaseView : AView
 
         UIManager.ActivateBackButton(false);
 
+        foreach (Player p in gameManager.players)
+            p.ResetRound();
+
         gameManager.activePlayerIndex = gameManager.activePlayerIndex == 0 ? 1 : 0;
 
         UIManager.CleanUpTill(UIManager.GetView<StrategicPhaseView>());

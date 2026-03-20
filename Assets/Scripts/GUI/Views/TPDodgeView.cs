@@ -56,5 +56,8 @@ public class TPDodgeView : TacticalPhaseView
 
         playerModels.HandleSelection(pic);
         CheckForNextScreen();
+
+        gameManager.players[GetCurrentPlayerIndex()].SetRelatedCharacter(index);
+        gameManager.players[GetCurrentPlayerIndex()].SetAction(Player.PlayerAction.Dodge);
     }
 }
