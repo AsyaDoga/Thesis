@@ -22,6 +22,7 @@ public class Character : ScriptableObject
     public int Morale;
     public enum Role
     {
+        CREATURE,
         WARRIOR,
         ARMSMASTER,
         MYSTIC,
@@ -33,5 +34,6 @@ public class Character : ScriptableObject
         SMALL,
         MEDIUM,
         LARGE,
+        GIGANTIC,
     }
 }

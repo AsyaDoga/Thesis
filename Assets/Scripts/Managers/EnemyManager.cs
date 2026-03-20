@@ -3,6 +3,10 @@ using UnityEngine;
 
 public class EnemyManager : MonoBehaviour
 {
+    [SerializeField] public Enemy[] enemyList;
+
+    [HideInInspector] public Enemy currentEnemy { private set; get; }
+
     public void DoStateAction(EnemyState enemyState)
     {
         switch (enemyState)
@@ -53,6 +57,11 @@ public class EnemyManager : MonoBehaviour
     void MoveTowardsAttacker()
     {
 
+    }
+
+    public void SetEnemy(int enemyNo)
+    {
+        currentEnemy = enemyList[enemyNo];
     }
     
     public enum EnemyState

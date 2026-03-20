@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8eaacc43a696e0c49a579e9dd4825792, type: 3}
   m_Name: Gargoyle
   m_EditorClassIdentifier: 
+  sprite: {fileID: 21300000, guid: d79ddbf6455e05040913631a9b8c3497, type: 3}
   targetPriority: 2
   activeActions: []
   references:

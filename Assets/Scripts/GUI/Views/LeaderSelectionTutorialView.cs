@@ -16,7 +16,7 @@ public class LeaderSelectionTutorialView : CarouselView
 
             GameObject player = Utility.Instance.CreateObject(playerModelsPrefab, container);
             Character[] characters = GetLeaderSelections(i);
-            player.GetComponent<Carousel>().SetText("Player " + (i + 1));
+            if (gameManager.isPvP) player.GetComponent<Carousel>().SetText("Player " + (i + 1));
 
             for (int j = 0; j < characters.Length; j++) {int b = j;
 

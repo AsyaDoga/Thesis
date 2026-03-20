@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PartySelectionTutorialView : CarouselView
@@ -17,7 +18,7 @@ public class PartySelectionTutorialView : CarouselView
             int a = i;
             GameObject player = Utility.Instance.CreateObject(playerModelsPrefab, container);
             Character[] playerCharacters = GetCharactersToShow(i);
-            player.GetComponent<Carousel>().SetText("Player " + (i + 1));
+            if (gameManager.isPvP) player.GetComponent<Carousel>().SetText("Player " + (i + 1));
 
             for (int j = 0; j < playerCharacters.Length; j++)
             {

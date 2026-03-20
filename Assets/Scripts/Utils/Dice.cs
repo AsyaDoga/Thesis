@@ -15,16 +15,22 @@ public class Dice: MonoBehaviour
     private int result;
     private System.Action afterAction;
 
-    public void Initialize(System.Action action = null)
+    public void Initialize(bool isEnemy, System.Action action = null)
     {
         result = -1;
         image.sprite = diceRandoms[Random.Range(0, diceRandoms.Length - 1)];
+
         button.onClick.RemoveAllListeners();
-        button.onClick.AddListener(delegate
+        if (!isEnemy)
+            button.onClick.AddListener(delegate
+            {
+                RollDice();
+                button.onClick.RemoveAllListeners();
+            });
+        else
         {
             RollDice();
-            button.onClick.RemoveAllListeners();
-        });
+        }
         afterAction = action;
     }
     public bool IsRolled()
@@ -60,7 +66,7 @@ public class Dice: MonoBehaviour
 
         yield return new WaitForSeconds(1.5f);
         this.result = result;
-        afterAction();
+        if (afterAction != null) afterAction();
     }
 
 }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Kitsune Spellmaiden
   m_EditorClassIdentifier: 
   sprite: {fileID: 21300000, guid: 0be3dcf4fb63f624bba9735ec06663f2, type: 3}
-  roles: 02000000
+  roles: 03000000
   size: 1
   Stamina: 2
   Speed: 6

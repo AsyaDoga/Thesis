@@ -5,19 +5,16 @@ using UnityEngine;
 
 [CreateAssetMenu(menuName = "ScriptableObjects/Enemy")]
 
-public class Enemy : ScriptableObject
+public class Enemy : Character
 {
-    [SerializeField] Target targetPriority;
+    [SerializeField] public Target targetPriority;
     [SerializeReference] public List<CharacterAction> activeActions;
 
-    private EnemyManager.EnemyState state;
-
-    enum Target
+    public enum Target
     {
         Activated,
         Closest,
         LowestHP,
-
     }
 }
 

@@ -32,7 +32,7 @@ public class InitiativeCheckView : AView
 
         UIManager.ActivateNextButton(false);
 
-        icps = new InitiativeCheckPlayer[gameManager.players.Length];
+        icps = new InitiativeCheckPlayer[2];
 
         container.gameObject.GetComponent<HorizontalLayoutGroup>().enabled = true;
 
@@ -40,8 +40,16 @@ public class InitiativeCheckView : AView
         {
             InitiativeCheckPlayer icp = Utility.Instance.CreateObject(initiativeCheckPlayerPrefab, container).GetComponent<InitiativeCheckPlayer>();
             Character partyLeader = gameManager.players[i].GetLeader();
-            icp.Initialize(partyLeader.sprite, partyLeader.Morale, () => CheckAllDiceRolled());
+            icp.Initialize(false, partyLeader.sprite, partyLeader.Morale, () => CheckAllDiceRolled());
             icps[i] = icp;
+        }
+
+        if (!gameManager.isPvP)
+        {
+            InitiativeCheckPlayer icp = Utility.Instance.CreateObject(initiativeCheckPlayerPrefab, container).GetComponent<InitiativeCheckPlayer>();
+            Character enemy = enemyManager.currentEnemy;
+            icp.Initialize(true, enemy.sprite, enemy.Morale);
+            icps[1] = icp;
         }
     }
 
@@ -59,7 +67,7 @@ public class InitiativeCheckView : AView
 
     bool CheckAllDiceRolled()
     {
-        for (int i = 0; i < icps.Length; i++)
+        for (int i = 0; i < (gameManager.isPvP ? icps.Length : gameManager.players.Length); i++)
         {
             if (!icps[i].dice.IsRolled())
                 return false;
@@ -71,17 +79,11 @@ public class InitiativeCheckView : AView
     void DecideWhoStartsFirst()
     {
         container.gameObject.GetComponent<HorizontalLayoutGroup>().enabled = false;
-        if (icps.Length > 1)
-        {
-            int startingPlayer = icps[0].GetInitiativeTotal() < icps[1].GetInitiativeTotal() ? 1 : 0;
-            gameManager.initiativeCheckWinnerIndex = startingPlayer;
-            for (int i = 0; i < icps.Length; i++)
-                if (i != startingPlayer) icps[i].SetInactive();
-        }
-        else
-        {
-            // TODO include enemy init check here
-        }
+
+        int startingPlayer = icps[0].GetInitiativeTotal() < icps[1].GetInitiativeTotal() ? 1 : 0;
+        gameManager.initiativeCheckWinnerIndex = startingPlayer;
+        for (int i = 0; i < icps.Length; i++)
+            if (i != startingPlayer) icps[i].SetInactive();
 
         beforeRollView.SetActive(false);
         afterRollView.SetActive(true);

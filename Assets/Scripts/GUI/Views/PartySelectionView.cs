@@ -9,6 +9,22 @@ public class PartySelectionView : PartySelectionTutorialView
     {
         base.DoShow(args);
         UIManager.ActivateNextButton(false);
+
+        // TODO include faction enemies also
+        if (!gameManager.isPvP)
+        {
+            GameObject enemy = Utility.Instance.CreateObject(playerModelsPrefab, container);
+
+            for (int j = 0; j < enemyManager.enemyList.Length; j++)
+            {
+                int b = j;
+                PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, enemy.GetComponent<Carousel>().contentArea).GetComponent<PlayerPic>();
+                pic.Initialize(enemyManager.enemyList[j].sprite, delegate
+                {
+                    enemyManager.SetEnemy(b);
+                });
+            }
+        }
     }
     protected override Character[] GetCharactersToShow(int playerIndex)
     {

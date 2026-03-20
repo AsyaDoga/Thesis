@@ -12,11 +12,11 @@ public class InitiativeCheckPlayer : MonoBehaviour
 
     private int morale;
 
-    public void Initialize(Sprite sprite, int morale, System.Action action = null)
+    public void Initialize(bool isEnemy, Sprite sprite, int morale, System.Action action = null)
     {
         this.morale = morale;
         moraleObj.text = "+ Morale: " + morale;
-        dice.Initialize(action);
+        dice.Initialize(isEnemy, action);
         playerPic.Initialize(sprite);
     }
 
