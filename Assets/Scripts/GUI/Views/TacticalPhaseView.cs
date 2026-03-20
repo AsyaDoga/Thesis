@@ -36,7 +36,7 @@ public abstract class TacticalPhaseView : CarouselView
     }
     protected virtual bool isReaction()
     {
-        return UIManager.GetPrevView() == UIManager.GetView<TPReactionView>();
+        return gameManager.isReacting;
     }
     protected abstract int GetCurrentPlayerIndex();
     protected abstract int GetShownPlayerIndex();

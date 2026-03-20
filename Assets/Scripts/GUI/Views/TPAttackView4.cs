@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TPAttackView4 : AView
+public class TPAttackView4 : ViewWithPic
 {
     [SerializeField] TextMeshProUGUI infoText;
     public override void Initialize()
@@ -15,13 +15,18 @@ public class TPAttackView4 : AView
     {
         base.DoShow(args);
 
-        UIManager.ActivateBackButton(false);
-
-        UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetPrevView() == UIManager.GetView<TPReactionView>()
+        UIManager.OverrideNextButton(() => UIManager.Show(gameManager.isReacting
             ? UIManager.GetView<TPActionView>() : UIManager.GetView<TPResolutionView>(), false, true));
+        UIManager.ActivateBackButton(false);
         UIManager.ActivateNextButton(true);
 
-        // TODO set strike value
-        infoText.text = "Your strike value will be " + 1; 
+        // TODO set strike value (change 3 to weapon value)
+        infoText.text = "Your strike value will be " + (gameManager.isReacting ? 1 : 3); 
+    }
+
+    protected override Character GetCurrentPlayer()
+    {
+        int index = gameManager.isReacting ? GetReactivePlayerIndex() : GetActivePlayerIndex();
+        return gameManager.players[index].GetLeader();
     }
 }

@@ -22,6 +22,7 @@ public class TPAttackView1 : TacticalPhaseView
     {
         base.ButtonAction(pic, index);
         playerModels.HandleSelection(pic);
+        UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPAttackView2>(), false, true));
         CheckForNextScreen();
     }
 }

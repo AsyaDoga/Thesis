@@ -14,14 +14,21 @@ public class TPActionView : ViewWithPic
         assistButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPAssistView>(), false, true));
 
         attackButton.onClick.RemoveAllListeners();
-        attackButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPAttackView4>(), false, true));
+        attackButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPAttackView1>(), false, true));
 
         dodgeButton.onClick.RemoveAllListeners();
         dodgeButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPDodgeView>(), false, true));
     }
 
+    public override void DoShow(object args)
+    {
+        gameManager.isReacting = false;
+
+        base.DoShow(args);
+    }
+
     protected override Character GetCurrentPlayer()
     {
-        return gameManager.players[gameManager.activePlayerIndex].GetActiveModel();
+        return gameManager.players[GetActivePlayerIndex()].GetActiveModel();
     }
 }

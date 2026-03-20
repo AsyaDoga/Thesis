@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
 
     [HideInInspector] public bool isTutorial;
     [HideInInspector] public bool isPvP;
+    [HideInInspector] public bool isReacting;
 
     [HideInInspector] public Player[] players;
 

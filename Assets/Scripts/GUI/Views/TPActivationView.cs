@@ -8,6 +8,12 @@ public class TPActivationView : TacticalPhaseView
     public override void Initialize()
     {
     }
+    public override void DoShow(object args)
+    {
+        gameManager.isReacting = false;
+
+        base.DoShow(args);
+    }
 
     protected override int GetCurrentPlayerIndex()
     {

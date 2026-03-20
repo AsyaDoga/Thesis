@@ -7,13 +7,14 @@ public class Player : MonoBehaviour
 {
     [HideInInspector] public CharacterManager.Faction faction { private set; get; }
     [HideInInspector] public List<Character> party { private set; get; }
-    
+
+    [HideInInspector] public PlayerAction reaction { private set; get; }
+    [HideInInspector] public PlayerAction action { private set; get; }
+    [HideInInspector] public PlayerMovement movement { private set; get; }
+
     int leaderIndex;
     int deploymentArea;
     int activeModelIndex;
-
-    PlayerAction reaction;
-    PlayerAction action;
 
     public Player()
     {
@@ -62,10 +63,30 @@ public class Player : MonoBehaviour
     {
         activeModelIndex = index;
     }
-    enum PlayerAction
+
+    public void SetMovement(PlayerMovement movement)
+    {
+        this.movement = movement;
+    }
+    public void SetAction(PlayerAction action)
+    {
+        this.action = action;
+    }
+    public void SetReaction(PlayerAction reaction)
+    {
+        this.reaction = reaction;
+    }
+
+    public enum PlayerAction
     {
         Assist,
         Dodge,
         Attack,
+    }
+    public enum PlayerMovement
+    {
+        Idle,
+        Walk,
+        Run,
     }
 }

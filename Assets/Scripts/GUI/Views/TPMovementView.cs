@@ -11,19 +11,25 @@ public class TPMovementView : ViewWithPic
 
     public override void Initialize()
     {
-        // TODO add run/walk actions to the active player
         walkButton.onClick.RemoveAllListeners();
-        walkButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPReactionView>(), false, true));
+        walkButton.onClick.AddListener(() => ButtonAction(Player.PlayerMovement.Walk));
 
         idleButton.onClick.RemoveAllListeners();
-        idleButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPReactionView>(), false, true));
+        idleButton.onClick.AddListener(() => ButtonAction(Player.PlayerMovement.Idle));
 
         runButton.onClick.RemoveAllListeners();
-        runButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPReactionView>(), false, true));
+        runButton.onClick.AddListener(() => ButtonAction(Player.PlayerMovement.Run));
     }
 
     protected override Character GetCurrentPlayer()
     {
-        return gameManager.players[gameManager.activePlayerIndex].GetLeader();
+        return gameManager.players[GetActivePlayerIndex()].GetLeader();
+    }
+
+    void ButtonAction(Player.PlayerMovement movement)
+    {
+        UIManager.Show(UIManager.GetView<TPReactionView>(), false, true);
+        gameManager.players[GetActivePlayerIndex()].SetMovement(movement);
+
     }
 }

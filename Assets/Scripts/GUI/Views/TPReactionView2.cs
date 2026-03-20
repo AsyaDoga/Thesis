@@ -23,7 +23,6 @@ public class TPReactionView2 : ViewWithPic
 
     protected override Character GetCurrentPlayer()
     {
-        int active = gameManager.activePlayerIndex == 0 ? 1 : 0;
-        return gameManager.players[active].GetLeader();  
+        return gameManager.players[GetReactivePlayerIndex()].GetLeader();  
     }
 }

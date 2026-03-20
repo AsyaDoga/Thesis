@@ -14,4 +14,12 @@ public abstract class ViewWithPic: AView
     }
 
     protected abstract Character GetCurrentPlayer();
+    protected int GetActivePlayerIndex()
+    {
+        return gameManager.activePlayerIndex;
+    }
+    protected int GetReactivePlayerIndex()
+    {
+        return GetActivePlayerIndex() == 0 ? 1 : 0;
+    }
 }

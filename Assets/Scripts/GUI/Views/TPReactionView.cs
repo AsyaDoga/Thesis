@@ -8,6 +8,12 @@ public class TPReactionView : TacticalPhaseView
     public override void Initialize()
     {
     }
+    public override void DoShow(object args)
+    {
+        gameManager.isReacting = true;
+
+        base.DoShow(args);
+    }
 
     // TODO HANDLE NEXT button
 

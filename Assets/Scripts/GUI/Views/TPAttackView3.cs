@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TPAttackView3 : AView
+public class TPAttackView3 : ViewWithPic
 {
     [Header ("Buttons")]
     [SerializeField] Button yesBtn;
@@ -24,5 +24,11 @@ public class TPAttackView3 : AView
 
         UIManager.ActivateNextButton(false);
         UIManager.ActivateBackButton(false);
+    }
+
+    protected override Character GetCurrentPlayer()
+    {
+        int index = gameManager.isReacting ? GetReactivePlayerIndex() : GetActivePlayerIndex();
+        return gameManager.players[index].GetLeader();
     }
 }
