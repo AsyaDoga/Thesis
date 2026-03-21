@@ -16,6 +16,9 @@ public class TPReactionView : TacticalPhaseView
 
         UIManager.ActivateNextButton(true);
         UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPActionView>(), false, true));
+
+        if (gameManager.IsCurrentPlayerEnemy())
+            UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPResolutionView>()));
     }
 
     protected override int GetCurrentPlayerIndex()

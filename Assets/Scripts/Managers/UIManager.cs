@@ -106,7 +106,6 @@ public class UIManager : MonoBehaviour
             {
                 Instance._history.Push(Instance._currentView);
             }
-
             Instance._currentView.DoHide();
         }
 

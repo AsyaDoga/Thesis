@@ -80,12 +80,17 @@ public class GameManager : MonoBehaviour
     {
         isPvP = playerCount == 2;
 
-        players = new Player[playerCount];
+        players = new Player[2];
 
         for (int i = 0; i < playerCount; i++)
         {
             players[i] = isTutorial ? new Player(GameObject.Find("CharacterManager").GetComponent<CharacterManager>().GetTutorialCharacters(i))
                                     : new Player();
         }
+    }
+
+    public bool IsCurrentPlayerEnemy()
+    {
+        return players[activePlayerIndex].GetType() == typeof(EnemyAI);
     }
 }

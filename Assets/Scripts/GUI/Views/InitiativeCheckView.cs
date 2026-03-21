@@ -39,17 +39,16 @@ public class InitiativeCheckView : AView
         for (int i = 0; i < gameManager.players.Length; i++)
         {
             InitiativeCheckPlayer icp = Utility.Instance.CreateObject(initiativeCheckPlayerPrefab, container).GetComponent<InitiativeCheckPlayer>();
-            Character partyLeader = gameManager.players[i].GetLeader();
-            icp.Initialize(false, partyLeader.sprite, partyLeader.Morale, () => CheckAllDiceRolled());
             icps[i] = icp;
-        }
-
-        if (!gameManager.isPvP)
-        {
-            InitiativeCheckPlayer icp = Utility.Instance.CreateObject(initiativeCheckPlayerPrefab, container).GetComponent<InitiativeCheckPlayer>();
-            Character enemy = enemyManager.currentEnemy;
-            icp.Initialize(true, enemy.sprite, enemy.Morale);
-            icps[1] = icp;
+            Character leader = gameManager.players[i].GetLeader();
+            if (gameManager.players[i].GetType() != typeof(EnemyAI))
+            {
+                icp.Initialize(false, leader.sprite, leader.Morale, () => CheckAllDiceRolled());
+            }
+            else
+            {
+                icp.Initialize(true, leader.sprite, leader.Morale);
+            }
         }
     }
 

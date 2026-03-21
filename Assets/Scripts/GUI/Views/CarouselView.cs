@@ -9,7 +9,7 @@ public abstract class CarouselView : AView
     [HideInInspector] protected List<Player> players;
     protected int GetPlayerCount()
     {
-        return gameManager.players.Length;
+        return gameManager.isPvP ? gameManager.players.Length : 1;
     }
 
     protected virtual void CheckForNextScreen()

@@ -5,17 +5,17 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    [HideInInspector] public CharacterManager.Faction faction { private set; get; }
-    [HideInInspector] public List<Character> party { private set; get; }
+    [HideInInspector] public CharacterManager.Faction faction { protected set; get; }
+    [HideInInspector] public List<Character> party { protected set; get; }
 
-    [HideInInspector] public PlayerAction action { private set; get; }
-    [HideInInspector] public PlayerMovement movement { private set; get; }
+    [HideInInspector] public PlayerAction action { protected set; get; }
+    [HideInInspector] public PlayerMovement movement { protected set; get; }
 
-    [HideInInspector] public int activeCharacterIndex { private set; get; }
-    [HideInInspector] public int relatedCharacterIndex { private set; get; }
+    [HideInInspector] public int activeCharacterIndex { protected set; get; }
+    [HideInInspector] public int relatedCharacterIndex { protected set; get; }
 
-    int leaderIndex;
-    int deploymentArea;
+    protected int leaderIndex;
+    protected int deploymentArea;
 
     public Player()
     {

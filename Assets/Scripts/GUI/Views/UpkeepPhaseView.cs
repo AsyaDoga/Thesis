@@ -19,6 +19,11 @@ public class UpkeepPhaseView : AView
             UpkeepPhasePlayer upp = Utility.Instance.CreateObject(playerUI, container).GetComponent<UpkeepPhasePlayer>();
             upp.Initialize(gameManager.players[i].GetLeader().sprite);
         }
+
+        if (gameManager.IsCurrentPlayerEnemy())
+        {
+            UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPReactionView>(), false, true));
+        }
     }
 
     public override void DoHide()

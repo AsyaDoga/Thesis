@@ -44,7 +44,9 @@ public class PartySelectionView : PartySelectionTutorialView
             PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, enemy.GetComponent<Carousel>().contentArea).GetComponent<PlayerPic>();
             pic.Initialize(enemyManager.enemyList[j].sprite, delegate
             {
+                //? may be depreceated
                 enemyManager.SetEnemy(b);
+                gameManager.players[1] = new EnemyAI(enemyManager.enemyList[b]);
                 enemy.GetComponent<Carousel>().HandleSelection(pic);
                 CheckForNextScreen();
             });
