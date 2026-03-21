@@ -23,7 +23,7 @@ public class ChooseTurnOrderView : AView
             pp.Initialize(gameManager.players[i].GetLeader().sprite, () => PlayerPicClickAction(a));
         }
     }
-
+                                 
     void PlayerPicClickAction(int playerIndex)
     {
         gameManager.startingPlayerIndex = playerIndex;
@@ -32,6 +32,15 @@ public class ChooseTurnOrderView : AView
         if (UIManager.GetPrevView() == UIManager.GetView<ChangePlayerView>())
             UIManager.ShowNext();
         else
-            UIManager.Show(UIManager.GetView<ChangePlayerView>(), false, true);
+        {
+            if (gameManager.isPvP)
+                UIManager.Show(UIManager.GetView<ChangePlayerView>(), false, true);
+            else
+            {
+                UIManager.Push(UIManager.GetView<ChangePlayerView>());
+                UIManager.Push(UIManager.GetView<ChooseDeploymentView>());
+                UIManager.Show(UIManager.GetView<StrategicPhaseView>(), false, true);
+            }
+        }
     }
 }

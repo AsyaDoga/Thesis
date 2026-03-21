@@ -13,6 +13,19 @@ MonoBehaviour:
   m_Name: AmazonGladiatrix
   m_EditorClassIdentifier: 
   sprite: {fileID: 21300000, guid: 3172b47e9da506b4ebeb9ae3f2f0d551, type: 3}
+  roles: 
+  size: 0
+  Stamina: 0
+  Speed: 0
+  Offense: 0
+  Defense: 0
+  Accuracy: 0
+  Intellect: 0
+  Agility: 0
+  Toughness: 0
+  Armor: 0
+  HP: 0
+  Morale: 40
   targetPriority: 0
   activeActions: []
   references:

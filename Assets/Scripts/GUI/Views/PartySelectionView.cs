@@ -10,21 +10,8 @@ public class PartySelectionView : PartySelectionTutorialView
         base.DoShow(args);
         UIManager.ActivateNextButton(false);
 
-        // TODO include faction enemies also
         if (!gameManager.isPvP)
-        {
-            GameObject enemy = Utility.Instance.CreateObject(playerModelsPrefab, container);
-
-            for (int j = 0; j < enemyManager.enemyList.Length; j++)
-            {
-                int b = j;
-                PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, enemy.GetComponent<Carousel>().contentArea).GetComponent<PlayerPic>();
-                pic.Initialize(enemyManager.enemyList[j].sprite, delegate
-                {
-                    enemyManager.SetEnemy(b);
-                });
-            }
-        }
+            EnemyAction();
     }
     protected override Character[] GetCharactersToShow(int playerIndex)
     {
@@ -43,5 +30,28 @@ public class PartySelectionView : PartySelectionTutorialView
 
         if (isAdding) gameManager.players[playerIndex].AddCharacter(character);
         else gameManager.players[playerIndex].RemoveCharacter(character);
+    }
+
+    void EnemyAction()
+    {
+        // TODO include faction enemies also
+
+        GameObject enemy = Utility.Instance.CreateObject(playerModelsPrefab, container);
+
+        for (int j = 0; j < enemyManager.enemyList.Length; j++)
+        {
+            int b = j;
+            PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, enemy.GetComponent<Carousel>().contentArea).GetComponent<PlayerPic>();
+            pic.Initialize(enemyManager.enemyList[j].sprite, delegate
+            {
+                enemyManager.SetEnemy(b);
+                enemy.GetComponent<Carousel>().HandleSelection(pic);
+                CheckForNextScreen();
+            });
+        }    
+    }
+    protected override bool IsAmountOfActionTakenEnough(int actionCount)
+    {
+        return GetPlayerCount() + (gameManager.isPvP ? 0 : 1) == actionCount;
     }
 }

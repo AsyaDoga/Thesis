@@ -20,8 +20,18 @@ public class ChooseDeploymentView : AView
                 }
                 else
                 {
-                    UIManager.Show(UIManager.GetView<ChangePlayerView>(), false, true);
-                    gameManager.players[gameManager.initiativeCheckWinnerIndex].SetDeploymentArea(a);
+                    if (gameManager.isPvP)
+                    {
+                        UIManager.Show(UIManager.GetView<ChangePlayerView>(), false, true);
+                        gameManager.players[gameManager.initiativeCheckWinnerIndex].SetDeploymentArea(a);
+                    }
+                    else
+                    {
+                        gameManager.players[0].SetDeploymentArea(a);
+                        UIManager.Push(UIManager.GetView<ChangePlayerView>());
+                        UIManager.Push(UIManager.GetView<ChooseTurnOrderView>());
+                        UIManager.Show(UIManager.GetView<StrategicPhaseView>(), false, true);
+                    }
                 }
             });
         }

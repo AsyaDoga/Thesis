@@ -87,6 +87,37 @@ public class InitiativeCheckView : AView
 
         beforeRollView.SetActive(false);
         afterRollView.SetActive(true);
+
+        AfterRoll(startingPlayer);
+    }
+
+    void AfterRoll(int startingPlayer)
+    {
         UIManager.ActivateBackButton(false);
+
+        if (!gameManager.isPvP && startingPlayer == 1) // enemy condition
+        {
+            turnOrderButton.enabled = false;
+            deploymentButton.enabled = false;
+
+            int randomChoice = Random.Range(0, 2);
+            Button b = randomChoice == 0 ? turnOrderButton : deploymentButton;
+            b.onClick.RemoveAllListeners();
+
+            Utility.Instance.DoActionAfter(1f, delegate
+            {
+                b.gameObject.GetComponent<Animator>().enabled = true;
+                Utility.Instance.DoActionAfter(0.6f, delegate
+                {
+                    icps[1].SetInactive();
+                    Utility.Instance.DoActionAfter(0.5f, delegate
+                    {
+                        turnOrderButton.enabled = true;
+                        deploymentButton.enabled = true;
+                        icps[0].SetInactive(false);
+                    });
+                });
+            });
+        }
     }
 }

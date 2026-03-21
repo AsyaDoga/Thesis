@@ -42,10 +42,10 @@ public class UIManager : MonoBehaviour
             view.DoHide();
         }
 
+        InitializeButtons();
+
         if (startingView == null) return;
         Show(startingView, true);
-
-        InitializeButtons();
     }
 
     private void InitializeButtons()
@@ -113,6 +113,11 @@ public class UIManager : MonoBehaviour
         Instance.InitializeButtons();
         view.DoShow(args);
         Instance._currentView = view;
+    }
+    public static void Push(AView view)
+    {
+        if (Instance._currentView != null)
+            Instance._history.Push(Instance._currentView);
     }
 
     public static void ShowLast()

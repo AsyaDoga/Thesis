@@ -20,10 +20,11 @@ public class InitiativeCheckPlayer : MonoBehaviour
         playerPic.Initialize(sprite);
     }
 
-    public void SetInactive()
+    public void SetInactive(bool active = true)
     {
-        gameObject.SetActive(false);
+        gameObject.SetActive(!active);
     }
+
 
     public int GetInitiativeTotal()
     {
