@@ -30,9 +30,8 @@ public class ChooseDeploymentView : AView
                         gameManager.startingPlayerIndex = 1;
                         gameManager.activePlayerIndex = 1;
                         gameManager.players[0].SetDeploymentArea(a);
-                        UIManager.Push(UIManager.GetView<ChangePlayerView>());
-                        UIManager.Push(UIManager.GetView<ChooseTurnOrderView>());
-                        UIManager.Show(UIManager.GetView<StrategicPhaseView>(), false, true);
+
+                        UIManager.Show(UIManager.GetView<UpkeepPhaseView>(), false, true);
                     }
                 }
             });

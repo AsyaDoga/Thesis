@@ -37,9 +37,10 @@ public class ChooseTurnOrderView : AView
                 UIManager.Show(UIManager.GetView<ChangePlayerView>(), false, true);
             else
             {
-                UIManager.Push(UIManager.GetView<ChangePlayerView>());
-                UIManager.Push(UIManager.GetView<ChooseDeploymentView>());
-                UIManager.Show(UIManager.GetView<StrategicPhaseView>(), false, true);
+                if (gameManager.IsCurrentPlayerEnemy())
+                    UIManager.Show(UIManager.GetView<UpkeepPhaseView>(), false, true);
+                else
+                    UIManager.Show(UIManager.GetView<StrategicPhaseView>(), false, true);
             }
         }
     }

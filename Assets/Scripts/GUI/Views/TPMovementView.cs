@@ -28,7 +28,7 @@ public class TPMovementView : ViewWithPic
 
     void ButtonAction(Player.PlayerMovement movement)
     {
-        UIManager.Show(UIManager.GetView<TPReactionView>(), false, true);
+        UIManager.Show(!gameManager.isPvP && !gameManager.IsCurrentPlayerEnemy() ? UIManager.GetView<TPActionView>() : UIManager.GetView<TPReactionView>(), false, true);
         gameManager.players[GetActivePlayerIndex()].SetMovement(movement);
     }
 }

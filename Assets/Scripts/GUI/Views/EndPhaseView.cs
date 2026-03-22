@@ -18,6 +18,11 @@ public class EndPhaseView : AView
 
         gameManager.activePlayerIndex = gameManager.activePlayerIndex == 0 ? 1 : 0;
 
-        UIManager.CleanUpTill(UIManager.GetView<StrategicPhaseView>());
+        UIManager.CleanUp();
+
+        if (gameManager.isPvP || gameManager.IsCurrentPlayerEnemy())
+            UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<UpkeepPhaseView>()));
+        else
+            UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<StrategicPhaseView>()));
     }
 }

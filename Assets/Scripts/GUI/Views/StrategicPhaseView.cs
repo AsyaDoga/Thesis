@@ -15,6 +15,7 @@ public class StrategicPhaseView : AView
         base.DoShow(args);
 
         UIManager.ActivateBackButton(false);
+        UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<UpkeepPhaseView>()));
 
         activePlayer.Initialize(gameManager.players[gameManager.activePlayerIndex].GetLeader().sprite);
     }

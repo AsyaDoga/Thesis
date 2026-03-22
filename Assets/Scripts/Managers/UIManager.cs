@@ -115,8 +115,7 @@ public class UIManager : MonoBehaviour
     }
     public static void Push(AView view)
     {
-        if (Instance._currentView != null)
-            Instance._history.Push(Instance._currentView);
+        Instance._history.Push(view);
     }
 
     public static void ShowLast()
@@ -153,6 +152,17 @@ public class UIManager : MonoBehaviour
     public static void CleanUpTill(AView view)
     {
         while (Instance._history.Count > 0 && GetPrevView() != view)
+        {
+            Instance._history.Pop();
+        }
+        Instance._history.Pop();
+
+        if (Instance._history.Count > 0)
+            Instance._history.Pop();
+    }
+    public static void CleanUp()
+    {
+        while (Instance._history.Count > 0)
         {
             Instance._history.Pop();
         }

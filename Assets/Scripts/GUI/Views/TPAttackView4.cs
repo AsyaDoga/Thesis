@@ -15,7 +15,7 @@ public class TPAttackView4 : ViewWithPic
     {
         base.DoShow(args);
 
-        UIManager.OverrideNextButton(() => UIManager.Show(gameManager.isReacting
+        UIManager.OverrideNextButton(() => UIManager.Show(gameManager.isReacting && gameManager.isPvP
             ? UIManager.GetView<TPActionView>() : UIManager.GetView<TPResolutionView>(), false, true));
         UIManager.ActivateBackButton(false);
         UIManager.ActivateNextButton(true);

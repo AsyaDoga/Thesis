@@ -26,7 +26,7 @@ public class TPAssistView : TacticalPhaseView
     {
         base.ButtonAction(pic, index);
 
-        if (isReaction())
+        if (isReaction() && gameManager.isPvP)
             UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPActionView>(), false, true));
         else
             UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPResolutionView>(), false, true));

@@ -13,6 +13,8 @@ public class TPActivationView : TacticalPhaseView
         gameManager.isReacting = false;
 
         base.DoShow(args);
+
+        UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPMovementView>()));
     }
 
     protected override int GetCurrentPlayerIndex()

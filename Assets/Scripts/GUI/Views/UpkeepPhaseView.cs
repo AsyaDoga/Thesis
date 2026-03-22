@@ -20,10 +20,9 @@ public class UpkeepPhaseView : AView
             upp.Initialize(gameManager.players[i].GetLeader().sprite);
         }
 
-        if (gameManager.IsCurrentPlayerEnemy())
-        {
-            UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPReactionView>(), false, true));
-        }
+        UIManager.OverrideNextButton(() => 
+        UIManager.Show(gameManager.IsCurrentPlayerEnemy() ? UIManager.GetView<TPReactionView>() :
+                                                            UIManager.GetView<TPActivationView>(), false, true));
     }
 
     public override void DoHide()

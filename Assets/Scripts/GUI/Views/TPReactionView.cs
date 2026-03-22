@@ -37,8 +37,8 @@ public class TPReactionView : TacticalPhaseView
         playerModels.HandleSelection(pic);
 
         if (playerModels.HasChosenAtLeastOne())
-            UIManager.OverrideNextButton(UIManager.ShowNext);
-
+            UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPReactionView2>()));
+ 
         gameManager.players[GetCurrentPlayerIndex()].SetActiveCharacter(index);
     }
 
