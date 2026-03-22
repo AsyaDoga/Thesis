@@ -26,6 +26,7 @@ MonoBehaviour:
   Armor: 0
   HP: 0
   Morale: 40
+  weapons: []
   targetPriority: 0
   activeActions: []
   references:

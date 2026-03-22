@@ -20,6 +20,7 @@ public class Character : ScriptableObject
     public int Armor;
     public int HP;
     public int Morale;
+    public Weapon[] weapons;
     public enum Role
     {
         CREATURE,

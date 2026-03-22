@@ -12,24 +12,24 @@ public class Dice: MonoBehaviour
     public float duration;
     public float changeSpeed;
 
-    private int result;
-    private System.Action afterAction;
+    protected int result;
+    protected System.Action afterAction;
 
-    public void Initialize(bool isEnemy, System.Action action = null)
+    public void Initialize(bool isAuto, System.Action action = null)
     {
-        result = -1;
+        result = RollDice();
         image.sprite = diceRandoms[Random.Range(0, diceRandoms.Length - 1)];
 
         button.onClick.RemoveAllListeners();
-        if (!isEnemy)
+        if (!isAuto)
             button.onClick.AddListener(delegate
             {
-                RollDice();
+                RollDiceAnim(result);
                 button.onClick.RemoveAllListeners();
             });
         else
         {
-            RollDice();
+            RollDiceAnim(result);
         }
         afterAction = action;
     }
@@ -41,10 +41,15 @@ public class Dice: MonoBehaviour
     {
         return result;
     }
-    void RollDice()
+
+    protected virtual int GetMax()
     {
-        int result = Random.Range(1,7);
-        RollDiceAnim(result);
+        return 6;
+    }
+
+    int RollDice()
+    {
+        return (int)Random.Range(1, GetMax() + 1); 
     }
 
     void RollDiceAnim(int result)

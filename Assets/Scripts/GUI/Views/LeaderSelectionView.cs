@@ -12,13 +12,13 @@ public class LeaderSelectionView : LeaderSelectionTutorialView
         base.DoShow(args);
         UIManager.ActivateNextButton(false);
     }
-    protected override Character[] GetLeaderSelections(int playerIndex)
+    protected override Model[] GetLeaderSelections(int playerIndex)
     {
         return gameManager.players[playerIndex].party.ToArray();
     }
     protected override Sprite GetSprite(int playerIndex, int spriteIndex)
     {
-        return gameManager.players[playerIndex].party[spriteIndex].sprite;
+        return gameManager.players[playerIndex].party[spriteIndex].character.sprite;
     }
     protected override void ButtonAction(int playerIndex, int leaderIndex, GameObject player, PlayerPic pic)
     {

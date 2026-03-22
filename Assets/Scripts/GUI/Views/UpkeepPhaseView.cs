@@ -17,7 +17,7 @@ public class UpkeepPhaseView : AView
         for (int i = 0; i < gameManager.players.Length; i++)
         {
             UpkeepPhasePlayer upp = Utility.Instance.CreateObject(playerUI, container).GetComponent<UpkeepPhasePlayer>();
-            upp.Initialize(gameManager.players[i].GetLeader().sprite);
+            upp.Initialize(gameManager.players[i].GetLeader().character.sprite);
         }
 
         UIManager.OverrideNextButton(() => 

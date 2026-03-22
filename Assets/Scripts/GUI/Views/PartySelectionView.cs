@@ -28,8 +28,8 @@ public class PartySelectionView : PartySelectionTutorialView
         bool isAdding = player.GetComponent<Carousel>().HandleSelection(pic, true);
         CheckForNextScreen();
 
-        if (isAdding) gameManager.players[playerIndex].AddCharacter(character);
-        else gameManager.players[playerIndex].RemoveCharacter(character);
+        if (isAdding) gameManager.players[playerIndex].AddCharacter(new Model(character));
+        else gameManager.players[playerIndex].RemoveCharacter(new Model(character));
     }
 
     void EnemyAction()

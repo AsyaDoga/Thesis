@@ -4,6 +4,7 @@ using System;
 using System.Linq;
 using System.Collections.Generic;
 
+[CustomPropertyDrawer(typeof(Strike), true)]
 [CustomPropertyDrawer(typeof(CharacterAction), true)]
 public class AbilityEffectDrawer : PropertyDrawer
 {
@@ -59,7 +60,7 @@ public class AbilityEffectDrawer : PropertyDrawer
 
     static void BuildTypeMap()
     {
-        var baseType = typeof(CharacterAction);
+        var baseType = typeof(Strike);
         typeMap = AppDomain.CurrentDomain.GetAssemblies()
             .SelectMany(asm => {
                 try { return asm.GetTypes(); }

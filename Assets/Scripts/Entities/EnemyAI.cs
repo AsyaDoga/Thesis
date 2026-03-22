@@ -9,7 +9,7 @@ public class EnemyAI : Player
 
     public EnemyAI(Character character)
     {
-        party = new List<Character> { character};
+        party = new List<Model> { new Model(character)};
 
         leaderIndex = 0;
 

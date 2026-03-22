@@ -20,11 +20,14 @@ public class TPAttackView4 : ViewWithPic
         UIManager.ActivateBackButton(false);
         UIManager.ActivateNextButton(true);
 
-        // TODO set strike value (change 3 to weapon value)
-        infoText.text = "Your strike value will be " + (gameManager.isReacting ? 1 : 3); 
+        // TODO change the weapon index
+        int sta = GetCurrentPlayer().character.Stamina;
+        int strikeValue = GetCurrentPlayer().character.weapons[0].strikeType.Calculate(sta);
+   
+        infoText.text = "Your strike value will be " + (gameManager.isReacting ? 1 : strikeValue); 
     }
 
-    protected override Character GetCurrentPlayer()
+    protected override Model GetCurrentPlayer()
     {
         int index = gameManager.isReacting ? GetReactivePlayerIndex() : GetActivePlayerIndex();
         return gameManager.players[index].GetLeader();

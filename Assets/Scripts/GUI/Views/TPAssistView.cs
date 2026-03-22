@@ -37,9 +37,9 @@ public class TPAssistView : TacticalPhaseView
         gameManager.players[GetCurrentPlayerIndex()].SetRelatedCharacter(index);
         gameManager.players[GetCurrentPlayerIndex()].SetAction(Player.PlayerAction.Assist);
     }
-    protected override List<Character> Modify(List<Character> list)
+    protected override List<Model> Modify(List<Model> list)
     {
-        List<Character> result = list;
+        List<Model> result = list;
         list.RemoveAt(gameManager.players[GetCurrentPlayerIndex()].activeCharacterIndex);
         return result;
     }

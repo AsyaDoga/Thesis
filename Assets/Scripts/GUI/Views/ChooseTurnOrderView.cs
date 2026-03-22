@@ -20,7 +20,7 @@ public class ChooseTurnOrderView : AView
         {
             int a = i;
             PlayerPic pp = Utility.Instance.CreateObject(playerPicPrefab, container).GetComponent<PlayerPic>();
-            pp.Initialize(gameManager.players[i].GetLeader().sprite, () => PlayerPicClickAction(a));
+            pp.Initialize(gameManager.players[i].GetLeader().character.sprite, () => PlayerPicClickAction(a));
         }
     }
                                  

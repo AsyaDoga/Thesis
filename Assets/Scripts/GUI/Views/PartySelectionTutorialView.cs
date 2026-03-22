@@ -31,11 +31,11 @@ public class PartySelectionTutorialView : CarouselView
 
     protected virtual Character[] GetCharactersToShow(int playerIndex)
     {
-        return gameManager.players[playerIndex].party.ToArray();
+        return characterManager.GetTutorialCharacters(playerIndex).ToArray();
     }
     protected virtual Sprite GetSprite(int playerIndex, int spriteIndex)
     {
-        return gameManager.players[playerIndex].party[spriteIndex].sprite;
+        return gameManager.players[playerIndex].party[spriteIndex].character.sprite;
     }
     protected virtual void ButtonAction(int playerIndex, Character character, GameObject player, PlayerPic pic)
     {

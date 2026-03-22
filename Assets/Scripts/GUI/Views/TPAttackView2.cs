@@ -25,7 +25,7 @@ public class TPAttackView2 : ViewWithPic
         UIManager.ActivateBackButton(false);
     }
 
-    protected override Character GetCurrentPlayer()
+    protected override Model GetCurrentPlayer()
     {
         int index = gameManager.isReacting ? GetReactivePlayerIndex() : GetActivePlayerIndex();
         return gameManager.players[index].GetLeader();

@@ -15,7 +15,7 @@ public class LeaderSelectionTutorialView : CarouselView
         for (int i = 0; i < GetPlayerCount(); i++){ int a = i;
 
             GameObject player = Utility.Instance.CreateObject(playerModelsPrefab, container);
-            Character[] characters = GetLeaderSelections(i);
+            Model[] characters = GetLeaderSelections(i);
             if (gameManager.isPvP) player.GetComponent<Carousel>().SetText("Player " + (i + 1));
 
             for (int j = 0; j < characters.Length; j++) {int b = j;
@@ -26,13 +26,13 @@ public class LeaderSelectionTutorialView : CarouselView
         }
     }
 
-    protected virtual Character[] GetLeaderSelections(int playerIndex)
+    protected virtual Model[] GetLeaderSelections(int playerIndex)
     {
-        return new Character[] { gameManager.players[playerIndex].GetLeader() };
+        return new Model[] { gameManager.players[playerIndex].GetLeader() };
     }
     protected virtual Sprite GetSprite(int playerIndex, int spriteIndex)
     {
-        return gameManager.players[playerIndex].GetLeader().sprite;
+        return gameManager.players[playerIndex].GetLeader().character.sprite;
     }
     protected virtual void ButtonAction(int playerIndex, int leaderIndex, GameObject player, PlayerPic pic)
     {

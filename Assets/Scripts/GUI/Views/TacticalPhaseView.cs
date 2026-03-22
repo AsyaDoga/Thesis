@@ -12,15 +12,15 @@ public abstract class TacticalPhaseView : CarouselView
         base.DoShow(args);
         UIManager.ActivateNextButton(false);
 
-        currentPlayer.Initialize(gameManager.players[GetCurrentPlayerIndex()].GetLeader().sprite);
+        currentPlayer.Initialize(gameManager.players[GetCurrentPlayerIndex()].GetLeader().character.sprite);
 
-        List<Character> playerCharacters = Modify(gameManager.players[GetShownPlayerIndex()].party);
+        List<Model> playerCharacters = Modify(gameManager.players[GetShownPlayerIndex()].party);
 
         for (int i = 0; i < playerCharacters.Count; i++)
         {
             int a = i;
             PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, container).GetComponent<PlayerPic>();
-            pic.Initialize(playerCharacters[a].sprite, delegate
+            pic.Initialize(playerCharacters[a].character.sprite, delegate
             {
                 ButtonAction(pic, a);
             }); 
@@ -49,7 +49,7 @@ public abstract class TacticalPhaseView : CarouselView
     {
         return GetActivePlayerIndex() == 0 ? 1 : 0;
     }
-    protected virtual List<Character> Modify(List<Character> list)
+    protected virtual List<Model> Modify(List<Model> list)
     {
         return list;
     }

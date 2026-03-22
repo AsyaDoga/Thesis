@@ -6,7 +6,7 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     [HideInInspector] public CharacterManager.Faction faction { protected set; get; }
-    [HideInInspector] public List<Character> party { protected set; get; }
+    [HideInInspector] public List<Model> party { protected set; get; }
 
     [HideInInspector] public PlayerAction action { protected set; get; }
     [HideInInspector] public PlayerMovement movement { protected set; get; }
@@ -19,13 +19,17 @@ public class Player : MonoBehaviour
 
     public Player()
     {
-        party = new List<Character>();
+        party = new List<Model>();
         ResetRound();
     }
 
-    public Player(List<Character> party)
+    public Player(List<Character> characters)
     {
-        this.party = party;
+        party = new List<Model>();
+        foreach (Character c in characters)
+        {
+            party.Add(new Model(c));
+        }
 
         leaderIndex = 0;
 
@@ -45,21 +49,21 @@ public class Player : MonoBehaviour
         deploymentArea = areaIndex;
         deploymentArea = areaIndex;
     }
-    public void AddCharacter(Character character)
+    public void AddCharacter(Model character)
     {
-        if (party == null) party = new List<Character>();
+        if (party == null) party = new List<Model>();
 
         party.Add(character);
     }
-    public void RemoveCharacter(Character character)
+    public void RemoveCharacter(Model character)
     {
         party.Remove(character);
     }
-    public Character GetLeader()
+    public Model GetLeader()
     {
         return party[leaderIndex];
     }
-    public Character GetActiveModel()
+    public Model GetActiveModel()
     {
         return party[activeCharacterIndex];
     }
