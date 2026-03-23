@@ -30,8 +30,8 @@ public class TPActionView : ViewWithPic
         assistButton.enabled = gameManager.players[GetActivePlayerIndex()].party.Count > 1;
     }
 
-    protected override Model GetCurrentPlayer()
+    protected override Player GetCurrentPlayer()
     {
-        return gameManager.players[GetActivePlayerIndex()].GetActiveModel();
+        return gameManager.players[GetActivePlayerIndex()];
     }
 }

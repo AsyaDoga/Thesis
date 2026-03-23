@@ -28,8 +28,8 @@ public class TPReactionView2 : ViewWithPic
         assistButton.enabled = gameManager.players[GetReactivePlayerIndex()].party.Count > 1;
     }
 
-    protected override Model GetCurrentPlayer()
+    protected override Player GetCurrentPlayer()
     {
-        return gameManager.players[GetReactivePlayerIndex()].GetLeader();  
+        return gameManager.players[GetReactivePlayerIndex()];  
     }
 }

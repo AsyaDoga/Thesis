@@ -14,6 +14,7 @@ public class Player : MonoBehaviour
     [HideInInspector] public int activeCharacterIndex { protected set; get; }
     [HideInInspector] public int relatedCharacterIndex { protected set; get; }
 
+
     protected int leaderIndex;
     protected int deploymentArea;
 
@@ -67,7 +68,6 @@ public class Player : MonoBehaviour
     {
         return party[activeCharacterIndex];
     }
-
     public void SetMovement(PlayerMovement movement)
     {
         this.movement = movement;

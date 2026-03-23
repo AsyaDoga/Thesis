@@ -12,17 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3980f166b777f5044b1a99749f531a6f, type: 3}
   m_Name: Dagger
   m_EditorClassIdentifier: 
-  Power: 0
-  Reach: 0
-  strikeType:
-    rid: 2009465758937514166
   type: 0
+  Power:
+    rid: 2009465782472278088
+  strike:
+    rid: 2009465782472278086
+  Reach: 0
   Qty: 0
   Weight: 0
   references:
     version: 2
     RefIds:
-    - rid: 2009465758937514166
-      type: {class: SumStrike, ns: , asm: Assembly-CSharp}
+    - rid: 2009465782472278086
+      type: {class: NumberStrike, ns: , asm: Assembly-CSharp}
       data:
-        amount: -1
+        amount: 7
+    - rid: 2009465782472278088
+      type: {class: SumPower, ns: , asm: Assembly-CSharp}
+      data:
+        amount: 2

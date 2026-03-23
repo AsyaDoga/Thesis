@@ -1,21 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class TPAttackView2 : ViewWithPic
 {
-    [Header ("Buttons")]
-    [SerializeField] Button meleeBtn;
-    [SerializeField] Button rangedAttackBtn;
+    [SerializeField] GameObject buttonPrefab;
+    [SerializeField] Transform buttonContainer;
 
     public override void Initialize()
     {
-        meleeBtn.onClick.RemoveAllListeners();
-        meleeBtn.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPAttackView3>()));
-
-        rangedAttackBtn.onClick.RemoveAllListeners();
-        rangedAttackBtn.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPAttackView4>()));
     }
     public override void DoShow(object args)
     {
@@ -23,11 +18,40 @@ public class TPAttackView2 : ViewWithPic
 
         UIManager.ActivateNextButton(false);
         UIManager.ActivateBackButton(false);
+
+        Weapon[] weapons = GetCurrentPlayer().GetActiveModel().character.weapons;
+        foreach (Weapon weapon in weapons)
+        {
+            EditableButton ebtn = Utility.Instance.CreateObject(buttonPrefab, buttonContainer).GetComponent<EditableButton>();
+            ebtn.SetText(weapon.name);
+            if (weapon.type == Weapon.WeaponType.Melee)
+                ebtn.SetAction(delegate
+                {
+                    UIManager.Show(UIManager.GetView<TPAttackView3>());
+                    GetCurrentPlayer().GetActiveModel().SetWeapon(weapon);
+                });
+            else if (weapon.type == Weapon.WeaponType.Ranged)
+                ebtn.SetAction(delegate
+                {
+                    UIManager.Show(UIManager.GetView<TPAttackView4>());
+                    GetCurrentPlayer().GetActiveModel().SetWeapon(weapon);
+                });
+        }
     }
 
-    protected override Model GetCurrentPlayer()
+    public override void DoHide()
+    {
+        base.DoHide();
+
+        foreach (Transform child in buttonContainer)
+        {
+            Destroy(child.gameObject);
+        }
+    }
+
+    protected override Player GetCurrentPlayer()
     {
         int index = gameManager.isReacting ? GetReactivePlayerIndex() : GetActivePlayerIndex();
-        return gameManager.players[index].GetLeader();
+        return gameManager.players[index];
     }
 }

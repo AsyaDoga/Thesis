@@ -4,9 +4,7 @@ using System;
 using System.Linq;
 using System.Collections.Generic;
 
-[CustomPropertyDrawer(typeof(Strike), true)]
-[CustomPropertyDrawer(typeof(CharacterAction), true)]
-public class AbilityEffectDrawer : PropertyDrawer
+public abstract class Drawer : PropertyDrawer
 {
     static Dictionary<string, Type> typeMap;
 
@@ -58,9 +56,9 @@ public class AbilityEffectDrawer : PropertyDrawer
         return EditorGUI.GetPropertyHeight(property, label, true) + EditorGUIUtility.singleLineHeight;
     }
 
-    static void BuildTypeMap()
+     void BuildTypeMap()
     {
-        var baseType = typeof(Strike);
+        var baseType = GetTypeOfDrawer();
         typeMap = AppDomain.CurrentDomain.GetAssemblies()
             .SelectMany(asm => {
                 try { return asm.GetTypes(); }
@@ -76,4 +74,6 @@ public class AbilityEffectDrawer : PropertyDrawer
         var parts = fullTypeName.Split(' ');
         return parts.Length > 1 ? parts[1].Split('.').Last() : fullTypeName;
     }
+
+    public abstract System.Type GetTypeOfDrawer();
 }

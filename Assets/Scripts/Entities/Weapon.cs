@@ -8,10 +8,10 @@ using UnityEngine;
 
 public class Weapon : ScriptableObject
 {
-    public int Power;
-    public int Reach;
-    [SerializeReference] public Strike strikeType;
     public WeaponType type;
+    [SerializeReference] public Power Power;
+    [SerializeReference] public Strike strike;
+    public int Reach;
     public int Qty;
     public int Weight;
 
@@ -20,7 +20,6 @@ public class Weapon : ScriptableObject
         Melee,
         Ranged
     }
-
 }
 
 [Serializable]
@@ -40,4 +39,22 @@ class NumberStrike : Strike
 {
     public int amount;
     public override int Calculate(int sta) { return amount; }
+}
+[Serializable]
+public abstract class Power
+{
+    public abstract int Calculate(int val);
+}
+
+[Serializable]
+class SumPower : Power
+{
+    public int amount;
+    public override int Calculate(int ag) { return ag + amount; }
+}
+[Serializable]
+class NumberPower : Power
+{
+    public int amount;
+    public override int Calculate(int ag) { return amount; }
 }

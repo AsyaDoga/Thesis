@@ -10,10 +10,10 @@ public abstract class ViewWithPic: AView
         base.DoShow(args);
         UIManager.ActivateNextButton(false);
 
-        currentPlayer.Initialize(GetCurrentPlayer().character.sprite);
+        currentPlayer.Initialize(GetCurrentPlayer().GetActiveModel().character.sprite);
     }
 
-    protected abstract Model GetCurrentPlayer();
+    protected abstract Player GetCurrentPlayer();
     protected int GetActivePlayerIndex()
     {
         return gameManager.activePlayerIndex;

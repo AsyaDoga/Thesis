@@ -21,9 +21,9 @@ public class TPMovementView : ViewWithPic
         runButton.onClick.AddListener(() => ButtonAction(Player.PlayerMovement.Run));
     }
 
-    protected override Model GetCurrentPlayer()
+    protected override Player GetCurrentPlayer()
     {
-        return gameManager.players[GetActivePlayerIndex()].GetLeader();
+        return gameManager.players[GetActivePlayerIndex()];
     }
 
     void ButtonAction(Player.PlayerMovement movement)
