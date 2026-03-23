@@ -6700,14 +6700,14 @@ MonoBehaviour:
   m_Padding:
     m_Left: 0
     m_Right: 0
-    m_Top: 0
+    m_Top: 50
     m_Bottom: 0
   m_ChildAlignment: 3
-  m_Spacing: 0
+  m_Spacing: 40
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 1
-  m_ChildControlWidth: 0
-  m_ChildControlHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
@@ -7128,7 +7128,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1895570497
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7163,8 +7163,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerPicPrefab: {fileID: 0}
   container: {fileID: 1641892807}
-  playerUI: {fileID: 4620651794710869314, guid: 6ddf0dd59fa89ac449cd7325b9ec2de4,
+  playerUI: {fileID: 5998216893556978586, guid: b2dcb3251b589d74287e225f2341f0f7,
     type: 3}
+  modelUI: {fileID: 4620651794710869314, guid: 6ddf0dd59fa89ac449cd7325b9ec2de4, type: 3}
 --- !u!1 &1933420663
 GameObject:
   m_ObjectHideFlags: 0
@@ -9323,8 +9324,6 @@ MonoBehaviour:
   buttonPrefab: {fileID: 247096028759145382, guid: b8e4ee7a658fd8e468db873b73d4874f,
     type: 3}
   buttonContainer: {fileID: 6107898338607999215}
-  meleeBtn: {fileID: 0}
-  rangedAttackBtn: {fileID: 0}
 --- !u!1001 &4031062279085058165
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10991,7 +10990,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &8171849066831992734
 MonoBehaviour:
   m_ObjectHideFlags: 0

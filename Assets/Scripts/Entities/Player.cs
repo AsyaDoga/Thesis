@@ -21,7 +21,7 @@ public class Player : MonoBehaviour
     public Player()
     {
         party = new List<Model>();
-        ResetRound();
+        Initialize();
     }
 
     public Player(List<Character> characters)
@@ -34,6 +34,11 @@ public class Player : MonoBehaviour
 
         leaderIndex = 0;
 
+        Initialize();
+    }
+
+    private void Initialize()
+    {
         ResetRound();
     }
 

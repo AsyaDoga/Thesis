@@ -6,6 +6,7 @@ public class UpkeepPhaseView : AView
 {
     [SerializeField] Transform container;
     [SerializeField] GameObject playerUI;
+    [SerializeField] GameObject modelUI;
     public override void Initialize()
     {
     }
@@ -16,8 +17,16 @@ public class UpkeepPhaseView : AView
 
         for (int i = 0; i < gameManager.players.Length; i++)
         {
-            UpkeepPhasePlayer upp = Utility.Instance.CreateObject(playerUI, container).GetComponent<UpkeepPhasePlayer>();
-            upp.Initialize(gameManager.players[i].GetLeader().character.sprite);
+            Carousel playerGUI = Utility.Instance.CreateObject(playerUI, container).GetComponent<Carousel>();
+            playerGUI.SetText("Player " + (i + 1));
+
+            List<Model> party = gameManager.players[i].party;
+            foreach (Model model in party)
+            {
+                UpkeepPhasePlayer upp = Utility.Instance.CreateObject(modelUI, playerGUI.contentArea).GetComponent<UpkeepPhasePlayer>();
+                model.ResetActivationPoints();
+                upp.Initialize(model.character.sprite, model.currentActivationPoints);
+            }           
         }
 
         UIManager.OverrideNextButton(() => 

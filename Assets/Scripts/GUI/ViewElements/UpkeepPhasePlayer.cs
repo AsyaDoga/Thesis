@@ -8,8 +8,9 @@ public class UpkeepPhasePlayer : MonoBehaviour
     [SerializeField] PlayerPic playerPic;
     [SerializeField] TextMeshProUGUI text;
 
-    public void Initialize(Sprite sprite)
+    public void Initialize(Sprite sprite, int apAmount)
     {
         playerPic.Initialize(sprite);
+        text.text = "Place " + apAmount + " tokens next to the model.";
     }
 }
