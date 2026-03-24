@@ -7,7 +7,12 @@ public class Model
 {
     public Character character { private set; get; }
     public Weapon chosenWeapon { private set; get; }
+    public State state { private set; get; }
 
+    public int HP { private set; get; }
+    public int wounds { private set; get; }
+
+    public int strikeValue;
     public int currentActivationPoints { private set; get; }
 
 
@@ -15,6 +20,8 @@ public class Model
     {
         this.character = character;
         ResetActivationPoints();
+        wounds = 0;
+        HP = character.HP;
     }
     public void SetWeapon(Weapon weapon)
     {
@@ -28,5 +35,23 @@ public class Model
     public void ChangeActivationPoints(int change)
     {
         currentActivationPoints += change;
+    }
+    public void AddWound()
+    {
+        HP--;
+        if (HP == 0)
+            state = State.INCAPACITATED;
+        else if (HP < 0)
+            state = State.DEAD;
+        
+    }
+
+    public enum State
+    {
+        IDLE,
+        ENGAGED,
+        DEAD,
+        PANICKED,
+        INCAPACITATED,
     }
 }

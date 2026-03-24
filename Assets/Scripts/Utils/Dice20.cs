@@ -2,9 +2,9 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Dice20 : MonoBehaviour
+public class Dice20 : Dice
 {
-    protected virtual int GetMax()
+    protected override int GetMax()
     {
         return 20;
     }

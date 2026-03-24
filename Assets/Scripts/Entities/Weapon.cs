@@ -15,6 +15,11 @@ public class Weapon : ScriptableObject
     public int Qty;
     public int Weight;
 
+    public int GetWeaponPower(Player p)
+    {
+        return Power.Calculate(p.GetActiveModel().character.Agility);
+    }
+
     public enum WeaponType
     {
         Melee,
@@ -43,7 +48,7 @@ class NumberStrike : Strike
 [Serializable]
 public abstract class Power
 {
-    public abstract int Calculate(int val);
+    public abstract int Calculate(int ag);
 }
 
 [Serializable]

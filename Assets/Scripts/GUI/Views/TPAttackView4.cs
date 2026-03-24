@@ -22,9 +22,10 @@ public class TPAttackView4 : ViewWithPic
 
         // TODO change the weapon index
         int sta = GetCurrentPlayer().GetActiveModel().character.Stamina;
-        int strikeValue = GetCurrentPlayer().GetActiveModel().character.weapons[0].strike.Calculate(sta);
-   
-        infoText.text = "Your strike value will be " + (gameManager.isReacting ? 1 : strikeValue); 
+        int strikeValue = gameManager.isReacting ? 1 : GetCurrentPlayer().GetActiveModel().character.weapons[0].strike.Calculate(sta);
+        GetCurrentPlayer().GetActiveModel().strikeValue = strikeValue;
+
+        infoText.text = "Your strike value will be " + strikeValue; 
     }
 
     protected override Player GetCurrentPlayer()
