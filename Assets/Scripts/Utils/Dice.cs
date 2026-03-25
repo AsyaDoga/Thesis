@@ -15,6 +15,7 @@ public class Dice: MonoBehaviour
     public float changeSpeed;
 
     protected int result;
+    protected bool isRolled;
     protected System.Action afterAction;
 
     public void Initialize(bool isAuto, System.Action action = null)
@@ -37,7 +38,7 @@ public class Dice: MonoBehaviour
     }
     public bool IsRolled()
     {
-        return result > 0;
+        return isRolled;
     }
     public int GetResult()
     {
@@ -73,6 +74,7 @@ public class Dice: MonoBehaviour
 
         yield return new WaitForSeconds(1.5f);
         this.result = result;
+        isRolled = true;
         if (afterAction != null) afterAction();
     }
 

@@ -12,6 +12,8 @@ public class TPResolutionView : AView
     [SerializeField] GameObject diceElementPrefab;
     [SerializeField] Transform elementsContainer;
 
+    State state;
+
     public override void Initialize()
     {
         infoText.text = "";
@@ -24,6 +26,7 @@ public class TPResolutionView : AView
 
         UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<EndPhaseView>()));
 
+        state = State.IDLE;
         Calculate();
     }
 
@@ -51,8 +54,12 @@ public class TPResolutionView : AView
     }
     bool PerformDodge(Model dodgingModel, bool inLoS)
     {
+        CleanContainer();
         ResolutionDiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
-        rde.Initialize(dodgingModel.character.sprite, 1);
+        rde.Initialize(dodgingModel.character.sprite, 1, delegate
+        {
+            state = State.DODGING_DONE;
+        });
         if (rde.GetDice()[0].GetResult() <= dodgingModel.character.Agility / (inLoS ? 2 : 1) )
             return true;
         return false;
@@ -65,34 +72,51 @@ public class TPResolutionView : AView
 
         if (!skipConfrontation && isCorrectTarget &&
             defendingPlayer.action == Player.PlayerAction.Attack)
-        {
+        {     
             PerformConfrontation(attackingPlayer, defendingPlayer);
             return;
         }
+      
+        List<Hit> hits = CalculateHits(attackingPlayer, attackingPlayer.GetActiveModel());
 
-        List<Hit> hits = CalculateHits(attackingPlayer, attackingPlayer.GetActiveModel(), defendingPlayer.party[attackingPlayer.relatedCharacterIndex]);
- 
-        foreach (Hit h in hits)
-        {
-            bool dodged = false;
-            if (!h.isCritical && isCorrectTarget &&
-                defendingPlayer.action == Player.PlayerAction.Dodge)
-                dodged = PerformDodge(defendingPlayer.GetActiveModel(), inLoS);
-            if (h.isCritical || !dodged)
-                ApplyDamage(attackingPlayer.GetActiveModel().chosenWeapon.Power.Calculate(attackingPlayer.GetActiveModel().character.Agility), attackingPlayer.GetActiveModel(), defendingPlayer.GetActiveModel());
-        }  
+        Utility.Instance.DoActionWaitUntil(() => state == State.CALCULATING_HIT_DONE, 
+            delegate{
+                foreach (Hit h in hits)
+                {
+                    bool dodged = false;
+                    if (!h.isCritical && isCorrectTarget &&
+                        defendingPlayer.action == Player.PlayerAction.Dodge)
+                        dodged = PerformDodge(defendingPlayer.GetActiveModel(), inLoS);
+
+                    if (dodged)
+                    {
+                        CleanContainer();
+                        state = State.DODGING;
+                    }
+
+                    Utility.Instance.DoActionWaitUntil(() => state == State.DODGING_DONE, delegate
+                    {
+                        if (h.isCritical || !dodged)
+                            ApplyDamage(attackingPlayer.GetActiveModel().chosenWeapon.Power.Calculate(attackingPlayer.GetActiveModel().character.Agility), attackingPlayer.GetActiveModel(), defendingPlayer.GetActiveModel());
+                    });       
+                }
+            });   
     }
 
 
-    List<Hit> CalculateHits(Player player, Model attackingModel, Model attackedModel)
+    List<Hit> CalculateHits(Player player, Model attackingModel)
     {
         CleanContainer();
+        state = State.CALCULATING_HIT;
 
         List<Hit> hitList = new List<Hit>();
 
         //attack rolls
         ResolutionDiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
-        rde.Initialize(attackingModel.character.sprite, attackingModel.strikeValue);
+        rde.Initialize(attackingModel.character.sprite, attackingModel.strikeValue, delegate
+        {
+            state = State.CALCULATING_HIT_DONE;
+        });
         Dice[] dice = rde.GetDice();
 
         for (int i = 0; i < dice.Length; i++)
@@ -109,9 +133,15 @@ public class TPResolutionView : AView
 
     void ApplyDamage(int weaponPower, Model attackingModel, Model attackedModel)
     {
+        CleanContainer();
+        state = State.APPLYING_DAMAGE;
+
         //damage roll
         ResolutionDiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
-        rde.Initialize(attackingModel.character.sprite, 1);
+        rde.Initialize(attackingModel.character.sprite, 1, delegate
+        {
+            state = State.APPLYING_DAMAGE_DONE;
+        });
 
         if (rde.GetDice()[0].GetResult() <= weaponPower - attackedModel.character.Armor)
             attackedModel.AddWound();
@@ -119,10 +149,19 @@ public class TPResolutionView : AView
 
     void PerformConfrontation(Player activePlayer, Player reactivePlayer)
     {
+        CleanContainer();
+        state = State.CONFRONTING;
+        bool opponentRolled = false;
+
         List<Hit> hitListActive = new List<Hit>();
 
         ResolutionDiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
-        rde.Initialize(activePlayer.GetActiveModel().character.sprite, activePlayer.GetActiveModel().strikeValue);
+        rde.Initialize(activePlayer.GetActiveModel().character.sprite, activePlayer.GetActiveModel().strikeValue, delegate
+        {
+            if (opponentRolled)
+                state = State.CONFRONTING_DONE;
+            opponentRolled = true;
+        });
         Dice[] dice = rde.GetDice();
 
         for (int i = 0; i < dice.Length; i++)
@@ -131,7 +170,12 @@ public class TPResolutionView : AView
         }
 
         ResolutionDiceElement rde2 = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
-        rde2.Initialize(reactivePlayer.GetActiveModel().character.sprite, reactivePlayer.GetActiveModel().strikeValue);
+        rde2.Initialize(reactivePlayer.GetActiveModel().character.sprite, reactivePlayer.GetActiveModel().strikeValue, delegate
+        {
+            if (opponentRolled)
+                state = State.CONFRONTING_DONE;
+            opponentRolled = true;
+        });
         Hit reactiveHit = new Hit { isCritical = rde2.GetDice()[0].GetResult() == 1, value = rde2.GetDice()[0].GetResult() };
 
         foreach (Hit h in hitListActive)
@@ -147,10 +191,13 @@ public class TPResolutionView : AView
             }
         }
 
-        if (hitListActive.Count > 0)
-            ApplyDamage(activePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(activePlayer), activePlayer.GetActiveModel(), reactivePlayer.GetActiveModel());
-        else if (reactiveHit.value > 0)
-            ApplyDamage(reactivePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(reactivePlayer), reactivePlayer.GetActiveModel(), activePlayer.GetActiveModel());
+        Utility.Instance.DoActionWaitUntil(() => state == State.CONFRONTING_DONE, delegate
+        {
+            if (hitListActive.Count > 0)
+                ApplyDamage(activePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(activePlayer), activePlayer.GetActiveModel(), reactivePlayer.GetActiveModel());
+            else if (reactiveHit.value > 0)
+                ApplyDamage(reactivePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(reactivePlayer), reactivePlayer.GetActiveModel(), activePlayer.GetActiveModel());
+        });    
     }
 
     void CleanContainer()
@@ -164,5 +211,18 @@ public class TPResolutionView : AView
     {
         public bool isCritical ;
         public int value;
+    }
+
+    enum State
+    {
+        IDLE,
+        CALCULATING_HIT,
+        CALCULATING_HIT_DONE,
+        DODGING,
+        DODGING_DONE,
+        APPLYING_DAMAGE,
+        APPLYING_DAMAGE_DONE,
+        CONFRONTING,
+        CONFRONTING_DONE,
     }
 }

@@ -64,15 +64,14 @@ public class InitiativeCheckView : AView
         }
     }
 
-    bool CheckAllDiceRolled()
+    void CheckAllDiceRolled()
     {
         for (int i = 0; i < (gameManager.isPvP ? icps.Length : gameManager.players.Length); i++)
         {
             if (!icps[i].dice.IsRolled())
-                return false;
+                return;
         }
         DecideWhoStartsFirst();
-        return true;
     }
 
     void DecideWhoStartsFirst()
