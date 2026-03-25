@@ -8,6 +8,7 @@ using static UnityEditor.PlayerSettings;
 
 public class TPResolutionView : AView
 {
+    // TODO set text correctly
     [SerializeField] TextMeshProUGUI infoText;
     [SerializeField] GameObject diceElementPrefab;
     [SerializeField] Transform elementsContainer;
