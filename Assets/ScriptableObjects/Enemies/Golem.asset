@@ -28,7 +28,10 @@ MonoBehaviour:
   Morale: 0
   weapons: []
   targetPriority: 0
-  activeActions: []
+  activeActions:
+  - rid: -2
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

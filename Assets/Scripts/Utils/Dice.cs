@@ -1,12 +1,14 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class Dice: MonoBehaviour
 {
-    [SerializeField] public Sprite[] diceFaces;
-    [SerializeField] public Sprite[] diceRandoms;
-    [SerializeField] public Button button;
+    [SerializeField] Sprite[] diceFaces;
+    [SerializeField] Sprite[] diceRandoms;
+    [SerializeField] Button button;
+    [SerializeField] TextMeshProUGUI text;
 
     public Image image;
     public float duration;
