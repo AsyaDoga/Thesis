@@ -223,7 +223,7 @@ MonoBehaviour:
   text: {fileID: 0}
   tick: {fileID: 63630785509972203}
   image: {fileID: 607781160331249557}
-  duration: 3
+  duration: 2
   changeSpeed: 0.1
 --- !u!114 &2476927210242339616
 MonoBehaviour:

@@ -8,34 +8,6 @@ public class TPDodgeView : TacticalPhaseView
     {
     }
 
-    /*public override void DoShow(object args)
-    {
-        base.DoShow(args);
-
-        UIManager.ActivateNextButton(false);
-
-        bool isReaction = UIManager.GetPrevView() == UIManager.GetView<TPReactionView>();
-        int reactivePlayerIndex = gameManager.activePlayerIndex == 0 ? 1 : 0;
-
-        playerPic.Initialize(characterManager.GetPartyLeader(isReaction ? gameManager.activePlayerIndex : reactivePlayerIndex).sprite);
-
-        Character[] playerCharacters = characterManager.GetParty(isReaction ? gameManager.activePlayerIndex : reactivePlayerIndex);
-
-        for (int i = 0; i < playerCharacters.Length; i++)
-        {
-            int a = i;
-            PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, continerPlayer).GetComponent<PlayerPic>();
-            pic.Initialize(characterManager.GetParty(isReaction ? gameManager.activePlayerIndex : reactivePlayerIndex)[i].sprite, delegate
-            {
-                if (isReaction)
-                    UIManager.Show(UIManager.GetView<TPActionView>(), false, true);
-                else
-                    UIManager.Show(UIManager.GetView<TPResolutionView>(), false, true);
-            });
-        }
-    }*/
-
-    
     protected override int GetCurrentPlayerIndex()
     {
         return isReaction() ? GetReactivePlayerIndex() : GetActivePlayerIndex();
@@ -59,5 +31,17 @@ public class TPDodgeView : TacticalPhaseView
 
         gameManager.players[GetCurrentPlayerIndex()].SetRelatedCharacter(index);
         gameManager.players[GetCurrentPlayerIndex()].SetAction(Player.PlayerAction.Dodge);
+    }
+
+    protected override List<Model> Modify(List<Model> list)
+    {
+        if (gameManager.isReacting)
+        {
+            List<Model> result = new List<Model>();
+            list.Add(gameManager.players[gameManager.activePlayerIndex].GetActiveModel());
+            return result;
+        }
+        else
+            return list;
     }
 }

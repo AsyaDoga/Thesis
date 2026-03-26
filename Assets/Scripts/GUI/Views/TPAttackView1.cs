@@ -29,4 +29,16 @@ public class TPAttackView1 : TacticalPhaseView
         gameManager.players[GetCurrentPlayerIndex()].SetRelatedCharacter(index);
         gameManager.players[GetCurrentPlayerIndex()].SetAction(Player.PlayerAction.Attack);
     }
+
+    protected override List<Model> Modify(List<Model> list)
+    {
+        if (gameManager.isReacting)
+        {
+            List<Model> result = new List<Model>();
+            list.Add(gameManager.players[gameManager.activePlayerIndex].GetActiveModel());
+            return result;
+        }
+        else
+            return list;
+    }
 }
