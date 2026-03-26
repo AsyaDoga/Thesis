@@ -17,7 +17,7 @@ MonoBehaviour:
     rid: 2009465782472278088
   strike:
     rid: 2009465782472278086
-  Reach: 0
+  Reach: 1
   Qty: 0
   Weight: 0
   references:

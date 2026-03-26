@@ -8248,7 +8248,7 @@ PrefabInstance:
       value: 'Are you engaged with your enemy?
 
         Is the distance between you
-        and your enemy less than X?'
+        and your enemy less than  '
       objectReference: {fileID: 0}
     - target: {fileID: 1756455464184693559, guid: d542c544b29fdd74fbb3936bc57c4181,
         type: 3}
@@ -8371,6 +8371,18 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 349634801999603259}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &349634801999603261 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1756455464184693559, guid: d542c544b29fdd74fbb3936bc57c4181,
+    type: 3}
+  m_PrefabInstance: {fileID: 349634801999603259}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &376340154359334869
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9550,6 +9562,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerPicPrefab: {fileID: 0}
   currentPlayer: {fileID: 859711839}
+  text: {fileID: 349634801999603261}
   yesBtn: {fileID: 5055627165994587428}
   noBtn: {fileID: 1068420260198374502}
 --- !u!224 &2945098373155604513

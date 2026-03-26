@@ -27,14 +27,14 @@ public class TPAttackView2 : ViewWithPic
             if (weapon.type == Weapon.WeaponType.Melee)
                 ebtn.SetAction(delegate
                 {
-                    UIManager.Show(UIManager.GetView<TPAttackView3>());
                     GetCurrentPlayer().GetActiveModel().SetWeapon(weapon);
+                    UIManager.Show(UIManager.GetView<TPAttackView3>());
                 });
             else if (weapon.type == Weapon.WeaponType.Ranged)
                 ebtn.SetAction(delegate
                 {
-                    UIManager.Show(UIManager.GetView<TPAttackView4>());
                     GetCurrentPlayer().GetActiveModel().SetWeapon(weapon);
+                    UIManager.Show(UIManager.GetView<TPAttackView4>());
                 });
         }
     }

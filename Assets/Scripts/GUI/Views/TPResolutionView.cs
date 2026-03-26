@@ -256,8 +256,6 @@ public class TPResolutionView : AView
 
     void CleanContainer()
     {
-        Debug.Log(state);
-
         foreach (Transform child in elementsContainer)
         {
             Destroy(child.gameObject);

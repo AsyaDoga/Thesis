@@ -1,10 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
+using Unity.Burst.Intrinsics;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class TPAttackView3 : ViewWithPic
 {
+    [SerializeField] TextMeshProUGUI text;
     [Header ("Buttons")]
     [SerializeField] Button yesBtn;
     [SerializeField] Button noBtn;
@@ -24,6 +27,9 @@ public class TPAttackView3 : ViewWithPic
 
         UIManager.ActivateNextButton(false);
         UIManager.ActivateBackButton(false);
+
+        text.text += "Are you engaged with your enemy?\n Is the distance between you and your enemy less than " +
+                    GetCurrentPlayer().GetActiveModel().chosenWeapon.Reach + "'' ?";
     }
 
     protected override Player GetCurrentPlayer()
