@@ -36,14 +36,14 @@ public class Model
     {
         currentActivationPoints += change;
     }
-    public void AddWound()
+    public State AddWound()
     {
         HP--;
         if (HP == 0)
             state = State.INCAPACITATED;
         else if (HP < 0)
             state = State.DEAD;
-        
+        return state;
     }
 
     public enum State

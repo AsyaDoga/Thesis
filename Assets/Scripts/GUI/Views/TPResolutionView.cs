@@ -23,11 +23,14 @@ public class TPResolutionView : AView
     {
         base.DoShow(args);
 
+        UIManager.ActivateNextButton(false);
         UIManager.ActivateBackButton(false);
 
         UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<EndPhaseView>()));
 
         state = State.IDLE;
+        infoText.text = "";
+        CleanContainer();
         Calculate();
     }
 
@@ -42,6 +45,15 @@ public class TPResolutionView : AView
                 PerformAttack(activePlayer, reactivePlayer);        
                 break;
             case Player.PlayerAction.Assist:
+                UIManager.ActivateNextButton(true);
+                infoText.text = "Nothing happened";
+                break;
+            case Player.PlayerAction.Dodge:
+                if (reactivePlayer.action != Player.PlayerAction.Attack)
+                {
+                    infoText.text = "Nothing happened";
+                    UIManager.ActivateNextButton(true);
+                }
                 break;
         }
         switch (reactivePlayer.action)
@@ -50,12 +62,23 @@ public class TPResolutionView : AView
                 PerformAttack(reactivePlayer, activePlayer, true);          
                 break;
             case Player.PlayerAction.Assist:
+                UIManager.ActivateNextButton(true);
+                infoText.text = "Nothing happened";
+                break;
+            case Player.PlayerAction.Dodge:
+                if (activePlayer.action != Player.PlayerAction.Attack)
+                {
+                    infoText.text = "Nothing happened";
+                    UIManager.ActivateNextButton(true);
+                }
                 break;
         }
     }
     bool PerformDodge(Model dodgingModel, bool inLoS)
     {
         CleanContainer();
+        infoText.text = "Roll to perform a dodge.";
+
         ResolutionDiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
         rde.Initialize(dodgingModel.character.sprite, 1, delegate
         {
@@ -78,30 +101,36 @@ public class TPResolutionView : AView
                 PerformConfrontation(attackingPlayer, defendingPlayer);
             return;
         }
-      
-        List<Hit> hits = CalculateHits(attackingPlayer, attackingPlayer.GetActiveModel());
 
+        infoText.text = "You're attacking. Roll to decide whether it's successful.";
+        List<Hit> hits = CalculateHits(attackingPlayer, attackingPlayer.GetActiveModel());
+        
         Utility.Instance.DoActionWaitUntil(() => state == State.CALCULATING_HIT_DONE, 
             delegate{
+                if (hits.Count == 0) infoText.text = "You failed to attack!";
                 foreach (Hit h in hits)
                 {
-                    bool dodged = false;
                     if (!h.isCritical && isCorrectTarget &&
                         defendingPlayer.action == Player.PlayerAction.Dodge)
-                        dodged = PerformDodge(defendingPlayer.GetActiveModel(), inLoS);
-
-                    if (dodged)
                     {
-                        CleanContainer();
+                        bool dodged = PerformDodge(defendingPlayer.GetActiveModel(), inLoS);
                         state = State.DODGING;
-                        infoText.text = "Dodge is performed succesfully.";
-                    }
-
-                    Utility.Instance.DoActionWaitUntil(() => state == State.DODGING_DONE, delegate
+                        Utility.Instance.DoActionWaitUntil(() => state == State.DODGING_DONE, delegate
+                        {
+                            if (!dodged)
+                            {
+                                infoText.text = "You couldn't dodge.";
+                                Utility.Instance.DoActionAfter(1f, () =>
+                                ApplyDamage(attackingPlayer.GetActiveModel().chosenWeapon.Power.Calculate(attackingPlayer.GetActiveModel().character.Agility), attackingPlayer.GetActiveModel(), defendingPlayer.GetActiveModel()));
+                            }
+                            else
+                                infoText.text = "Dodge is performed succesfully.";
+                        });
+                    }                
+                    else
                     {
-                        if (h.isCritical || !dodged)
-                            ApplyDamage(attackingPlayer.GetActiveModel().chosenWeapon.Power.Calculate(attackingPlayer.GetActiveModel().character.Agility), attackingPlayer.GetActiveModel(), defendingPlayer.GetActiveModel());
-                    });       
+                        ApplyDamage(attackingPlayer.GetActiveModel().chosenWeapon.Power.Calculate(attackingPlayer.GetActiveModel().character.Agility), attackingPlayer.GetActiveModel(), defendingPlayer.party[attackingPlayer.relatedCharacterIndex]);
+                    }
                 }
             });   
     }
@@ -138,16 +167,27 @@ public class TPResolutionView : AView
     {
         CleanContainer();
         state = State.APPLYING_DAMAGE;
+        infoText.text = "Roll for damage.";
 
         //damage roll
         ResolutionDiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
         rde.Initialize(attackingModel.character.sprite, 1, delegate
         {
             state = State.APPLYING_DAMAGE_DONE;
-        });
 
-        if (rde.GetDice()[0].GetResult() <= weaponPower - attackedModel.character.Armor)
-            attackedModel.AddWound();
+            if (rde.GetDice()[0].GetResult() <= weaponPower - attackedModel.character.Armor)
+            {
+                Model.State modelState = attackedModel.AddWound();
+                infoText.text = attackedModel.character.name + " got a wound.";
+                if (modelState == Model.State.DEAD)
+                    infoText.text += "\nAnd died...";
+                else if (modelState == Model.State.INCAPACITATED)
+                    infoText.text += "\nAnd become incapacitated. It cannot receive any \nactivation points or react.";
+            }
+            else 
+                infoText.text = "The damage didn't get through the armor.";
+            UIManager.ActivateNextButton(true);
+        });      
     }
 
     void PerformConfrontation(Player activePlayer, Player reactivePlayer)
@@ -155,6 +195,7 @@ public class TPResolutionView : AView
         CleanContainer();
         state = State.CONFRONTING;
         bool opponentRolled = false;
+        infoText.text = "You are confronting each other. Roll to find out who wins.";
 
         List<Hit> hitListActive = new List<Hit>();
 
@@ -193,13 +234,17 @@ public class TPResolutionView : AView
 
         Utility.Instance.DoActionWaitUntil(() => state == State.CONFRONTING_DONE, delegate
         {
+            infoText.text = "Roll to apply damage!";
+
             if (wins[0] > 0)
             {
                 ApplyDamage(activePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(activePlayer), activePlayer.GetActiveModel(), reactivePlayer.GetActiveModel());
                 if (wins[1] > 0) //both critical hit
                 {
+                    infoText.text = "Both of them were critical hits so you will both hit. \n Roll to apply damage.";
                     Utility.Instance.DoActionWaitUntil(() => state == State.APPLYING_DAMAGE_DONE, delegate
                     {
+                        infoText.text = "Now the other player.";
                         ApplyDamage(reactivePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(reactivePlayer), reactivePlayer.GetActiveModel(), activePlayer.GetActiveModel());
                     });
                 }
