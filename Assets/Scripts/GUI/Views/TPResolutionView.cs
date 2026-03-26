@@ -71,10 +71,11 @@ public class TPResolutionView : AView
         bool inLoS = true; // TODO
         bool isCorrectTarget = defendingPlayer.activeCharacterIndex == attackingPlayer.relatedCharacterIndex;
 
-        if (!skipConfrontation && isCorrectTarget &&
+        if (isCorrectTarget &&
             defendingPlayer.action == Player.PlayerAction.Attack)
-        {     
-            PerformConfrontation(attackingPlayer, defendingPlayer);
+        {
+            if(!skipConfrontation)
+                PerformConfrontation(attackingPlayer, defendingPlayer);
             return;
         }
       
@@ -93,6 +94,7 @@ public class TPResolutionView : AView
                     {
                         CleanContainer();
                         state = State.DODGING;
+                        infoText.text = "Dodge is performed succesfully.";
                     }
 
                     Utility.Instance.DoActionWaitUntil(() => state == State.DODGING_DONE, delegate
@@ -167,7 +169,7 @@ public class TPResolutionView : AView
 
         for (int i = 0; i < dice.Length; i++)
         {
-            hitListActive.Add(new Hit { isCritical = dice[i].GetResult() == 1, value = dice[i].GetResult()});
+             hitListActive.Add(new Hit { isCritical = dice[i].GetResult() == 1, value = dice[i].GetResult()});
         }
 
         ResolutionDiceElement rde2 = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
@@ -179,30 +181,38 @@ public class TPResolutionView : AView
         });
         Hit reactiveHit = new Hit { isCritical = rde2.GetDice()[0].GetResult() == 1, value = rde2.GetDice()[0].GetResult() };
 
+        int[] wins = { 0, 0 };
+
         foreach (Hit h in hitListActive)
         {
-            if (h.isCritical)
-            {
-                reactiveHit.value = 0;
-                continue; }
-            if (reactiveHit.isCritical || reactiveHit.value >= h.value)
-            {
-                hitListActive.Remove(h);
-                reactiveHit.value = 0;
-            }
+            if (h.isCritical || (h.value > reactiveHit.value && h.value <= activePlayer.GetActiveModel().character.Offense))
+                wins[0]++;
         }
+        if (reactiveHit.isCritical || (wins[0] == 0 && reactiveHit.value <= reactivePlayer.GetActiveModel().character.Defense))
+            wins[1]++;
 
         Utility.Instance.DoActionWaitUntil(() => state == State.CONFRONTING_DONE, delegate
         {
-            if (hitListActive.Count > 0)
+            if (wins[0] > 0)
+            {
                 ApplyDamage(activePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(activePlayer), activePlayer.GetActiveModel(), reactivePlayer.GetActiveModel());
-            else if (reactiveHit.value > 0)
+                if (wins[1] > 0) //both critical hit
+                {
+                    Utility.Instance.DoActionWaitUntil(() => state == State.APPLYING_DAMAGE_DONE, delegate
+                    {
+                        ApplyDamage(reactivePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(reactivePlayer), reactivePlayer.GetActiveModel(), activePlayer.GetActiveModel());
+                    });
+                }
+            }
+            else if (wins[1] > 0)
                 ApplyDamage(reactivePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(reactivePlayer), reactivePlayer.GetActiveModel(), activePlayer.GetActiveModel());
         });    
     }
 
     void CleanContainer()
     {
+        Debug.Log(state);
+
         foreach (Transform child in elementsContainer)
         {
             Destroy(child.gameObject);

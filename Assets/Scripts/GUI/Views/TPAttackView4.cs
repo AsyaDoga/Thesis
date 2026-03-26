@@ -20,9 +20,8 @@ public class TPAttackView4 : ViewWithPic
         UIManager.ActivateBackButton(false);
         UIManager.ActivateNextButton(true);
 
-        // TODO change the weapon index
         int sta = GetCurrentPlayer().GetActiveModel().character.Stamina;
-        int strikeValue = gameManager.isReacting ? 1 : GetCurrentPlayer().GetActiveModel().character.weapons[0].strike.Calculate(sta);
+        int strikeValue = gameManager.isReacting ? 1 : GetCurrentPlayer().GetActiveModel().chosenWeapon.strike.Calculate(sta);
         GetCurrentPlayer().GetActiveModel().strikeValue = strikeValue;
 
         infoText.text = "Your strike value will be " + strikeValue; 

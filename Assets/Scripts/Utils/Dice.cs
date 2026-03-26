@@ -9,6 +9,7 @@ public class Dice: MonoBehaviour
     [SerializeField] Sprite[] diceRandoms;
     [SerializeField] Button button;
     [SerializeField] TextMeshProUGUI text;
+    [SerializeField] GameObject tick;
 
     public Image image;
     public float duration;
@@ -22,6 +23,7 @@ public class Dice: MonoBehaviour
     {
         result = RollDice();
         image.sprite = diceRandoms[Random.Range(0, diceRandoms.Length - 1)];
+        tick.SetActive(false);
 
         button.onClick.RemoveAllListeners();
         if (!isAuto)
@@ -71,10 +73,12 @@ public class Dice: MonoBehaviour
         }
 
         image.sprite = diceFaces[result - 1];
+        tick.SetActive(true);
 
         yield return new WaitForSeconds(1.5f);
         this.result = result;
         isRolled = true;
+        
         if (afterAction != null) afterAction();
     }
 
