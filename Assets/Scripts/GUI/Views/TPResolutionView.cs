@@ -8,7 +8,6 @@ using static UnityEditor.PlayerSettings;
 
 public class TPResolutionView : AView
 {
-    // TODO set text correctly
     [SerializeField] TextMeshProUGUI infoText;
     [SerializeField] GameObject diceElementPrefab;
     [SerializeField] Transform elementsContainer;
@@ -26,7 +25,7 @@ public class TPResolutionView : AView
         UIManager.ActivateNextButton(false);
         UIManager.ActivateBackButton(false);
 
-        UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<EndPhaseView>()));
+        UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPResolutionEndView>()));
 
         state = State.IDLE;
         infoText.text = "";

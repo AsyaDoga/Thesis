@@ -30,9 +30,21 @@ public class TPActivationView : TacticalPhaseView
     {
         base.ButtonAction(pic, index);
 
-        gameManager.players[GetCurrentPlayerIndex()].SetActiveCharacter(index);
+        Player player = gameManager.players[GetCurrentPlayerIndex()];
+        player.SetActiveCharacter(index);
+        player.GetActiveModel().ChangeActivationPoints(-1);
 
         playerModels.HandleSelection(pic);
         CheckForNextScreen();
+    }
+    protected override List<Model> Modify(List<Model> list)
+    {
+        List<Model> result = new List<Model>();
+        foreach(Model m in list)
+        {
+            if (m.currentActivationPoints > 0)
+                result.Add(m);
+        }
+        return result;
     }
 }

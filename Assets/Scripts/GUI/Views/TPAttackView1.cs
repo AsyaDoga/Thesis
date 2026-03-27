@@ -35,7 +35,7 @@ public class TPAttackView1 : TacticalPhaseView
         if (gameManager.isReacting)
         {
             List<Model> result = new List<Model>();
-            list.Add(gameManager.players[gameManager.activePlayerIndex].GetActiveModel());
+            result.Add(gameManager.players[gameManager.activePlayerIndex].GetActiveModel());
             return result;
         }
         else

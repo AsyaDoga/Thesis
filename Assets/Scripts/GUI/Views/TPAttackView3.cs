@@ -28,8 +28,7 @@ public class TPAttackView3 : ViewWithPic
         UIManager.ActivateNextButton(false);
         UIManager.ActivateBackButton(false);
 
-        text.text += "Are you engaged with your enemy?\n Is the distance between you and your enemy less than " +
-                    GetCurrentPlayer().GetActiveModel().chosenWeapon.Reach + "'' ?";
+        text.text = string.Format(text.text, GetCurrentPlayer().GetActiveModel().chosenWeapon.Reach);
     }
 
     protected override Player GetCurrentPlayer()

@@ -26,7 +26,7 @@ MonoBehaviour:
     - rid: 2009465782472278086
       type: {class: NumberStrike, ns: , asm: Assembly-CSharp}
       data:
-        amount: 7
+        amount: 1
     - rid: 2009465782472278088
       type: {class: SumPower, ns: , asm: Assembly-CSharp}
       data:

@@ -38,12 +38,20 @@ public class TPReactionView : TacticalPhaseView
 
         if (playerModels.HasChosenAtLeastOne())
             UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPReactionView2>()));
- 
-        gameManager.players[GetCurrentPlayerIndex()].SetActiveCharacter(index);
+
+        Player player = gameManager.players[GetCurrentPlayerIndex()];
+        player.SetActiveCharacter(index);
+        player.GetActiveModel().ChangeActivationPoints(-1);
     }
 
-    protected override bool isReaction()
+    protected override List<Model> Modify(List<Model> list)
     {
-        return true;
+        List<Model> result = new List<Model>();
+        foreach (Model m in list)
+        {
+            if (m.currentActivationPoints > 0)
+                result.Add(m);
+        }
+        return result;
     }
 }
