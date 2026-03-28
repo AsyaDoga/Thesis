@@ -10,6 +10,7 @@ public class TPResolutionEndView : AView
     [SerializeField] Button yesBtn;
     [SerializeField] Button noBtn;
     [SerializeField] TextMeshProUGUI text;
+    [SerializeField] PlayerPic playerPic;
 
     public override void Initialize()
     {
@@ -41,6 +42,8 @@ public class TPResolutionEndView : AView
         resultViews[1].SetActive(!noActivationPoints);
         UIManager.ActivateBackButton(false);
         UIManager.ActivateNextButton(noActivationPoints);
+
+        playerPic.Initialize(gameManager.players[gameManager.activePlayerIndex].GetActiveModel().character.sprite);
     }
 
 }

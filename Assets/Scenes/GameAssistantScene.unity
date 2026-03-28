@@ -9509,6 +9509,7 @@ MonoBehaviour:
   yesBtn: {fileID: 3090893223498928622}
   noBtn: {fileID: 3830375692307388378}
   text: {fileID: 828741393284282015}
+  playerPic: {fileID: 9017553955062131941}
 --- !u!1 &2272848893735716640
 GameObject:
   m_ObjectHideFlags: 0
@@ -12512,6 +12513,18 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 9017553955062131938}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &9017553955062131941 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8861076986634540077, guid: 40ee012b0f144c748b0d97da9245f34a,
+    type: 3}
+  m_PrefabInstance: {fileID: 9017553955062131938}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9017553955062131940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23897de66deaea549a87ad476ba652e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

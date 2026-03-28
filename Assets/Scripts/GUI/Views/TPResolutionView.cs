@@ -73,19 +73,20 @@ public class TPResolutionView : AView
                 break;
         }
     }
-    bool PerformDodge(Model dodgingModel, bool inLoS)
+    int PerformDodge(Model dodgingModel, bool inLoS, int dodgeCount)
     {
         CleanContainer();
         infoText.text = "Roll to perform a dodge.";
+        int dodgePerformed = 0;
 
         ResolutionDiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
-        rde.Initialize(dodgingModel.character.sprite, 1, delegate
+        rde.Initialize(dodgingModel.character.sprite, dodgeCount, delegate
         {
             state = State.DODGING_DONE;
         });
-        if (rde.GetDice()[0].GetResult() <= dodgingModel.character.Agility / (inLoS ? 2 : 1) )
-            return true;
-        return false;
+        if (rde.GetDice()[0].GetResult() <= dodgingModel.character.Agility / (inLoS ? 2 : 1))
+            dodgePerformed++;
+        return dodgePerformed;
     }
 
     void PerformAttack(Player attackingPlayer, Player defendingPlayer, bool skipConfrontation = false)
@@ -96,42 +97,56 @@ public class TPResolutionView : AView
         if (isCorrectTarget &&
             defendingPlayer.action == Player.PlayerAction.Attack)
         {
-            if(!skipConfrontation)
+            if (!skipConfrontation)
                 PerformConfrontation(attackingPlayer, defendingPlayer);
             return;
         }
 
         infoText.text = "You're attacking. Roll to decide whether it's successful.";
         List<Hit> hits = CalculateHits(attackingPlayer, attackingPlayer.GetActiveModel());
-        
-        Utility.Instance.DoActionWaitUntil(() => state == State.CALCULATING_HIT_DONE, 
-            delegate{
+
+        Utility.Instance.DoActionWaitUntil(() => state == State.CALCULATING_HIT_DONE,
+            delegate
+            {
                 if (hits.Count == 0) infoText.text = "You failed to attack!";
-                foreach (Hit h in hits)
+
+                int nonCriticals = 0;
+                int dodged = 0;
+                foreach (Hit hit in hits)
+                    if (!hit.isCritical) nonCriticals++;
+
+                if (isCorrectTarget &&
+                    defendingPlayer.action == Player.PlayerAction.Dodge)
                 {
-                    if (!h.isCritical && isCorrectTarget &&
-                        defendingPlayer.action == Player.PlayerAction.Dodge)
+                    dodged = PerformDodge(defendingPlayer.GetActiveModel(), inLoS, nonCriticals);
+                    state = State.DODGING;
+
+                    Utility.Instance.DoActionWaitUntil(() => state == State.DODGING_DONE, delegate
                     {
-                        bool dodged = PerformDodge(defendingPlayer.GetActiveModel(), inLoS);
-                        state = State.DODGING;
-                        Utility.Instance.DoActionWaitUntil(() => state == State.DODGING_DONE, delegate
+                        if (dodged == hits.Count)
+                            infoText.text = "Dodge is performed succesfully.";
+                        else
                         {
-                            if (!dodged)
-                            {
-                                infoText.text = "You couldn't dodge.";
-                                Utility.Instance.DoActionAfter(1f, () =>
-                                ApplyDamage(attackingPlayer.GetActiveModel().chosenWeapon.Power.Calculate(attackingPlayer.GetActiveModel().character.Agility), attackingPlayer.GetActiveModel(), defendingPlayer.GetActiveModel()));
-                            }
+                            if (dodged == 0)
+                                infoText.text = "You couldn't dodge any of them.";
                             else
-                                infoText.text = "Dodge is performed succesfully.";
-                        });
-                    }                
-                    else
-                    {
-                        ApplyDamage(attackingPlayer.GetActiveModel().chosenWeapon.Power.Calculate(attackingPlayer.GetActiveModel().character.Agility), attackingPlayer.GetActiveModel(), defendingPlayer.party[attackingPlayer.relatedCharacterIndex]);
-                    }
+                                infoText.text = "You couldn't dodge all of them.";
+                            Utility.Instance.DoActionAfter(1f, () =>
+                                ApplyDamage(attackingPlayer.GetActiveModel().chosenWeapon.Power.Calculate(attackingPlayer.GetActiveModel().character.Agility),
+                                            attackingPlayer.GetActiveModel(),
+                                            defendingPlayer.GetActiveModel(),
+                                            hits.Count - dodged));
+                        }
+                    });
                 }
-            });   
+                else
+                {
+                    ApplyDamage(attackingPlayer.GetActiveModel().chosenWeapon.Power.Calculate(attackingPlayer.GetActiveModel().character.Agility), 
+                        attackingPlayer.GetActiveModel(), 
+                        defendingPlayer.party[attackingPlayer.relatedCharacterIndex],
+                        hits.Count);
+                }
+            });
     }
 
 
@@ -162,7 +177,7 @@ public class TPResolutionView : AView
         return hitList;
     }
 
-    void ApplyDamage(int weaponPower, Model attackingModel, Model attackedModel)
+    void ApplyDamage(int weaponPower, Model attackingModel, Model attackedModel, int rolls)
     {
         CleanContainer();
         state = State.APPLYING_DAMAGE;
@@ -170,14 +185,22 @@ public class TPResolutionView : AView
 
         //damage roll
         ResolutionDiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
-        rde.Initialize(attackingModel.character.sprite, 1, delegate
+        rde.Initialize(attackingModel.character.sprite, rolls, delegate
         {
             state = State.APPLYING_DAMAGE_DONE;
 
-            if (rde.GetDice()[0].GetResult() <= weaponPower - attackedModel.character.Armor)
+            int wounds = 0;
+            for (int i = 0; i < rolls; i++)
+            {
+                if (rde.GetDice()[i].GetResult() <= weaponPower - attackedModel.character.Armor)
+                    wounds++;
+            }
+            if (wounds > 0)
             {
                 Model.State modelState = attackedModel.AddWound();
-                infoText.text = attackedModel.character.name + " got a wound.";
+                for (int j = 1; j < wounds; j++)
+                    modelState = attackedModel.AddWound();
+                infoText.text = attackedModel.character.name + " got " + wounds + " wound.";
                 if (modelState == Model.State.DEAD)
                     infoText.text += "\nAnd died...";
                 else if (modelState == Model.State.INCAPACITATED)
@@ -237,19 +260,19 @@ public class TPResolutionView : AView
 
             if (wins[0] > 0)
             {
-                ApplyDamage(activePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(activePlayer), activePlayer.GetActiveModel(), reactivePlayer.GetActiveModel());
+                ApplyDamage(activePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(activePlayer), activePlayer.GetActiveModel(), reactivePlayer.GetActiveModel(), wins[0]);
                 if (wins[1] > 0) //both critical hit
                 {
                     infoText.text = "Both of them were critical hits so you will both hit. \n Roll to apply damage.";
                     Utility.Instance.DoActionWaitUntil(() => state == State.APPLYING_DAMAGE_DONE, delegate
                     {
                         infoText.text = "Now the other player.";
-                        ApplyDamage(reactivePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(reactivePlayer), reactivePlayer.GetActiveModel(), activePlayer.GetActiveModel());
+                        ApplyDamage(reactivePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(reactivePlayer), reactivePlayer.GetActiveModel(), activePlayer.GetActiveModel(), wins[1]);
                     });
                 }
             }
             else if (wins[1] > 0)
-                ApplyDamage(reactivePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(reactivePlayer), reactivePlayer.GetActiveModel(), activePlayer.GetActiveModel());
+                ApplyDamage(reactivePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(reactivePlayer), reactivePlayer.GetActiveModel(), activePlayer.GetActiveModel(), wins[1]);
         });    
     }
 
