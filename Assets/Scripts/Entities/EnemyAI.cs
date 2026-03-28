@@ -13,7 +13,7 @@ public class EnemyAI : Player
 
         leaderIndex = 0;
 
-        ResetRound();
+        Initialize();
     }
 }
 

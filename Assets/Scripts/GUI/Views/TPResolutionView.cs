@@ -10,6 +10,7 @@ public class TPResolutionView : AView
 {
     [SerializeField] TextMeshProUGUI infoText;
     [SerializeField] GameObject diceElementPrefab;
+    [SerializeField] GameObject questionElementPrefab;
     [SerializeField] Transform elementsContainer;
 
     State state;
@@ -38,34 +39,33 @@ public class TPResolutionView : AView
         Player activePlayer = gameManager.players[gameManager.activePlayerIndex];
         Player reactivePlayer = gameManager.players[gameManager.activePlayerIndex == 0 ? 1 : 0];
 
-        switch (activePlayer.action)
+        if (gameManager.isPvP)
         {
-            case Player.PlayerAction.Attack:
-                PerformAttack(activePlayer, reactivePlayer);        
-                break;
-            case Player.PlayerAction.Assist:
-                UIManager.ActivateNextButton(true);
-                infoText.text = "Nothing happened";
-                break;
-            case Player.PlayerAction.Dodge:
-                if (reactivePlayer.action != Player.PlayerAction.Attack)
-                {
-                    infoText.text = "Nothing happened";
-                    UIManager.ActivateNextButton(true);
-                }
-                break;
+            PlayerDecision(activePlayer, reactivePlayer, false);
+            PlayerDecision(reactivePlayer, activePlayer, true);
         }
-        switch (reactivePlayer.action)
+        else
+        {
+            if (gameManager.IsCurrentPlayerEnemy())
+                PlayerDecision(reactivePlayer, activePlayer, true);
+            else
+                PlayerDecision(activePlayer, reactivePlayer, false);
+        }
+    }
+
+    void PlayerDecision(Player player, Player otherPlayer, bool reactive)
+    {
+        switch (player.action)
         {
             case Player.PlayerAction.Attack:
-                PerformAttack(reactivePlayer, activePlayer, true);          
+                PerformAttack(player, otherPlayer, reactive);
                 break;
             case Player.PlayerAction.Assist:
                 UIManager.ActivateNextButton(true);
                 infoText.text = "Nothing happened";
                 break;
             case Player.PlayerAction.Dodge:
-                if (activePlayer.action != Player.PlayerAction.Attack)
+                if (otherPlayer.action != Player.PlayerAction.Attack)
                 {
                     infoText.text = "Nothing happened";
                     UIManager.ActivateNextButton(true);
@@ -73,6 +73,7 @@ public class TPResolutionView : AView
                 break;
         }
     }
+
     int PerformDodge(Model dodgingModel, bool inLoS, int dodgeCount)
     {
         CleanContainer();

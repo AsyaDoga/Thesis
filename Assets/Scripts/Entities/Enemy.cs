@@ -8,7 +8,7 @@ using UnityEngine;
 public class Enemy : Character
 {
     [SerializeField] public Target targetPriority;
-    [SerializeReference] public List<CharacterAction> activeActions;
+    [SerializeReference] public EnemyBehaviour activeActions;
 
     public enum Target
     {

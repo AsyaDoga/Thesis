@@ -37,7 +37,7 @@ public class Player : MonoBehaviour
         Initialize();
     }
 
-    private void Initialize()
+    protected void Initialize()
     {
         ResetRound();
     }

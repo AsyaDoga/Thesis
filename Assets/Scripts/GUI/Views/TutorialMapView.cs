@@ -16,6 +16,13 @@ public class TutorialMapView : AView
     {
         base.DoShow(args);
         UIManager.Instance.canvas.renderMode = RenderMode.ScreenSpaceCamera;
+
+        if (!gameManager.isPvP)
+        {
+            UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<StrategicPhaseView>()));
+            gameManager.startingPlayerIndex = 0;
+            gameManager.activePlayerIndex = 0;
+        }
     }
 
     public override void DoHide()
