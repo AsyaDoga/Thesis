@@ -31,6 +31,13 @@ public class TPAttackView3 : ViewWithPic
         text.text = string.Format(text.text, GetCurrentPlayer().GetActiveModel().chosenWeapon.Reach);
     }
 
+    public override void DoHide()
+    {
+        base.DoHide();
+
+        text.text = "Are you engaged with your enemy?\r\nIs the distance between you and your enemy less than  {0}'' ?";
+    }
+
     protected override Player GetCurrentPlayer()
     {
         int index = gameManager.isReacting ? GetReactivePlayerIndex() : GetActivePlayerIndex();

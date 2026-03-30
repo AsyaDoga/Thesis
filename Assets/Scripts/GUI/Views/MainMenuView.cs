@@ -22,6 +22,7 @@ public class MainMenuView : AView
         tutorialButton.onClick.AddListener(() => SceneManager.LoadScene(gameManager.TutorialSceneNo()));
         assistantButton.onClick.AddListener(() => SceneManager.LoadScene(gameManager.GuidanceSceneNo()));
 
+        // TODO fix here
         generateMapButton.onClick.AddListener(() => Utility.Instance.DoActionAfter(Time.deltaTime, gameManager.CreateNewMap));
     }
 }

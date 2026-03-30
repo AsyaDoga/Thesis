@@ -52,7 +52,7 @@ public class GridManager : MonoBehaviour
             ChooseNewPiece();
             cntr++;
         }
-        Debug.Log(GetFullPercentage() + " " + cntr);
+        //Debug.Log(GetFullPercentage() + " " + cntr);
 
         gridUI.Initialize(GRID_LENGTH, GRID_WIDTH, pieces);
     }
@@ -93,12 +93,12 @@ public class GridManager : MonoBehaviour
                     int minWidth = ((TerrainType)terrain.terrainTypes[0]).minWidth;
                     int minLength = ((TerrainType)terrain.terrainTypes[0]).minLength;
 
-                    Debug.Log(randomWidth + "   ++  " + randomLength);
+                    //Debug.Log(randomWidth + "   ++  " + randomLength);
 
                     randomWidth = Random.Range(minWidth, maxWidth) * PIECE_MULTIPLIER;
                     randomLength = Random.Range(minLength, maxLength) * PIECE_MULTIPLIER;
 
-                    Debug.Log(minWidth + "   --  " + maxWidth);
+                   // Debug.Log(minWidth + "   --  " + maxWidth);
 
                     for (int i = 0; i < availableAreas.Length; i++) leftPieces.Add(i);
                 }

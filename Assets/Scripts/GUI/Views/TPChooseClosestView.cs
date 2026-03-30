@@ -14,14 +14,14 @@ public class TPChooseClosestView : TacticalPhaseView
 
         EnemyAI enemy = (EnemyAI)gameManager.players[GetCurrentPlayerIndex()];
         string enemyName = enemy.GetActiveModel().character.name;
-        switch(enemy.movement)
+        switch(enemy.state)
         {
-            case Player.PlayerMovement.Idle:
+            case EnemyAI.EnemyState.Idle:
                 break;
-            case Player.PlayerMovement.BaseContact:
+            case EnemyAI.EnemyState.WalkIntoBaseContact:
                 playerModels.text.text = enemyName + " walks into a base contact with the closest model.\n Choose below.";
                 break;
-            case Player.PlayerMovement.RunTowards:
+            case EnemyAI.EnemyState.RunTowardsX:
                 string target = "";
                 switch (((Enemy)enemy.GetActiveModel().character).targetPriorityActive)
                 {
@@ -37,7 +37,7 @@ public class TPChooseClosestView : TacticalPhaseView
                 }
                 playerModels.text.text = enemyName + " runs towards the model " + target + " that \nsatisfies the conditions.\n Choose below.";
                 break;
-            case Player.PlayerMovement.RunTowardsClosest:
+            case EnemyAI.EnemyState.RunTowardsClosest:
                 playerModels.text.text = enemyName + " runs towards the closest model.\n Choose below.";
                 break;
         }

@@ -23,8 +23,6 @@ class GargoyleBehaviour : EnemyBehaviour
         switch (enemy.state)
         {
             case EnemyAI.EnemyState.Idle:
-                enemy.ChangeState(EnemyAI.EnemyState.Deciding);
-
                 ResolutionQuestionElement rqe = CreateQuestionElement(view.questionElementPrefab, view.container);
                 rqe.Initialize("Is " + enemyName + " engaged with any models?", delegate
                 { // yes
@@ -51,27 +49,32 @@ class GargoyleBehaviour : EnemyBehaviour
                         move(view, enemy, player, afterAction);
                     });
                 });
-                break;
+                return;
             case EnemyAI.EnemyState.WalkIntoBaseContact:
-                enemy.ChangeState(EnemyAI.EnemyState.Idle);
-                enemy.SetMovement(Player.PlayerMovement.BaseContact);
+                enemy.SetAction(Player.PlayerAction.Attack);
                 break;
             case EnemyAI.EnemyState.RunTowardsX:
-                enemy.ChangeState(EnemyAI.EnemyState.SkipAction);
-                enemy.SetMovement(Player.PlayerMovement.RunTowards);
                 break;
             case EnemyAI.EnemyState.RunTowardsClosest:
-                enemy.ChangeState(EnemyAI.EnemyState.SkipAction);
-                enemy.SetMovement(Player.PlayerMovement.RunTowardsClosest);
                 break;
         }
-
-        if (enemy.state == EnemyAI.EnemyState.Idle || enemy.state == EnemyAI.EnemyState.SkipAction)
-            Utility.Instance.DoActionAfter(isNextActionMove ? 2f : 0f, afterAction);
+        
+        afterAction();
     }
 
     protected override void active(TPResolutionView view, EnemyAI enemy, Player player, Action afterAction)
     {
+        switch(enemy.state)
+        {
+            case EnemyAI.EnemyState.Idle:
+                break;
+            case EnemyAI.EnemyState.WalkIntoBaseContact:
+                enemy.SetAction(Player.PlayerAction.Attack);
+                break;
+        }
+
+        enemy.ChangeState(EnemyAI.EnemyState.Idle);
+        afterAction();
     }
 
     public override void Reactive(TPResolutionView view, Player player, EnemyAI enemy, Action afterAction)

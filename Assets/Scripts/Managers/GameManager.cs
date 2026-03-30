@@ -91,8 +91,6 @@ public class GameManager : MonoBehaviour
 
     public bool IsCurrentPlayerEnemy()
     {
-        Debug.Log(activePlayerIndex);
-        Debug.Log(players[activePlayerIndex].GetType() == typeof(EnemyAI));
         return players[activePlayerIndex].GetType() == typeof(EnemyAI);
     }
 }

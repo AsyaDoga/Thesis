@@ -9,12 +9,14 @@ public class TPMovementView : ViewWithPic
     [SerializeField] Button idleButton;
     [SerializeField] Button runButton;
     [SerializeField] GameObject buttons;
+    [SerializeField] GameObject text;
     [SerializeField] public Transform container;
     [SerializeField] public GameObject questionElementPrefab;
 
     public override void Initialize()
     {
         buttons.SetActive(true);
+        text.SetActive(true);
 
         walkButton.onClick.RemoveAllListeners();
         walkButton.onClick.AddListener(() => ButtonAction(Player.PlayerMovement.Walk));
@@ -51,6 +53,7 @@ public class TPMovementView : ViewWithPic
         if (gameManager.IsCurrentPlayerEnemy())
         {
             buttons.SetActive(false);
+            text.SetActive(false);
             Enemy enemy = (Enemy)(GetCurrentPlayer().GetActiveModel().character);
             enemy.behaviour.Move(this, (EnemyAI)GetCurrentPlayer(), gameManager.players[GetReactivePlayerIndex()], ButtonAction);
         }

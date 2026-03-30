@@ -3846,6 +3846,12 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 943387917}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &943387919 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 201903274409999061, guid: d542c544b29fdd74fbb3936bc57c4181,
+    type: 3}
+  m_PrefabInstance: {fileID: 943387917}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1000583987
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6971,6 +6977,10 @@ MonoBehaviour:
   walkButton: {fileID: 101843160}
   idleButton: {fileID: 674705448}
   runButton: {fileID: 715903635}
+  buttons: {fileID: 600242742}
+  text: {fileID: 943387919}
+  container: {fileID: 0}
+  questionElementPrefab: {fileID: 0}
 --- !u!1001 &2116210707
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11633,6 +11643,7 @@ MonoBehaviour:
   infoText: {fileID: 2671879260497956549}
   diceElementPrefab: {fileID: 126474877603983652, guid: 7d70c6fb5b607e34383138f688058688,
     type: 3}
+  questionElementPrefab: {fileID: 0}
   elementsContainer: {fileID: 4153443926823661860}
 --- !u!1001 &9147348200690244589
 PrefabInstance:

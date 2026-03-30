@@ -109,8 +109,5 @@ public class Player : MonoBehaviour
         Idle,
         Walk,
         Run,
-        BaseContact,
-        RunTowardsClosest,
-        RunTowards,
     }
 }

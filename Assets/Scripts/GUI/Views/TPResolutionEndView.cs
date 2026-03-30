@@ -47,4 +47,11 @@ public class TPResolutionEndView : AView
         playerPic.Initialize(gameManager.players[gameManager.activePlayerIndex].GetActiveModel().character.sprite);
     }
 
+    public override void DoHide()
+    {
+        base.DoHide();
+
+        text.text = "You have {0} activation tokens left. Do you want to \nkeep playing?";
+    }
+
 }

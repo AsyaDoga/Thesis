@@ -42,13 +42,16 @@ public class TPResolutionView : AView
         if (gameManager.isPvP)
         {
             PlayerDecision(activePlayer, reactivePlayer, false);
-            PlayerDecision(reactivePlayer, activePlayer, true);
+            //PlayerDecision(reactivePlayer, activePlayer, true);
         }
         else
         {
             if (gameManager.IsCurrentPlayerEnemy())
             {
-                PlayerDecision(reactivePlayer, activePlayer, true);
+                Enemy enemy = (Enemy)((EnemyAI)activePlayer).GetActiveModel().character;
+
+                enemy.behaviour.Active(this, (EnemyAI)activePlayer, reactivePlayer,
+                    () => PlayerDecision(activePlayer, reactivePlayer, false));
             }
             else
             {
@@ -101,7 +104,8 @@ public class TPResolutionView : AView
     {
         bool inLoS = true; // TODO
         bool isCorrectTarget = defendingPlayer.activeCharacterIndex == attackingPlayer.relatedCharacterIndex;
-        bool isEnemy = defendingPlayer.GetType() == typeof(EnemyAI);
+        bool isEnemy = attackingPlayer.GetType() == typeof(EnemyAI);
+        bool isDefendingEnemy = defendingPlayer.GetType() == typeof(EnemyAI);
 
         if (isCorrectTarget &&
             defendingPlayer.action == Player.PlayerAction.Attack)
@@ -112,7 +116,7 @@ public class TPResolutionView : AView
         }
 
         infoText.text = "You're attacking. Roll to decide whether it's successful.";
-        List<Hit> hits = CalculateHits(attackingPlayer, attackingPlayer.GetActiveModel());
+        List<Hit> hits = CalculateHits(attackingPlayer, isEnemy);
 
         Utility.Instance.DoActionWaitUntil(() => state == State.CALCULATING_HIT_DONE,
             delegate
@@ -132,19 +136,19 @@ public class TPResolutionView : AView
                 if (isCorrectTarget && nonCriticals > 0 &&
                     defendingPlayer.action == Player.PlayerAction.Dodge)
                 {
-                    dodged = PerformDodge(defendingPlayer.GetActiveModel(), inLoS, nonCriticals, isEnemy);
+                    dodged = PerformDodge(defendingPlayer.GetActiveModel(), inLoS, nonCriticals, isDefendingEnemy);
                     state = State.DODGING;
 
                     Utility.Instance.DoActionWaitUntil(() => state == State.DODGING_DONE, delegate
                     {
                         if (dodged == hits.Count)
-                            infoText.text = isEnemy ? defendingPlayer.GetActiveModel().character.name + " dodged." : "Dodge is performed succesfully.";
+                            infoText.text = isDefendingEnemy ? defendingPlayer.GetActiveModel().character.name + " dodged." : "Dodge is performed succesfully.";
                         else
                         {
                             if (dodged == 0)
-                                infoText.text = (isEnemy ? defendingPlayer.GetActiveModel().character.name : "You") + " couldn't dodge any of them.";
+                                infoText.text = (isDefendingEnemy ? defendingPlayer.GetActiveModel().character.name : "You") + " couldn't dodge any of them.";
                             else
-                                infoText.text = (isEnemy ? defendingPlayer.GetActiveModel().character.name : "You") + " couldn't dodge all of them.";
+                                infoText.text = (isDefendingEnemy ? defendingPlayer.GetActiveModel().character.name : "You") + " couldn't dodge all of them.";
                             Utility.Instance.DoActionAfter(1f, () =>
                                 ApplyDamage(attackingPlayer.GetActiveModel().chosenWeapon.Power.Calculate(attackingPlayer.GetActiveModel().character.Agility),
                                             attackingPlayer.GetActiveModel(),
@@ -164,10 +168,12 @@ public class TPResolutionView : AView
     }
 
 
-    List<Hit> CalculateHits(Player player, Model attackingModel)
+    List<Hit> CalculateHits(Player player, bool isEnemy)
     {
         CleanContainer();
         state = State.CALCULATING_HIT;
+
+        Model attackingModel = player.GetActiveModel();
 
         List<Hit> hitList = new List<Hit>();
 
@@ -176,7 +182,7 @@ public class TPResolutionView : AView
         rde.Initialize(attackingModel.character.sprite, attackingModel.strikeValue, delegate
         {
             state = State.CALCULATING_HIT_DONE;
-        });
+        }, isEnemy);
         Dice[] dice = rde.GetDice();
 
         for (int i = 0; i < dice.Length; i++)
@@ -260,13 +266,20 @@ public class TPResolutionView : AView
 
         int[] wins = { 0, 0 };
 
-        foreach (Hit h in hitListActive)
+        bool reactiveBigger = true;
+        bool reactiveOk = reactiveHit.value <= reactivePlayer.GetActiveModel().character.Defense;
+        if (reactiveOk)
         {
-            if (h.isCritical || (h.value > reactiveHit.value && h.value <= activePlayer.GetActiveModel().character.Offense))
-                wins[0]++;
+            foreach (Hit h in hitListActive)
+                if (reactiveHit.value <= h.value && h.value <= activePlayer.GetActiveModel().character.Offense && !h.isCritical)
+                    reactiveBigger = false;
+            if (reactiveHit.isCritical || reactiveBigger) wins[1] = 1;
         }
-        if (reactiveHit.isCritical || (wins[0] == 0 && reactiveHit.value <= reactivePlayer.GetActiveModel().character.Defense))
-            wins[1]++;
+            
+        foreach (Hit h in hitListActive)
+            if (h.isCritical || (h.value <= activePlayer.GetActiveModel().character.Offense && 
+                                (!reactiveOk  || (h.value > reactiveHit.value && !reactiveHit.isCritical) ) ))
+                wins[0]++;
 
         Utility.Instance.DoActionWaitUntil(() => state == State.CONFRONTING_DONE, delegate
         {
@@ -287,6 +300,11 @@ public class TPResolutionView : AView
             }
             else if (wins[1] > 0)
                 ApplyDamage(reactivePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(reactivePlayer), reactivePlayer.GetActiveModel(), activePlayer.GetActiveModel(), wins[1]);
+            else
+            {
+                infoText.text = "No one hit!";
+                UIManager.ActivateNextButton(true);
+            }
         });    
     }
 

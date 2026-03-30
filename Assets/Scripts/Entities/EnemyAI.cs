@@ -34,7 +34,6 @@ public class EnemyAI : Player
     public enum EnemyState
     {
         Idle,
-        SkipAction,
         Deciding,
         WalkIntoBaseContact,
         MeleeAttack,
