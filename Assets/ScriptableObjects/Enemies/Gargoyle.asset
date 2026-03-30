@@ -28,11 +28,11 @@ MonoBehaviour:
   Morale: 0
   weapons: []
   targetPriority: 2
-  activeActions:
-    rid: 2009465897046769739
+  behaviour:
+    rid: 2009465903679275094
   references:
     version: 2
     RefIds:
-    - rid: 2009465897046769739
+    - rid: 2009465903679275094
       type: {class: GargoyleBehaviour, ns: , asm: Assembly-CSharp}
       data: 

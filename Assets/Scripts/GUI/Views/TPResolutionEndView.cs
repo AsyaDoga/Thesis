@@ -41,6 +41,7 @@ public class TPResolutionEndView : AView
         resultViews[0].SetActive(noActivationPoints);
         resultViews[1].SetActive(!noActivationPoints);
         UIManager.ActivateBackButton(false);
+        UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<EndPhaseView>()));
         UIManager.ActivateNextButton(noActivationPoints);
 
         playerPic.Initialize(gameManager.players[gameManager.activePlayerIndex].GetActiveModel().character.sprite);

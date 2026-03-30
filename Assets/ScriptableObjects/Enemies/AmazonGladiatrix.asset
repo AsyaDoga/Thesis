@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: AmazonGladiatrix
   m_EditorClassIdentifier: 
   sprite: {fileID: 21300000, guid: 3172b47e9da506b4ebeb9ae3f2f0d551, type: 3}
-  roles: 
+  roles: 00000000
   size: 0
   Stamina: 2
   Speed: 0
@@ -26,13 +26,14 @@ MonoBehaviour:
   Armor: 3
   HP: 2
   Morale: 15
-  weapons: []
+  weapons:
+  - {fileID: 11400000, guid: c7db45428cfc7a0469480d6e9706c95c, type: 2}
   targetPriority: 0
-  activeActions:
-    rid: 2009465897046769745
+  behaviour:
+    rid: 2009465903679275095
   references:
     version: 2
     RefIds:
-    - rid: 2009465897046769745
+    - rid: 2009465903679275095
       type: {class: GargoyleBehaviour, ns: , asm: Assembly-CSharp}
       data: 

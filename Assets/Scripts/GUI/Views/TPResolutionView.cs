@@ -8,10 +8,10 @@ using static UnityEditor.PlayerSettings;
 
 public class TPResolutionView : AView
 {
-    [SerializeField] TextMeshProUGUI infoText;
-    [SerializeField] GameObject diceElementPrefab;
-    [SerializeField] GameObject questionElementPrefab;
-    [SerializeField] Transform elementsContainer;
+    [SerializeField] public TextMeshProUGUI infoText;
+    [SerializeField] public GameObject diceElementPrefab;
+    [SerializeField] public GameObject questionElementPrefab;
+    [SerializeField] public Transform elementsContainer;
 
     State state;
 
@@ -47,9 +47,15 @@ public class TPResolutionView : AView
         else
         {
             if (gameManager.IsCurrentPlayerEnemy())
+            {
                 PlayerDecision(reactivePlayer, activePlayer, true);
+            }
             else
-                PlayerDecision(activePlayer, reactivePlayer, false);
+            {
+                Enemy enemy = (Enemy)((EnemyAI)reactivePlayer).GetActiveModel().character;
+                enemy.behaviour.Reactive(this, activePlayer, (EnemyAI)reactivePlayer,
+                    () => PlayerDecision(activePlayer, reactivePlayer, false));
+            }
         }
     }
 
@@ -74,17 +80,18 @@ public class TPResolutionView : AView
         }
     }
 
-    int PerformDodge(Model dodgingModel, bool inLoS, int dodgeCount)
+    int PerformDodge(Model dodgingModel, bool inLoS, int dodgeCount, bool isEnemy)
     {
         CleanContainer();
-        infoText.text = "Roll to perform a dodge.";
+        infoText.text = isEnemy ? dodgingModel.character.name + " is performing a dodge." : 
+                                "Roll to perform a dodge.";
         int dodgePerformed = 0;
 
         ResolutionDiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
         rde.Initialize(dodgingModel.character.sprite, dodgeCount, delegate
         {
             state = State.DODGING_DONE;
-        });
+        }, isEnemy);
         if (rde.GetDice()[0].GetResult() <= dodgingModel.character.Agility / (inLoS ? 2 : 1))
             dodgePerformed++;
         return dodgePerformed;
@@ -94,6 +101,7 @@ public class TPResolutionView : AView
     {
         bool inLoS = true; // TODO
         bool isCorrectTarget = defendingPlayer.activeCharacterIndex == attackingPlayer.relatedCharacterIndex;
+        bool isEnemy = defendingPlayer.GetType() == typeof(EnemyAI);
 
         if (isCorrectTarget &&
             defendingPlayer.action == Player.PlayerAction.Attack)
@@ -109,29 +117,36 @@ public class TPResolutionView : AView
         Utility.Instance.DoActionWaitUntil(() => state == State.CALCULATING_HIT_DONE,
             delegate
             {
-                if (hits.Count == 0) infoText.text = "You failed to attack!";
+                Debug.Log(hits.Count);
+                if (hits.Count == 0)
+                {
+                    infoText.text = "You failed to attack!";
+                    return;
+                }
 
                 int nonCriticals = 0;
                 int dodged = 0;
                 foreach (Hit hit in hits)
                     if (!hit.isCritical) nonCriticals++;
 
-                if (isCorrectTarget &&
+                Debug.Log(nonCriticals);
+
+                if (isCorrectTarget && nonCriticals > 0 &&
                     defendingPlayer.action == Player.PlayerAction.Dodge)
                 {
-                    dodged = PerformDodge(defendingPlayer.GetActiveModel(), inLoS, nonCriticals);
+                    dodged = PerformDodge(defendingPlayer.GetActiveModel(), inLoS, nonCriticals, isEnemy);
                     state = State.DODGING;
 
                     Utility.Instance.DoActionWaitUntil(() => state == State.DODGING_DONE, delegate
                     {
                         if (dodged == hits.Count)
-                            infoText.text = "Dodge is performed succesfully.";
+                            infoText.text = isEnemy ? defendingPlayer.GetActiveModel().character.name + " dodged." : "Dodge is performed succesfully.";
                         else
                         {
                             if (dodged == 0)
-                                infoText.text = "You couldn't dodge any of them.";
+                                infoText.text = (isEnemy ? defendingPlayer.GetActiveModel().character.name : "You") + " couldn't dodge any of them.";
                             else
-                                infoText.text = "You couldn't dodge all of them.";
+                                infoText.text = (isEnemy ? defendingPlayer.GetActiveModel().character.name : "You") + " couldn't dodge all of them.";
                             Utility.Instance.DoActionAfter(1f, () =>
                                 ApplyDamage(attackingPlayer.GetActiveModel().chosenWeapon.Power.Calculate(attackingPlayer.GetActiveModel().character.Agility),
                                             attackingPlayer.GetActiveModel(),
@@ -140,7 +155,7 @@ public class TPResolutionView : AView
                         }
                     });
                 }
-                else
+                else 
                 {
                     ApplyDamage(attackingPlayer.GetActiveModel().chosenWeapon.Power.Calculate(attackingPlayer.GetActiveModel().character.Agility), 
                         attackingPlayer.GetActiveModel(), 
@@ -205,7 +220,7 @@ public class TPResolutionView : AView
                 if (modelState == Model.State.DEAD)
                     infoText.text += "\nAnd died...";
                 else if (modelState == Model.State.INCAPACITATED)
-                    infoText.text += "\nAnd become incapacitated. It cannot receive any \nactivation points or react.";
+                    infoText.text += "\nAnd became incapacitated. It cannot receive any \nactivation points or react.";
             }
             else 
                 infoText.text = "The damage didn't get through the armor.";

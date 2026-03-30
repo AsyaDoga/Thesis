@@ -29,10 +29,7 @@ public abstract class CarouselView : AView
     {
         base.DoHide();
 
-        foreach (Transform child in container)
-        {
-            Destroy(child.gameObject);
-        }
+        Utility.Instance.CleanUp(container);
     }
 
 }

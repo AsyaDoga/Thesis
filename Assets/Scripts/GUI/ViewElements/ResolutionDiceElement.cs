@@ -10,7 +10,7 @@ public class ResolutionDiceElement : MonoBehaviour
     [SerializeField] Transform diceContainer;
 
     Dice20[] diceList;
-    public void Initialize(Sprite sprite, int numberOfDice, Action afterAction)
+    public void Initialize(Sprite sprite, int numberOfDice, Action afterAction, bool auto = false)
     {
         playerPic.Initialize(sprite);
 
@@ -18,7 +18,7 @@ public class ResolutionDiceElement : MonoBehaviour
         for(int i = 0; i < numberOfDice; i++)
         {
             Dice20 dice = Utility.Instance.CreateObject(dice20Prefab, diceContainer).GetComponent<Dice20>();
-            dice.Initialize(false, () => CheckAllDiceRolled(afterAction));
+            dice.Initialize(auto, () => CheckAllDiceRolled(afterAction));
             diceList[i] = dice;
         }
     }

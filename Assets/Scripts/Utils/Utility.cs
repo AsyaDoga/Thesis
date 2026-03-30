@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.ComponentModel;
 using UnityEngine;
 
 public class Utility : MonoBehaviour
@@ -70,5 +71,13 @@ public class Utility : MonoBehaviour
             a.y * b.y,
             a.z * b.z
         );
+    }
+
+    public void CleanUp(Transform container)
+    {
+        foreach (Transform child in container)
+        {
+            Destroy(child.gameObject);
+        }
     }
 }
