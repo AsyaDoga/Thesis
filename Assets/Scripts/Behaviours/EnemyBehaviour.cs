@@ -6,9 +6,23 @@ using UnityEngine;
 [Serializable]
 public abstract class EnemyBehaviour
 {
-    public abstract void Active(TPResolutionView view, Player player, EnemyAI enemy, Action afterAction);
-    public abstract void Reactive(TPResolutionView view, Player player, EnemyAI enemy, Action afterAction);
+    protected abstract void move(TPMovementView view, EnemyAI enemy, Player player, Action afterAction);
 
+    protected abstract void active(TPResolutionView view, EnemyAI enemy, Player player, Action afterAction);
+    protected abstract void reactive(TPResolutionView view, Player player, EnemyAI enemy, Action afterAction);
+
+    public virtual void Move(TPMovementView view, EnemyAI enemy, Player player, Action afterAction)
+    {
+        move(view, enemy, player, afterAction);
+    }
+    public virtual void Active(TPResolutionView view, EnemyAI enemy, Player player, Action afterAction)
+    {
+        active(view, enemy, player, afterAction);
+    }
+    public virtual void Reactive(TPResolutionView view, Player player, EnemyAI enemy, Action afterAction)
+    {
+        reactive(view, player, enemy, afterAction);
+    }
     protected void CleanUp(Transform container)
     {
         Utility.Instance.CleanUp(container);

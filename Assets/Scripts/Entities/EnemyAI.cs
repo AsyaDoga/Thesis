@@ -20,6 +20,12 @@ public class EnemyAI : Player
         state = EnemyState.Idle;
     }
 
+    public override void ResetRound()
+    {
+        base.ResetRound();
+        activeCharacterIndex = 0;
+    }
+
     public void ChangeState(EnemyState newState)
     {
         state = newState;
@@ -28,12 +34,13 @@ public class EnemyAI : Player
     public enum EnemyState
     {
         Idle,
+        SkipAction,
         Deciding,
         WalkIntoBaseContact,
         MeleeAttack,
-        RunTowardsEnemy,
+        RunTowardsX,
         RunTowardsClosest,
         Dodge,
-        MoveTowardsAttacker,
+        MoveTowardsAttacker,     
     }
 }

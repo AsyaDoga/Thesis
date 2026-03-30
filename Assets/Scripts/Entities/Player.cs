@@ -90,7 +90,7 @@ public class Player : MonoBehaviour
     {
         relatedCharacterIndex = index;
     }
-    public void ResetRound()
+    public virtual void ResetRound()
     {
         action = PlayerAction.None;
         activeCharacterIndex = -1;
@@ -109,5 +109,8 @@ public class Player : MonoBehaviour
         Idle,
         Walk,
         Run,
+        BaseContact,
+        RunTowardsClosest,
+        RunTowards,
     }
 }

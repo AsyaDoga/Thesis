@@ -8,9 +8,14 @@ public class TPMovementView : ViewWithPic
     [SerializeField] Button walkButton;
     [SerializeField] Button idleButton;
     [SerializeField] Button runButton;
+    [SerializeField] GameObject buttons;
+    [SerializeField] public Transform container;
+    [SerializeField] public GameObject questionElementPrefab;
 
     public override void Initialize()
     {
+        buttons.SetActive(true);
+
         walkButton.onClick.RemoveAllListeners();
         walkButton.onClick.AddListener(() => ButtonAction(Player.PlayerMovement.Walk));
 
@@ -26,9 +31,28 @@ public class TPMovementView : ViewWithPic
         return gameManager.players[GetActivePlayerIndex()];
     }
 
+    void ButtonAction()
+    {
+        if (gameManager.isPvP)
+            UIManager.Show(UIManager.GetView<TPReactionView>());
+        else
+            UIManager.Show(gameManager.IsCurrentPlayerEnemy() ? UIManager.GetView<TPChooseClosestView>() : UIManager.GetView<TPActionView>());
+    }
     void ButtonAction(Player.PlayerMovement movement)
     {
-        UIManager.Show(!gameManager.isPvP && !gameManager.IsCurrentPlayerEnemy() ? UIManager.GetView<TPActionView>() : UIManager.GetView<TPReactionView>(), false, true);
+        ButtonAction();
         gameManager.players[GetActivePlayerIndex()].SetMovement(movement);
+    }
+
+    public override void DoShow(object args)
+    {
+        base.DoShow(args);
+
+        if (gameManager.IsCurrentPlayerEnemy())
+        {
+            buttons.SetActive(false);
+            Enemy enemy = (Enemy)(GetCurrentPlayer().GetActiveModel().character);
+            enemy.behaviour.Move(this, (EnemyAI)GetCurrentPlayer(), gameManager.players[GetReactivePlayerIndex()], ButtonAction);
+        }
     }
 }

@@ -117,10 +117,10 @@ public class TPResolutionView : AView
         Utility.Instance.DoActionWaitUntil(() => state == State.CALCULATING_HIT_DONE,
             delegate
             {
-                Debug.Log(hits.Count);
                 if (hits.Count == 0)
                 {
                     infoText.text = "You failed to attack!";
+                    UIManager.ActivateNextButton(true);
                     return;
                 }
 
@@ -128,8 +128,6 @@ public class TPResolutionView : AView
                 int dodged = 0;
                 foreach (Hit hit in hits)
                     if (!hit.isCritical) nonCriticals++;
-
-                Debug.Log(nonCriticals);
 
                 if (isCorrectTarget && nonCriticals > 0 &&
                     defendingPlayer.action == Player.PlayerAction.Dodge)

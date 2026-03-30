@@ -20,7 +20,7 @@ public class EndPhaseView : AView
 
         UIManager.CleanUp();
 
-        if (gameManager.isPvP && gameManager.IsCurrentPlayerEnemy())
+        if (!gameManager.isPvP && gameManager.IsCurrentPlayerEnemy())
             UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<UpkeepPhaseView>()));
         else
             UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<StrategicPhaseView>()));
