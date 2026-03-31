@@ -26,7 +26,14 @@ public class TPResolutionView : AView
         UIManager.ActivateNextButton(false);
         UIManager.ActivateBackButton(false);
 
-        UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPResolutionEndView>()));
+        int totalActivationPoints = gameManager.players[gameManager.activePlayerIndex].GetTotalActivationPoints();
+        bool isNextTurnEnemy = gameManager.IsCurrentPlayerEnemy() && totalActivationPoints > 0;
+        UIManager.OverrideNextButton(() => UIManager.Show(isNextTurnEnemy ? ( totalActivationPoints > 0 ? 
+                                                                            UIManager.GetView<TPMovementView>() :
+                                                                            UIManager.GetView<EndPhaseView>() ) :
+                                                         (gameManager.IsCurrentPlayerEnemy() ? 
+                                                                            UIManager.GetView<EndPhaseView>() :
+                                                                            UIManager.GetView<TPResolutionEndView>())));
 
         state = State.IDLE;
         infoText.text = "";
@@ -64,6 +71,8 @@ public class TPResolutionView : AView
 
     void PlayerDecision(Player player, Player otherPlayer, bool reactive)
     {
+        Debug.Log(player.GetActiveModel().character.name);
+        Debug.Log(player.action);
         switch (player.action)
         {
             case Player.PlayerAction.Attack:
@@ -106,6 +115,9 @@ public class TPResolutionView : AView
         bool isCorrectTarget = defendingPlayer.activeCharacterIndex == attackingPlayer.relatedCharacterIndex;
         bool isEnemy = attackingPlayer.GetType() == typeof(EnemyAI);
         bool isDefendingEnemy = defendingPlayer.GetType() == typeof(EnemyAI);
+        string attackingName = attackingPlayer.GetActiveModel().character.name;
+        string defendingName = defendingPlayer.GetActiveModel().character.name;
+
 
         if (isCorrectTarget &&
             defendingPlayer.action == Player.PlayerAction.Attack)
@@ -115,7 +127,7 @@ public class TPResolutionView : AView
             return;
         }
 
-        infoText.text = "You're attacking. Roll to decide whether it's successful.";
+        infoText.text = attackingName + " is attacking. " + ( isEnemy ? "" : "Roll to decide whether it's successful.");
         List<Hit> hits = CalculateHits(attackingPlayer, isEnemy);
 
         Utility.Instance.DoActionWaitUntil(() => state == State.CALCULATING_HIT_DONE,
@@ -123,7 +135,7 @@ public class TPResolutionView : AView
             {
                 if (hits.Count == 0)
                 {
-                    infoText.text = "You failed to attack!";
+                    infoText.text = attackingName + " failed to attack!";
                     UIManager.ActivateNextButton(true);
                     return;
                 }
@@ -142,18 +154,22 @@ public class TPResolutionView : AView
                     Utility.Instance.DoActionWaitUntil(() => state == State.DODGING_DONE, delegate
                     {
                         if (dodged == hits.Count)
-                            infoText.text = isDefendingEnemy ? defendingPlayer.GetActiveModel().character.name + " dodged." : "Dodge is performed succesfully.";
+                        {
+                            infoText.text = defendingName + " dodged succesfully.";
+                            UIManager.ActivateNextButton(true);
+                        }
                         else
                         {
                             if (dodged == 0)
-                                infoText.text = (isDefendingEnemy ? defendingPlayer.GetActiveModel().character.name : "You") + " couldn't dodge any of them.";
+                                infoText.text =  defendingName + " couldn't dodge any of them.";
                             else
-                                infoText.text = (isDefendingEnemy ? defendingPlayer.GetActiveModel().character.name : "You") + " couldn't dodge all of them.";
+                                infoText.text = defendingName + " couldn't dodge all of them.";
                             Utility.Instance.DoActionAfter(1f, () =>
                                 ApplyDamage(attackingPlayer.GetActiveModel().chosenWeapon.Power.Calculate(attackingPlayer.GetActiveModel().character.Agility),
                                             attackingPlayer.GetActiveModel(),
                                             defendingPlayer.GetActiveModel(),
-                                            hits.Count - dodged));
+                                            hits.Count - dodged,
+                                            isEnemy));
                         }
                     });
                 }
@@ -162,7 +178,8 @@ public class TPResolutionView : AView
                     ApplyDamage(attackingPlayer.GetActiveModel().chosenWeapon.Power.Calculate(attackingPlayer.GetActiveModel().character.Agility), 
                         attackingPlayer.GetActiveModel(), 
                         defendingPlayer.party[attackingPlayer.relatedCharacterIndex],
-                        hits.Count);
+                        hits.Count,
+                        isEnemy);
                 }
             });
     }
@@ -197,11 +214,12 @@ public class TPResolutionView : AView
         return hitList;
     }
 
-    void ApplyDamage(int weaponPower, Model attackingModel, Model attackedModel, int rolls)
+    void ApplyDamage(int weaponPower, Model attackingModel, Model attackedModel, int rolls, bool isEnemy = false)
     {
         CleanContainer();
         state = State.APPLYING_DAMAGE;
-        infoText.text = "Roll for damage.";
+
+        infoText.text = (isEnemy ? attackingModel.character.name + " is rolling " : "Roll") + " for damage.";
 
         //damage roll
         ResolutionDiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
@@ -229,7 +247,7 @@ public class TPResolutionView : AView
             else 
                 infoText.text = "The damage didn't get through the armor.";
             UIManager.ActivateNextButton(true);
-        });      
+        }, isEnemy);      
     }
 
     void PerformConfrontation(Player activePlayer, Player reactivePlayer)

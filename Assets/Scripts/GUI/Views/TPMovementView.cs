@@ -15,9 +15,6 @@ public class TPMovementView : ViewWithPic
 
     public override void Initialize()
     {
-        buttons.SetActive(true);
-        text.SetActive(true);
-
         walkButton.onClick.RemoveAllListeners();
         walkButton.onClick.AddListener(() => ButtonAction(Player.PlayerMovement.Walk));
 
@@ -27,7 +24,21 @@ public class TPMovementView : ViewWithPic
         runButton.onClick.RemoveAllListeners();
         runButton.onClick.AddListener(() => ButtonAction(Player.PlayerMovement.Run));
     }
+    public override void DoShow(object args)
+    {
+        base.DoShow(args);
 
+        bool isEnemy = gameManager.IsCurrentPlayerEnemy();
+        buttons.SetActive(!isEnemy);
+        text.SetActive(!isEnemy);
+        Utility.Instance.CleanUp(container);
+
+        if (isEnemy)
+        {
+            Enemy enemy = (Enemy)(GetCurrentPlayer().GetActiveModel().character);
+            enemy.behaviour.Move(this, (EnemyAI)GetCurrentPlayer(), gameManager.players[GetReactivePlayerIndex()], ButtonAction);
+        }
+    }
     protected override Player GetCurrentPlayer()
     {
         return gameManager.players[GetActivePlayerIndex()];
@@ -38,24 +49,12 @@ public class TPMovementView : ViewWithPic
         if (gameManager.isPvP)
             UIManager.Show(UIManager.GetView<TPReactionView>());
         else
-            UIManager.Show(gameManager.IsCurrentPlayerEnemy() ? UIManager.GetView<TPChooseClosestView>() : UIManager.GetView<TPActionView>());
+            UIManager.Show(gameManager.IsCurrentPlayerEnemy() ? UIManager.GetView<TPChooseClosestView>() : 
+                                                                UIManager.GetView<TPActionView>());
     }
     void ButtonAction(Player.PlayerMovement movement)
     {
         ButtonAction();
         gameManager.players[GetActivePlayerIndex()].SetMovement(movement);
-    }
-
-    public override void DoShow(object args)
-    {
-        base.DoShow(args);
-
-        if (gameManager.IsCurrentPlayerEnemy())
-        {
-            buttons.SetActive(false);
-            text.SetActive(false);
-            Enemy enemy = (Enemy)(GetCurrentPlayer().GetActiveModel().character);
-            enemy.behaviour.Move(this, (EnemyAI)GetCurrentPlayer(), gameManager.players[GetReactivePlayerIndex()], ButtonAction);
-        }
     }
 }

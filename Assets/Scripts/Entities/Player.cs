@@ -92,9 +92,18 @@ public class Player : MonoBehaviour
     }
     public virtual void ResetRound()
     {
-        action = PlayerAction.None;
-        activeCharacterIndex = -1;
-        relatedCharacterIndex = -1;
+        SetAction(PlayerAction.None);
+        SetActiveCharacter(-1);
+        SetRelatedCharacter(-1);
+    }
+
+    public int GetTotalActivationPoints()
+    {
+        int totalActivationPoints = 0;
+        foreach (Model m in party)
+            totalActivationPoints += m.currentActivationPoints;
+
+        return totalActivationPoints;
     }
 
     public enum PlayerAction

@@ -31,10 +31,7 @@ public class TPResolutionEndView : AView
     {
         base.DoShow(args);
 
-        int totalActivationPoints = 0;
-
-        foreach (Model m in gameManager.players[gameManager.activePlayerIndex].party)
-            totalActivationPoints += m.currentActivationPoints;
+        int totalActivationPoints = gameManager.players[gameManager.activePlayerIndex].GetTotalActivationPoints();
 
         text.text = string.Format(text.text, totalActivationPoints);
         bool noActivationPoints = totalActivationPoints <= 0;

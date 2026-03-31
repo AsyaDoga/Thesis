@@ -16,19 +16,20 @@ MonoBehaviour:
   roles: 00000000
   size: 0
   Stamina: 2
-  Speed: 0
-  Offense: 0
-  Defense: 0
-  Accuracy: 0
-  Intellect: 0
-  Agility: 0
-  Toughness: 0
+  Speed: 5
+  Offense: 12
+  Defense: 8
+  Accuracy: 8
+  Intellect: 8
+  Agility: 8
+  Toughness: 12
   Armor: 3
   HP: 2
   Morale: 15
   weapons:
   - {fileID: 11400000, guid: c7db45428cfc7a0469480d6e9706c95c, type: 2}
-  targetPriority: 0
+  targetPriorityActive: 0
+  targetPriorityReactive: 0
   behaviour:
     rid: 2009465903679275095
   references:

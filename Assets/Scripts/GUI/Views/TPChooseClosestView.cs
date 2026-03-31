@@ -61,7 +61,7 @@ public class TPChooseClosestView : TacticalPhaseView
         CheckForNextScreen();
 
         gameManager.players[GetCurrentPlayerIndex()].SetRelatedCharacter(index);
-        gameManager.players[GetCurrentPlayerIndex()].SetAction(Player.PlayerAction.Attack);
+        //gameManager.players[GetCurrentPlayerIndex()].SetAction(Player.PlayerAction.Attack);
     }
 
 }

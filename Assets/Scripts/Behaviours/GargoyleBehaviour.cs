@@ -13,9 +13,9 @@ class GargoyleBehaviour : EnemyBehaviour
 
     public override void Move(TPMovementView view, EnemyAI enemy, Player player, Action afterAction)
     {
-        base.Move(view, enemy, player, afterAction);
-
         enemy.ChangeState(EnemyAI.EnemyState.Idle);
+
+        base.Move(view, enemy, player, afterAction);
     }
     protected override void move(TPMovementView view, EnemyAI enemy, Player player, Action afterAction)
     {
@@ -51,14 +51,15 @@ class GargoyleBehaviour : EnemyBehaviour
                 });
                 return;
             case EnemyAI.EnemyState.WalkIntoBaseContact:
-                enemy.SetAction(Player.PlayerAction.Attack);
+                Debug.Log("aaa");
+                //enemy.SetAction(Player.PlayerAction.Attack);
                 break;
             case EnemyAI.EnemyState.RunTowardsX:
                 break;
             case EnemyAI.EnemyState.RunTowardsClosest:
                 break;
         }
-        
+
         afterAction();
     }
 
@@ -69,7 +70,7 @@ class GargoyleBehaviour : EnemyBehaviour
             case EnemyAI.EnemyState.Idle:
                 break;
             case EnemyAI.EnemyState.WalkIntoBaseContact:
-                enemy.SetAction(Player.PlayerAction.Attack);
+                Attack(enemy);
                 break;
         }
 
@@ -79,9 +80,9 @@ class GargoyleBehaviour : EnemyBehaviour
 
     public override void Reactive(TPResolutionView view, Player player, EnemyAI enemy, Action afterAction)
     {
-        base.Reactive(view, player, enemy, afterAction);
         enemy.ChangeState(EnemyAI.EnemyState.Idle);
-        isNextActionMove = false;   
+        isNextActionMove = false; 
+        base.Reactive(view, player, enemy, afterAction);
     }
     protected override void reactive(TPResolutionView view, Player player, EnemyAI enemy, Action afterAction)
     {
@@ -95,7 +96,7 @@ class GargoyleBehaviour : EnemyBehaviour
                 enemy.ChangeState(EnemyAI.EnemyState.Deciding);
 
                 ResolutionQuestionElement rqe = CreateQuestionElement(view.questionElementPrefab, view.elementsContainer);
-                rqe.Initialize("Is there a line of sight?", delegate
+                rqe.Initialize("Is there a line of sight with " + enemy.GetActiveModel().character.name + " ? ", delegate
                 { // yes LoS
                     ResolutionQuestionElement rqe = CreateQuestionElement(view.questionElementPrefab, view.elementsContainer);
                     rqe.Initialize("Is the attacker within 0'' with " + enemy.GetActiveModel().character.name + "?", delegate
