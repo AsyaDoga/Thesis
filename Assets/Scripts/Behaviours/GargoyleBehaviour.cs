@@ -51,8 +51,6 @@ class GargoyleBehaviour : EnemyBehaviour
                 });
                 return;
             case EnemyAI.EnemyState.WalkIntoBaseContact:
-                Debug.Log("aaa");
-                //enemy.SetAction(Player.PlayerAction.Attack);
                 break;
             case EnemyAI.EnemyState.RunTowardsX:
                 break;

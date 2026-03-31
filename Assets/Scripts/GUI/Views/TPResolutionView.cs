@@ -48,7 +48,7 @@ public class TPResolutionView : AView
 
         if (gameManager.isPvP)
         {
-            PlayerDecision(activePlayer, reactivePlayer, false);
+            PlayerDecision(activePlayer, reactivePlayer);
             //PlayerDecision(reactivePlayer, activePlayer, true);
         }
         else
@@ -58,25 +58,23 @@ public class TPResolutionView : AView
                 Enemy enemy = (Enemy)((EnemyAI)activePlayer).GetActiveModel().character;
 
                 enemy.behaviour.Active(this, (EnemyAI)activePlayer, reactivePlayer,
-                    () => PlayerDecision(activePlayer, reactivePlayer, false));
+                    () => PlayerDecision(activePlayer, reactivePlayer));
             }
             else
             {
                 Enemy enemy = (Enemy)((EnemyAI)reactivePlayer).GetActiveModel().character;
                 enemy.behaviour.Reactive(this, activePlayer, (EnemyAI)reactivePlayer,
-                    () => PlayerDecision(activePlayer, reactivePlayer, false));
+                    () => PlayerDecision(activePlayer, reactivePlayer));
             }
         }
     }
 
-    void PlayerDecision(Player player, Player otherPlayer, bool reactive)
+    void PlayerDecision(Player player, Player otherPlayer)
     {
-        Debug.Log(player.GetActiveModel().character.name);
-        Debug.Log(player.action);
         switch (player.action)
         {
             case Player.PlayerAction.Attack:
-                PerformAttack(player, otherPlayer, reactive);
+                PerformAttack(player, otherPlayer);
                 break;
             case Player.PlayerAction.Assist:
                 UIManager.ActivateNextButton(true);
@@ -109,7 +107,7 @@ public class TPResolutionView : AView
         return dodgePerformed;
     }
 
-    void PerformAttack(Player attackingPlayer, Player defendingPlayer, bool skipConfrontation = false)
+    void PerformAttack(Player attackingPlayer, Player defendingPlayer)
     {
         bool inLoS = true; // TODO
         bool isCorrectTarget = defendingPlayer.activeCharacterIndex == attackingPlayer.relatedCharacterIndex;
@@ -122,8 +120,7 @@ public class TPResolutionView : AView
         if (isCorrectTarget &&
             defendingPlayer.action == Player.PlayerAction.Attack)
         {
-            if (!skipConfrontation)
-                PerformConfrontation(attackingPlayer, defendingPlayer);
+            PerformConfrontation(attackingPlayer, defendingPlayer, isEnemy, isDefendingEnemy);
             return;
         }
 
@@ -250,7 +247,7 @@ public class TPResolutionView : AView
         }, isEnemy);      
     }
 
-    void PerformConfrontation(Player activePlayer, Player reactivePlayer)
+    void PerformConfrontation(Player activePlayer, Player reactivePlayer, bool isEnemy, bool isDefendingEnemy)
     {
         CleanContainer();
         state = State.CONFRONTING;
@@ -265,7 +262,7 @@ public class TPResolutionView : AView
             if (opponentRolled)
                 state = State.CONFRONTING_DONE;
             opponentRolled = true;
-        });
+        }, isEnemy);
         Dice[] dice = rde.GetDice();
 
         for (int i = 0; i < dice.Length; i++)
@@ -279,7 +276,7 @@ public class TPResolutionView : AView
             if (opponentRolled)
                 state = State.CONFRONTING_DONE;
             opponentRolled = true;
-        });
+        }, isDefendingEnemy);
         Hit reactiveHit = new Hit { isCritical = rde2.GetDice()[0].GetResult() == 1, value = rde2.GetDice()[0].GetResult() };
 
         int[] wins = { 0, 0 };
@@ -305,19 +302,19 @@ public class TPResolutionView : AView
 
             if (wins[0] > 0)
             {
-                ApplyDamage(activePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(activePlayer), activePlayer.GetActiveModel(), reactivePlayer.GetActiveModel(), wins[0]);
+                ApplyDamage(activePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(activePlayer), activePlayer.GetActiveModel(), reactivePlayer.GetActiveModel(), wins[0], isEnemy);
                 if (wins[1] > 0) //both critical hit
                 {
                     infoText.text = "Both of them were critical hits so you will both hit. \n Roll to apply damage.";
                     Utility.Instance.DoActionWaitUntil(() => state == State.APPLYING_DAMAGE_DONE, delegate
                     {
                         infoText.text = "Now the other player.";
-                        ApplyDamage(reactivePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(reactivePlayer), reactivePlayer.GetActiveModel(), activePlayer.GetActiveModel(), wins[1]);
+                        ApplyDamage(reactivePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(reactivePlayer), reactivePlayer.GetActiveModel(), activePlayer.GetActiveModel(), wins[1], isDefendingEnemy);
                     });
                 }
             }
             else if (wins[1] > 0)
-                ApplyDamage(reactivePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(reactivePlayer), reactivePlayer.GetActiveModel(), activePlayer.GetActiveModel(), wins[1]);
+                ApplyDamage(reactivePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(reactivePlayer), reactivePlayer.GetActiveModel(), activePlayer.GetActiveModel(), wins[1], isDefendingEnemy);
             else
             {
                 infoText.text = "No one hit!";

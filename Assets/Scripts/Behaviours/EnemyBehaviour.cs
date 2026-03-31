@@ -26,7 +26,6 @@ public abstract class EnemyBehaviour
     }
     protected void Attack(EnemyAI enemy)
     {
-        Debug.Log("in attack");
         enemy.SetAction(Player.PlayerAction.Attack);
         enemy.GetActiveModel().SetWeapon(enemy.GetActiveModel().character.weapons[0]);
         enemy.GetActiveModel().strikeValue = enemy.GetActiveModel().chosenWeapon.strike.Calculate(enemy.GetActiveModel().character.Stamina);
