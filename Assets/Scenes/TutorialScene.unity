@@ -517,6 +517,18 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 46310519}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &46310521 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1756455464184693559, guid: d542c544b29fdd74fbb3936bc57c4181,
+    type: 3}
+  m_PrefabInstance: {fileID: 46310519}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &84223646
 GameObject:
   m_ObjectHideFlags: 0
@@ -1726,6 +1738,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerPicPrefab: {fileID: 4287531985285804547, guid: 40ee012b0f144c748b0d97da9245f34a,
     type: 3}
+  text: {fileID: 46310521}
 --- !u!224 &424192048
 RectTransform:
   m_ObjectHideFlags: 0

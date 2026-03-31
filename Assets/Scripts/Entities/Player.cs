@@ -106,6 +106,23 @@ public class Player : MonoBehaviour
         return totalActivationPoints;
     }
 
+    public bool isOutOfGame()
+    {
+        bool modelsLeft = false;
+        foreach(Model m in party)
+            if (m.state != Model.State.DEAD && m.state != Model.State.INCAPACITATED)
+                modelsLeft = true;
+        return !modelsLeft;
+    }
+    public bool hasActivatableModel()
+    {
+        bool hasActivatable = false;
+        foreach (Model m in party)
+            if (m.state != Model.State.INCAPACITATED && m.currentActivationPoints > 0)
+                hasActivatable = true;
+        return hasActivatable;
+    }
+
     public enum PlayerAction
     {
         None,

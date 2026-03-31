@@ -30,7 +30,7 @@ public class Model
 
     public void ResetActivationPoints()
     {
-        currentActivationPoints = character.Stamina;
+        currentActivationPoints = state == State.INCAPACITATED ? 0 : character.Stamina;
     }
     public void ChangeActivationPoints(int change)
     {
