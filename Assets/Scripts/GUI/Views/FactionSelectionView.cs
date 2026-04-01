@@ -20,7 +20,7 @@ public class FactionSelectionView : CarouselView
         for (int i = 0; i < GetPlayerCount(); i++)
         {
             GameObject player = Utility.Instance.CreateObject(playerModelsPrefab, container);
-            Dictionary<Faction, Sprite> factions = characterManager.GetFactionsWithSprites();
+            Dictionary<Faction, Sprite> factions = gameManager.characterManager.GetFactionsWithSprites();
 
             int a = i;
             foreach (KeyValuePair<Faction, Sprite> fact in factions)

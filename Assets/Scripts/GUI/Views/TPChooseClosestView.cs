@@ -31,6 +31,9 @@ public class TPChooseClosestView : TacticalPhaseView
                     case Enemy.Target.Closest:
                         target = "that is the closest";
                         break;
+                    case Enemy.Target.Farthest:
+                        target = "that is the farthest";
+                        break;
                     case Enemy.Target.Activated:
                         target = "activated";
                         break;

@@ -35,6 +35,8 @@ public class Character : ScriptableObject
         SMALL,
         MEDIUM,
         LARGE,
+        HUGE,
         GIGANTIC,
+        COLOSSAL,
     }
 }

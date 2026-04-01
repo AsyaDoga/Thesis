@@ -20,7 +20,7 @@ public class GameManager : MonoBehaviour
     [HideInInspector] public int GuidanceSceneNo() => GUIDANCE_SCENE_NO;
 
     [Header("Prefabs")]
-    public GameObject gridPrefab;
+    [SerializeField] public GameObject gridPrefab;
 
     [HideInInspector] public int startingPlayerIndex;
     [HideInInspector] public int activePlayerIndex;
@@ -32,7 +32,9 @@ public class GameManager : MonoBehaviour
 
     [HideInInspector] public Player[] players;
 
-    private GridManager gridManager;
+    [HideInInspector] public EnemyManager enemyManager { get; private set; }
+    [HideInInspector] public CharacterManager characterManager { get; private set; }
+
 
     public void Start()
     {
@@ -53,27 +55,22 @@ public class GameManager : MonoBehaviour
 
     public void LoadNextPhase()
     {
-        //! depreciated
-        /*switch (SceneManager.GetActiveScene().buildIndex)
+        switch (SceneManager.GetActiveScene().buildIndex)
         {
             case MAIN_MENU_SCENE_NO:
                 break;
             case MAP_SCENE_NO:
                 break;
             case TUTORIAL_SCENE_NO:
+                try { characterManager = GameObject.Find("CharacterManager").GetComponent<CharacterManager>(); } catch { };
+                isTutorial = true;
+                SetPlayers(2);
                 break;
             case GUIDANCE_SCENE_NO:
+                try { characterManager = GameObject.Find("CharacterManager").GetComponent<CharacterManager>(); } catch { };
+                try { enemyManager = GameObject.Find("EnemyManager").GetComponent<EnemyManager>(); } catch { };
                 break;
-        }*/
-        
-        isTutorial = SceneManager.GetActiveScene().buildIndex == TUTORIAL_SCENE_NO;
-        if (isTutorial) SetPlayers(2);
-    }
-
-    public void CreateNewMap()
-    {
-        if (gridManager == null) gridManager = Utility.Instance.CreateObject(gridPrefab).GetComponent<GridManager>();
-        Utility.Instance.DoActionAfter(Time.deltaTime, () => gridManager.Initialize());
+        }
     }
 
     public void SetPlayers(int playerCount)
@@ -84,7 +81,7 @@ public class GameManager : MonoBehaviour
 
         for (int i = 0; i < playerCount; i++)
         {
-            players[i] = isTutorial ? new Player(GameObject.Find("CharacterManager").GetComponent<CharacterManager>().GetTutorialCharacters(i))
+            players[i] = isTutorial ? new Player(characterManager.GetTutorialCharacters(i))
                                     : new Player();
         }
     }

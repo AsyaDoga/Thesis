@@ -42,7 +42,7 @@ public class TPActivationView : TacticalPhaseView
         List<Model> result = new List<Model>();
         foreach(Model m in list)
         {
-            if (m.currentActivationPoints > 0)
+            if (m.currentActivationPoints > 0 && m.state != Model.State.INCAPACITATED)
                 result.Add(m);
         }
         return result;

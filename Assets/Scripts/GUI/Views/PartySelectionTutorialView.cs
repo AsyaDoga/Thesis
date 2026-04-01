@@ -31,7 +31,7 @@ public class PartySelectionTutorialView : CarouselView
 
     protected virtual Character[] GetCharactersToShow(int playerIndex)
     {
-        return characterManager.GetTutorialCharacters(playerIndex).ToArray();
+        return gameManager.characterManager.GetTutorialCharacters(playerIndex).ToArray();
     }
     protected virtual Sprite GetSprite(int playerIndex, int spriteIndex)
     {

@@ -75,6 +75,8 @@ public class Utility : MonoBehaviour
 
     public void CleanUp(Transform container)
     {
+        if (container == null) return;
+
         foreach (Transform child in container)
         {
             Destroy(child.gameObject);

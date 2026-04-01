@@ -1277,6 +1277,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b37566e011b52134584b0b7dd0f33a73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerPicPrefab: {fileID: 0}
   generateMapButton: {fileID: 3239533110260745137}
   tutorialButton: {fileID: 1187193659501522823}
   assistantButton: {fileID: 3418085719494227392}
@@ -1471,13 +1472,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gridPrefab: {fileID: 3309676032470422947, guid: d012c07f2be8de2459ba459fc39eb81f,
     type: 3}
-  chManagerPrefab: {fileID: 5696109827274888307, guid: dca35b5ecc5d0444ea2791dee2f2f283,
-    type: 3}
+  enemyList:
+  - {fileID: 11400000, guid: 5196b259c842cd24bbd6780aef35f152, type: 2}
+  - {fileID: 11400000, guid: 506b739b014a41749b932b11fac05f44, type: 2}
+  - {fileID: 11400000, guid: 11e5008a72cdb5548ad0e73f4c4b480a, type: 2}
+  - {fileID: 11400000, guid: ea4dc1be0b3df954ca1609743af7249e, type: 2}
+  - {fileID: 11400000, guid: ffc0a31f8c14bba4db0efec229df49fd, type: 2}
   startingPlayerIndex: 0
   activePlayerIndex: 0
-  activePlayerActiveModelIndex: 0
+  initiativeCheckWinnerIndex: 0
   isTutorial: 0
   isPvP: 0
+  isReacting: 0
+  players: []
 --- !u!114 &8044672426474625626
 MonoBehaviour:
   m_ObjectHideFlags: 0

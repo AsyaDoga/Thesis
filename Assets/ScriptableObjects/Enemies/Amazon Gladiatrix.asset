@@ -13,28 +13,28 @@ MonoBehaviour:
   m_Name: Amazon Gladiatrix
   m_EditorClassIdentifier: 
   sprite: {fileID: 21300000, guid: 3172b47e9da506b4ebeb9ae3f2f0d551, type: 3}
-  roles: 00000000
-  size: 0
-  Stamina: 2
+  roles: 05000000
+  size: 1
+  Stamina: 3
   Speed: 5
-  Offense: 12
-  Defense: 8
+  Offense: 16
+  Defense: 12
   Accuracy: 8
   Intellect: 8
-  Agility: 8
-  Toughness: 12
-  Armor: 3
-  HP: 2
-  Morale: 15
+  Agility: 12
+  Toughness: 14
+  Armor: 2
+  HP: 3
+  Morale: 16
   weapons:
   - {fileID: 11400000, guid: c7db45428cfc7a0469480d6e9706c95c, type: 2}
-  targetPriorityActive: 0
+  targetPriorityActive: 1
   targetPriorityReactive: 0
   behaviour:
-    rid: 2009465903679275095
+    rid: 3474504045573439556
   references:
     version: 2
     RefIds:
-    - rid: 2009465903679275095
-      type: {class: GargoyleBehaviour, ns: , asm: Assembly-CSharp}
+    - rid: 3474504045573439556
+      type: {class: AmazonGladiatrixBehaviour, ns: , asm: Assembly-CSharp}
       data: 

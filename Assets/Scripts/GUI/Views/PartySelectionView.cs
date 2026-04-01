@@ -15,7 +15,7 @@ public class PartySelectionView : PartySelectionTutorialView
     }
     protected override Character[] GetCharactersToShow(int playerIndex)
     {
-        return characterManager.GetFactionCharacters(gameManager.players[playerIndex].faction);
+        return gameManager.characterManager.GetFactionCharacters(gameManager.players[playerIndex].faction);
     }
 
     protected override Sprite GetSprite(int playerIndex, int spriteIndex)
@@ -38,15 +38,14 @@ public class PartySelectionView : PartySelectionTutorialView
 
         GameObject enemy = Utility.Instance.CreateObject(playerModelsPrefab, container);
 
-        for (int j = 0; j < enemyManager.enemyList.Length; j++)
+        for (int j = 0; j < gameManager.enemyManager.enemyList.Length; j++)
         {
             int b = j;
             PlayerPic pic = Utility.Instance.CreateObject(playerPicPrefab, enemy.GetComponent<Carousel>().contentArea).GetComponent<PlayerPic>();
-            pic.Initialize(enemyManager.enemyList[j].sprite, delegate
+            pic.Initialize(gameManager.enemyManager.enemyList[j].sprite, delegate
             {
                 //? may be depreceated
-                enemyManager.SetEnemy(b);
-                gameManager.players[1] = new EnemyAI(enemyManager.enemyList[b]);
+                gameManager.players[1] = new EnemyAI(gameManager.enemyManager.enemyList[b]);
                 enemy.GetComponent<Carousel>().HandleSelection(pic);
                 CheckForNextScreen();
             });

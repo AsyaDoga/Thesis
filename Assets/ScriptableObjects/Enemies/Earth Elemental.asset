@@ -13,8 +13,27 @@ MonoBehaviour:
   m_Name: Earth Elemental
   m_EditorClassIdentifier: 
   sprite: {fileID: 21300000, guid: b16c1197a69578846ba196ca284f58db, type: 3}
-  targetPriority: 0
-  activeActions: []
+  roles: 00000000
+  size: 4
+  Stamina: 2
+  Speed: 4
+  Offense: 12
+  Defense: 14
+  Accuracy: 10
+  Intellect: 8
+  Agility: 6
+  Toughness: 16
+  Armor: 10
+  HP: 4
+  Morale: 20
+  weapons: []
+  targetPriorityActive: 1
+  targetPriorityReactive: 0
+  behaviour:
+    rid: 3474504045573439558
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 3474504045573439558
+      type: {class: EarthElementalBehaviour, ns: , asm: Assembly-CSharp}
+      data: 

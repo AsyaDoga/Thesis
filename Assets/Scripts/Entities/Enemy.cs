@@ -16,6 +16,7 @@ public class Enemy : Character
     {
         Activated,
         Closest,
+        Farthest,
         LowestHP,
     }
 }
