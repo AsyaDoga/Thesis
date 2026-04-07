@@ -23,7 +23,8 @@ public class Weapon : ScriptableObject
     public enum WeaponType
     {
         Melee,
-        Ranged
+        Ranged,
+        RangedSpell,
     }
 }
 

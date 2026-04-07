@@ -8572,6 +8572,36 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemyManager
       objectReference: {fileID: 0}
+    - target: {fileID: 4956417658493932253, guid: c9bb2dfb1f5ef144ea290bffef633b5d,
+        type: 3}
+      propertyPath: 'enemyList.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: ffc0a31f8c14bba4db0efec229df49fd,
+        type: 2}
+    - target: {fileID: 4956417658493932253, guid: c9bb2dfb1f5ef144ea290bffef633b5d,
+        type: 3}
+      propertyPath: 'enemyList.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 5196b259c842cd24bbd6780aef35f152,
+        type: 2}
+    - target: {fileID: 4956417658493932253, guid: c9bb2dfb1f5ef144ea290bffef633b5d,
+        type: 3}
+      propertyPath: 'enemyList.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 506b739b014a41749b932b11fac05f44,
+        type: 2}
+    - target: {fileID: 4956417658493932253, guid: c9bb2dfb1f5ef144ea290bffef633b5d,
+        type: 3}
+      propertyPath: 'enemyList.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 11e5008a72cdb5548ad0e73f4c4b480a,
+        type: 2}
+    - target: {fileID: 4956417658493932253, guid: c9bb2dfb1f5ef144ea290bffef633b5d,
+        type: 3}
+      propertyPath: 'enemyList.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: ea4dc1be0b3df954ca1609743af7249e,
+        type: 2}
     - target: {fileID: 4957490217392938613, guid: c9bb2dfb1f5ef144ea290bffef633b5d,
         type: 3}
       propertyPath: m_LocalPosition.x

@@ -26,14 +26,15 @@ MonoBehaviour:
   Armor: 8
   HP: 3
   Morale: 20
-  weapons: []
+  weapons:
+  - {fileID: 11400000, guid: c7db45428cfc7a0469480d6e9706c95c, type: 2}
   targetPriorityActive: 1
   targetPriorityReactive: 0
   behaviour:
-    rid: 3474504045573439559
+    rid: 3474504198763053118
   references:
     version: 2
     RefIds:
-    - rid: 3474504045573439559
+    - rid: 3474504198763053118
       type: {class: GolemBehaviour, ns: , asm: Assembly-CSharp}
       data: 

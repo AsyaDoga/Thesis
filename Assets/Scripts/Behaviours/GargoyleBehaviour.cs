@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.EventSystems.EventTrigger;
 
 
 [Serializable]
@@ -11,12 +12,6 @@ class GargoyleBehaviour : EnemyBehaviour
     // reactive
     bool isNextActionMove;
 
-    public override void Move(TPMovementView view, EnemyAI enemy, Player player, Action afterAction)
-    {
-        enemy.ChangeState(EnemyAI.EnemyState.Idle);
-
-        base.Move(view, enemy, player, afterAction);
-    }
     protected override void move(TPMovementView view, EnemyAI enemy, Player player, Action afterAction)
     {
         string enemyName = enemy.GetActiveModel().character.name;
@@ -68,7 +63,7 @@ class GargoyleBehaviour : EnemyBehaviour
             case EnemyAI.EnemyState.Idle:
                 break;
             case EnemyAI.EnemyState.WalkIntoBaseContact:
-                Attack(enemy);
+                Attack(enemy, 0);
                 break;
         }
 
@@ -78,7 +73,6 @@ class GargoyleBehaviour : EnemyBehaviour
 
     public override void Reactive(TPResolutionView view, Player player, EnemyAI enemy, Action afterAction)
     {
-        enemy.ChangeState(EnemyAI.EnemyState.Idle);
         isNextActionMove = false; 
         base.Reactive(view, player, enemy, afterAction);
     }
@@ -103,17 +97,13 @@ class GargoyleBehaviour : EnemyBehaviour
                         reactive(view, player, enemy, afterAction);
                     }, delegate
                     { // no
-                        isNextActionMove = true;
-                        enemy.ChangeState(EnemyAI.EnemyState.Dodge);
-                        reactive(view, player, enemy, afterAction);
+                        DodgeAction(view, player, enemy, afterAction);
                     });
                 }, delegate
                 { // no LoS
                     if (player.GetActiveModel().chosenWeapon.type == Weapon.WeaponType.Melee)
                     {
-                        isNextActionMove = true;
-                        enemy.ChangeState(EnemyAI.EnemyState.Dodge);
-                        reactive(view, player, enemy, afterAction);
+                        DodgeAction(view, player, enemy, afterAction);
                     }
                     else
                         enemy.ChangeState(EnemyAI.EnemyState.Idle);
@@ -138,5 +128,12 @@ class GargoyleBehaviour : EnemyBehaviour
 
         if (enemy.state == EnemyAI.EnemyState.Idle)
             Utility.Instance.DoActionAfter(isNextActionMove ? 2f : 0f, afterAction);
+    }
+
+    void DodgeAction(TPResolutionView view, Player player, EnemyAI enemy, Action afterAction)
+    {
+        isNextActionMove = true;
+        enemy.ChangeState(EnemyAI.EnemyState.Dodge);
+        reactive(view, player, enemy, afterAction);
     }
 }

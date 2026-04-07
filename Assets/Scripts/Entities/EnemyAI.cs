@@ -40,6 +40,7 @@ public class EnemyAI : Player
         RunTowardsX,
         RunTowardsClosest,
         Dodge,
-        MoveTowardsAttacker,     
+        MoveTowardsAttacker, 
+        Rotate,
     }
 }

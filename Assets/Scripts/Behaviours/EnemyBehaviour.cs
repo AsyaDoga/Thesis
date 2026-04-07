@@ -13,6 +13,7 @@ public abstract class EnemyBehaviour
 
     public virtual void Move(TPMovementView view, EnemyAI enemy, Player player, Action afterAction)
     {
+        enemy.ChangeState(EnemyAI.EnemyState.Idle);
         enemy.GetActiveModel().ChangeActivationPoints(-1);
         move(view, enemy, player, afterAction);
     }
@@ -22,12 +23,13 @@ public abstract class EnemyBehaviour
     }
     public virtual void Reactive(TPResolutionView view, Player player, EnemyAI enemy, Action afterAction)
     {
+        enemy.ChangeState(EnemyAI.EnemyState.Idle);
         reactive(view, player, enemy, afterAction);
     }
-    protected void Attack(EnemyAI enemy)
+    protected void Attack(EnemyAI enemy, int weaponNo)
     {
         enemy.SetAction(Player.PlayerAction.Attack);
-        enemy.GetActiveModel().SetWeapon(enemy.GetActiveModel().character.weapons[0]);
+        enemy.GetActiveModel().SetWeapon(enemy.GetActiveModel().character.weapons[weaponNo]);
         enemy.GetActiveModel().strikeValue = enemy.GetActiveModel().chosenWeapon.strike.Calculate(enemy.GetActiveModel().character.Stamina);
 
     }
