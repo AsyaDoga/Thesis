@@ -106,7 +106,7 @@ class GargoyleBehaviour : EnemyBehaviour
                         DodgeAction(view, player, enemy, afterAction);
                     }
                     else
-                        enemy.ChangeState(EnemyAI.EnemyState.Idle);
+                        enemy.ChangeState(EnemyAI.EnemyState.None);
                 });
                 break;
             case EnemyAI.EnemyState.Dodge:              
@@ -117,7 +117,7 @@ class GargoyleBehaviour : EnemyBehaviour
                     reactive(view, player, enemy, afterAction);
                 }
                 else
-                    enemy.ChangeState(EnemyAI.EnemyState.Idle);
+                    enemy.ChangeState(EnemyAI.EnemyState.None);
                 break;
             case EnemyAI.EnemyState.MoveTowardsAttacker:
                 CleanUp(view.elementsContainer);
@@ -126,7 +126,7 @@ class GargoyleBehaviour : EnemyBehaviour
                 break;
         }
 
-        if (enemy.state == EnemyAI.EnemyState.Idle)
+        if (enemy.state == EnemyAI.EnemyState.Idle || enemy.state == EnemyAI.EnemyState.None)
             Utility.Instance.DoActionAfter(isNextActionMove ? 2f : 0f, afterAction);
     }
 

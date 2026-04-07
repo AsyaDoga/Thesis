@@ -38,7 +38,7 @@ public class GolemBehaviour : EnemyBehaviour
                         move(view, enemy, player, afterAction);
                     });
                 });
-                break;
+                return;
             case EnemyAI.EnemyState.WalkIntoBaseContact:
                 break;
         }
@@ -73,26 +73,27 @@ public class GolemBehaviour : EnemyBehaviour
                 if (player.GetActiveModel().chosenWeapon.type == Weapon.WeaponType.RangedSpell)
                     DodgeAction(view, player, enemy, afterAction);
 
-                ResolutionQuestionElement rqe = CreateQuestionElement(view.questionElementPrefab, view.elementsContainer);
-                rqe.Initialize("Is there a line of sight with " + enemy.GetActiveModel().character.name + " ? ", delegate
-                { // yes LoS
+                else
+                {
                     ResolutionQuestionElement rqe = CreateQuestionElement(view.questionElementPrefab, view.elementsContainer);
-                    rqe.Initialize("Is the attacker within 0'' with " + enemy.GetActiveModel().character.name + "?", delegate
-                    { // yes
-                        Attack(enemy, 0);
-                        enemy.ChangeState(EnemyAI.EnemyState.MeleeAttack);
-                        reactive(view, player, enemy, afterAction);
+                    rqe.Initialize("Is there a line of sight with " + enemy.GetActiveModel().character.name + " ? ", delegate
+                    { // yes LoS
+                        ResolutionQuestionElement rqe = CreateQuestionElement(view.questionElementPrefab, view.elementsContainer);
+                        rqe.Initialize("Is the attacker within 0'' with " + enemy.GetActiveModel().character.name + "?", delegate
+                        { // yes
+                            Attack(enemy, 0);
+                            enemy.ChangeState(EnemyAI.EnemyState.MeleeAttack);
+                            reactive(view, player, enemy, afterAction);
+                        }, delegate
+                        { // no
+                            IfMeleeDodgeAction(view, player, enemy, afterAction);
+                        });
                     }, delegate
-                    { // no
-                        if (player.GetActiveModel().chosenWeapon.type == Weapon.WeaponType.Melee)
-                            DodgeAction(view, player, enemy, afterAction);
+                    { // no LoS
+                        IfMeleeDodgeAction(view, player, enemy, afterAction);
                     });
-                }, delegate
-                { // no LoS
-                    if (player.GetActiveModel().chosenWeapon.type == Weapon.WeaponType.Melee)
-                        DodgeAction(view, player, enemy, afterAction);
-                });
-                break;
+                }           
+                return;
             case EnemyAI.EnemyState.Dodge:
                 enemy.SetAction(Player.PlayerAction.Dodge);
                 enemy.ChangeState(EnemyAI.EnemyState.MoveTowardsAttacker);
@@ -109,7 +110,8 @@ public class GolemBehaviour : EnemyBehaviour
                 break;
         }
 
-        if (enemy.state == EnemyAI.EnemyState.Idle)
+       
+        if (enemy.state == EnemyAI.EnemyState.Idle || enemy.state == EnemyAI.EnemyState.None)
             afterAction();
     }
 
@@ -117,5 +119,15 @@ public class GolemBehaviour : EnemyBehaviour
     {
         enemy.ChangeState(EnemyAI.EnemyState.Dodge);
         reactive(view, player, enemy, afterAction);
+    }
+    void IfMeleeDodgeAction(TPResolutionView view, Player player, EnemyAI enemy, Action afterAction)
+    {
+        if (player.GetActiveModel().chosenWeapon.type == Weapon.WeaponType.Melee)
+            DodgeAction(view, player, enemy, afterAction);
+        else
+        {
+            enemy.ChangeState(EnemyAI.EnemyState.None);
+            reactive(view, player, enemy, afterAction);
+        }
     }
 }

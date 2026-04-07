@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3980f166b777f5044b1a99749f531a6f, type: 3}
   m_Name: Unarmed
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   Power:
     rid: 2009465782472278088
   strike:

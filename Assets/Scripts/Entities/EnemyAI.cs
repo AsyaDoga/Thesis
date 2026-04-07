@@ -33,6 +33,7 @@ public class EnemyAI : Player
 
     public enum EnemyState
     {
+        None,
         Idle,
         Deciding,
         WalkIntoBaseContact,
