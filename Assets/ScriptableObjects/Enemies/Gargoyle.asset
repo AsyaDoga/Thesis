@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8eaacc43a696e0c49a579e9dd4825792, type: 3}
   m_Name: Gargoyle
   m_EditorClassIdentifier: 
-  sprite: {fileID: 21300000, guid: d79ddbf6455e05040913631a9b8c3497, type: 3}
+  sprite: {fileID: 21300000, guid: 6f51e9e7f3fbb9d44b78a240626a4b3c, type: 3}
   roles: 00000000
   size: 0
   Stamina: 2
@@ -26,7 +26,8 @@ MonoBehaviour:
   Armor: 5
   HP: 1
   Morale: 20
-  weapons: []
+  weapons:
+  - {fileID: 11400000, guid: c7db45428cfc7a0469480d6e9706c95c, type: 2}
   targetPriorityActive: 2
   targetPriorityReactive: 0
   behaviour:

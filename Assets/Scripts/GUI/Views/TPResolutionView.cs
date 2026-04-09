@@ -110,7 +110,7 @@ public class TPResolutionView : AView
     void PerformAttack(Player attackingPlayer, Player defendingPlayer)
     {
         bool inLoS = true; // TODO
-        bool isCorrectTarget = defendingPlayer.activeCharacterIndex == attackingPlayer.relatedCharacterIndex;
+        bool isCorrectTarget = defendingPlayer.IsOneOfTheActiveCharacters(attackingPlayer.relatedCharacterIndex);
         bool isEnemy = attackingPlayer.GetType() == typeof(EnemyAI);
         bool isDefendingEnemy = defendingPlayer.GetType() == typeof(EnemyAI);
         string attackingName = attackingPlayer.GetActiveModel().character.name;

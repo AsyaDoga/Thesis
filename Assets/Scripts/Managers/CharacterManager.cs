@@ -32,10 +32,10 @@ public partial class CharacterManager : MonoBehaviour
 
     public enum Faction
     {
-        SandKingdom,
         EmpireofSoga,
-        CoalitionofThenion,
         HelianLeague,
+        CoalitionofThenion,
+        SandKingdom,
         Neutral,
     }
 }

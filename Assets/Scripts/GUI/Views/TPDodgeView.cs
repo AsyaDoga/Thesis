@@ -20,17 +20,15 @@ public class TPDodgeView : TacticalPhaseView
     protected override void ButtonAction(PlayerPic pic, int index)
     {
         base.ButtonAction(pic, index);
+        Player player = gameManager.players[GetCurrentPlayerIndex()];
 
-        if (isReaction() && gameManager.isPvP)
-            UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPActionView>(), false, true));
-        else
-            UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPResolutionView>(), false, true));
+        SetNextScreen();
 
         playerModels.HandleSelection(pic);
         CheckForNextScreen();
 
-        gameManager.players[GetCurrentPlayerIndex()].SetRelatedCharacter(index);
-        gameManager.players[GetCurrentPlayerIndex()].SetAction(Player.PlayerAction.Dodge);
+        player.SetRelatedCharacter(index);
+        player.SetAction(Player.PlayerAction.Dodge);
     }
 
     protected override List<Model> Modify(List<Model> list)

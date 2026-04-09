@@ -81,7 +81,7 @@ class GargoyleBehaviour : EnemyBehaviour
         switch(enemy.state)
         {
             case EnemyAI.EnemyState.Idle:
-                if (player.relatedCharacterIndex != enemy.activeCharacterIndex ||
+                if (!enemy.IsOneOfTheActiveCharacters(player.relatedCharacterIndex) ||
                     player.action != Player.PlayerAction.Attack)
                     break;
                

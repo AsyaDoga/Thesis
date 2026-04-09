@@ -9,9 +9,12 @@ public class PlayerPic : MonoBehaviour
     [SerializeField] Image image;
     [SerializeField] GameObject selectedObj;
 
-    public void Initialize(Sprite sprite, System.Action buttonAction = null)
+    [HideInInspector] public int index;
+
+    public void Initialize(Sprite sprite, System.Action buttonAction = null, int index = 0)
     {
         image.sprite = sprite;
+        this.index = index;
         SetSelected(false);
         button.onClick.RemoveAllListeners();
         if (buttonAction != null) button.onClick.AddListener(() => buttonAction());

@@ -33,15 +33,16 @@ public class TPReactionView : TacticalPhaseView
     {
         base.ButtonAction(pic, index);
 
-        // TODO handle more than 1 character selection and save them
         playerModels.HandleSelection(pic);
 
         if (playerModels.HasChosenAtLeastOne())
-            UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPReactionView2>()));
-
-        Player player = gameManager.players[GetCurrentPlayerIndex()];
-        player.SetActiveCharacter(index);
-        player.GetActiveModel().ChangeActivationPoints(-1);
+            UIManager.OverrideNextButton(delegate
+            {
+                Player player = gameManager.players[GetCurrentPlayerIndex()];
+                player.AddActiveCharacter(index);
+                player.GetActiveModel().ChangeActivationPoints(-1);
+                UIManager.Show(UIManager.GetView<TPReactionView2>());
+            });        
     }
 
     protected override List<Model> Modify(List<Model> list)
@@ -49,7 +50,9 @@ public class TPReactionView : TacticalPhaseView
         List<Model> result = new List<Model>();
         foreach (Model m in list)
         {
-            if (m.currentActivationPoints > 0 && m.state != Model.State.INCAPACITATED)
+            if (m.currentActivationPoints > 0 && 
+                m.state != Model.State.INCAPACITATED &&
+                !m.isActivated)
                 result.Add(m);
         }
         return result;

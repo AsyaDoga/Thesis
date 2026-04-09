@@ -12,10 +12,9 @@ public class EnemyAI : Player
     {
         Initialize();
 
-        party = new List<Model> { new Model(character)};
+        party = new List<Model> { new Model(character, 0)};
 
         leaderIndex = 0;
-        activeCharacterIndex = 0;
 
         state = EnemyState.Idle;
     }

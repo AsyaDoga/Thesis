@@ -31,7 +31,7 @@ public class TPActivationView : TacticalPhaseView
         base.ButtonAction(pic, index);
 
         Player player = gameManager.players[GetCurrentPlayerIndex()];
-        player.SetActiveCharacter(index);
+        player.AddActiveCharacter(index);
         player.GetActiveModel().ChangeActivationPoints(-1);
 
         playerModels.HandleSelection(pic);

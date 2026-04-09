@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class Model 
 {
+    public int index;
     public Character character { private set; get; }
     public Weapon chosenWeapon { private set; get; }
     public State state { private set; get; }
@@ -13,21 +14,22 @@ public class Model
     public int wounds { private set; get; }
 
     public int strikeValue;
+
+    public bool isActivated {  private set; get; }
+
     public int currentActivationPoints { private set; get; }
+    public void SetActivated(bool activated) { isActivated = activated; }
 
+    public void SetWeapon(Weapon weapon) { chosenWeapon = weapon; }
 
-    public Model(Character character)
+    public Model(Character character, int index)
     {
         this.character = character;
+        this.index = index;
         ResetActivationPoints();
         wounds = 0;
         HP = character.HP;
     }
-    public void SetWeapon(Weapon weapon)
-    {
-        chosenWeapon = weapon;
-    }
-
     public void ResetActivationPoints()
     {
         currentActivationPoints = state == State.INCAPACITATED ? 0 : character.Stamina;

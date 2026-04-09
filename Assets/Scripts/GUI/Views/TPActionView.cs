@@ -28,6 +28,8 @@ public class TPActionView : ViewWithPic
         base.DoShow(args);
 
         assistButton.enabled = gameManager.players[GetActivePlayerIndex()].party.Count > 1;
+
+        gameManager.players[GetReactivePlayerIndex()].ResetActivations();
     }
 
     protected override Player GetCurrentPlayer()

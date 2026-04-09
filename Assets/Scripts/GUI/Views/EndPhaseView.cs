@@ -26,7 +26,7 @@ public class EndPhaseView : AView
 
         int i = 0;
         foreach (Player p in gameManager.players)
-            if (p.isOutOfGame())
+            if (p.IsOutOfGame())
             {
                 text.text = (p.GetType() == typeof(EnemyAI) ? p.GetLeader().character.name : "Player " + (i + 1)) + " lost the game.";
                 i++;

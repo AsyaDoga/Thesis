@@ -1,5 +1,6 @@
 
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using TMPro;
 using UnityEngine;
@@ -86,5 +87,13 @@ public class Carousel : MonoBehaviour
     public bool HasChosenAtLeastOne()
     {
         return chosenPicCount > 0;
+    }
+    public List<PlayerPic> GetSelectedPics()
+    {
+        List<PlayerPic> list = new List<PlayerPic>();
+        foreach (Transform child in contentArea)
+            if (child.GetComponent<PlayerPic>().IsSelected())
+                list.Add(child.GetComponent<PlayerPic>());
+        return list;
     }
 }

@@ -5,6 +5,8 @@ using UnityEngine.Rendering;
 
 public class PartySelectionView : PartySelectionTutorialView
 {
+    List<List<Character>> characters;
+
     public override void DoShow(object args)
     {
         base.DoShow(args);
@@ -12,6 +14,20 @@ public class PartySelectionView : PartySelectionTutorialView
 
         if (!gameManager.isPvP)
             EnemyAction();
+
+        characters = new List<List<Character>>();
+        foreach (Player p in gameManager.players)
+            characters.Add(new List<Character>());
+
+        UIManager.OverrideNextButton(delegate
+        {
+            for (int i = 0; i < gameManager.players.Length; i++)
+                if (gameManager.players[i].GetType() != typeof(EnemyAI))
+                    for (int j = 0; j < characters.Count; j++)
+                        gameManager.players[i].AddCharacter(new Model(characters[i][j], j));
+
+            UIManager.ShowNext();
+        });
     }
     protected override Character[] GetCharactersToShow(int playerIndex)
     {
@@ -28,8 +44,8 @@ public class PartySelectionView : PartySelectionTutorialView
         bool isAdding = player.GetComponent<Carousel>().HandleSelection(pic, true);
         CheckForNextScreen();
 
-        if (isAdding) gameManager.players[playerIndex].AddCharacter(new Model(character));
-        else gameManager.players[playerIndex].RemoveCharacter(new Model(character));
+        if (isAdding) characters[playerIndex].Add(character); 
+        else characters[playerIndex].Remove(character); 
     }
 
     void EnemyAction()

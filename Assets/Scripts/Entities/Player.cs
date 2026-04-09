@@ -14,6 +14,8 @@ public class Player : MonoBehaviour
     [HideInInspector] public int activeCharacterIndex { protected set; get; }
     [HideInInspector] public int relatedCharacterIndex { protected set; get; }
 
+    [HideInInspector] public List<int> activeCharacters { protected set; get; }
+
 
     protected int leaderIndex;
     protected int deploymentArea;
@@ -27,9 +29,10 @@ public class Player : MonoBehaviour
     public Player(List<Character> characters)
     {
         party = new List<Model>();
+        int i = 0;
         foreach (Character c in characters)
         {
-            party.Add(new Model(c));
+            party.Add(new Model(c, i++));
         }
 
         leaderIndex = 0;
@@ -42,59 +45,43 @@ public class Player : MonoBehaviour
         ResetRound();
     }
 
-    public void SetFaction(CharacterManager.Faction faction)
-    {
-        this.faction = faction;
-    }
-    public void SetLeader(int leaderIndex)
-    {
-        this.leaderIndex = leaderIndex;
-    }
-    public void SetDeploymentArea(int areaIndex)
-    {
-        deploymentArea = areaIndex;
-        deploymentArea = areaIndex;
-    }
+    public void SetFaction(CharacterManager.Faction faction) { this.faction = faction;}
+    public void SetLeader(int leaderIndex) { this.leaderIndex = leaderIndex;}
+    public void SetDeploymentArea(int areaIndex) { deploymentArea = areaIndex;}
+    public void SetMovement(PlayerMovement movement) { this.movement = movement; }
+    public void SetAction(PlayerAction action) { this.action = action; }
     public void AddCharacter(Model character)
     {
         if (party == null) party = new List<Model>();
 
         party.Add(character);
     }
-    public void RemoveCharacter(Model character)
+    public void RemoveCharacter(Model character) { party.Remove(character);}
+    public Model GetLeader() { return party[leaderIndex];} 
+    public void SetActiveCharacter(int index) { activeCharacterIndex = index;}
+    public Model GetActiveModel() { return party[activeCharacterIndex];}
+    public bool IsOneOfTheActiveCharacters(int index) { return activeCharacters.Contains(index);}
+    public void SetRelatedCharacter(int index) { relatedCharacterIndex = index;}
+    public void AddActiveCharacter(int index) 
     {
-        party.Remove(character);
-    }
-    public Model GetLeader()
-    {
-        return party[leaderIndex];
-    }
-    public Model GetActiveModel()
-    {
-        return party[activeCharacterIndex];
-    }
-    public void SetMovement(PlayerMovement movement)
-    {
-        this.movement = movement;
-    }
-    public void SetAction(PlayerAction action)
-    {
-        this.action = action;
+        SetActiveCharacter(index);
+        activeCharacters.Add(index);
+        GetActiveModel().SetActivated(true);
     }
 
-    public void SetActiveCharacter(int index)
-    {
-       activeCharacterIndex = index;
-    }
-    public void SetRelatedCharacter(int index)
-    {
-        relatedCharacterIndex = index;
-    }
     public virtual void ResetRound()
     {
         SetAction(PlayerAction.None);
         SetActiveCharacter(-1);
         SetRelatedCharacter(-1);
+        activeCharacters = new List<int>();
+        ResetActivations();
+    }
+
+    public virtual void ResetActivations()
+    {
+        foreach (Model m in party)
+            m.SetActivated(false);
     }
 
     public int GetTotalActivationPoints()
@@ -106,7 +93,7 @@ public class Player : MonoBehaviour
         return totalActivationPoints;
     }
 
-    public bool isOutOfGame()
+    public bool IsOutOfGame()
     {
         bool modelsLeft = false;
         foreach(Model m in party)
@@ -114,13 +101,17 @@ public class Player : MonoBehaviour
                 modelsLeft = true;
         return !modelsLeft;
     }
-    public bool hasActivatableModel()
+    public bool HasActivatableModel()
     {
         bool hasActivatable = false;
         foreach (Model m in party)
             if (m.state != Model.State.INCAPACITATED && m.currentActivationPoints > 0)
                 hasActivatable = true;
         return hasActivatable;
+    }
+    public bool CanStillReact()
+    {
+        return activeCharacters.Count < party.Count;
     }
 
     public enum PlayerAction

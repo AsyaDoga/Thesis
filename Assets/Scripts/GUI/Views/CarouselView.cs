@@ -20,6 +20,7 @@ public abstract class CarouselView : AView
 
         UIManager.ActivateNextButton(IsAmountOfActionTakenEnough(checkedCount));
     }
+
     protected virtual bool IsAmountOfActionTakenEnough(int actionCount)
     {
         return GetPlayerCount() == actionCount;

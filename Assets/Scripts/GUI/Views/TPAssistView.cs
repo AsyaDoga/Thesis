@@ -26,16 +26,15 @@ public class TPAssistView : TacticalPhaseView
     {
         base.ButtonAction(pic, index);
 
-        if (isReaction() && gameManager.isPvP)
-            UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPActionView>(), false, true));
-        else
-            UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPResolutionView>(), false, true));
+        Player player = gameManager.players[GetCurrentPlayerIndex()];
+
+        SetNextScreen();
 
         playerModels.HandleSelection(pic);
         CheckForNextScreen();
 
-        gameManager.players[GetCurrentPlayerIndex()].SetRelatedCharacter(index);
-        gameManager.players[GetCurrentPlayerIndex()].SetAction(Player.PlayerAction.Assist);
+        player.SetRelatedCharacter(index);
+        player.SetAction(Player.PlayerAction.Assist);
     }
     protected override List<Model> Modify(List<Model> list)
     {
