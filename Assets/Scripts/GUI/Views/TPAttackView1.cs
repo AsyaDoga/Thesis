@@ -27,7 +27,7 @@ public class TPAttackView1 : TacticalPhaseView
         CheckForNextScreen();
 
         gameManager.players[GetCurrentPlayerIndex()].SetRelatedCharacter(index);
-        gameManager.players[GetCurrentPlayerIndex()].SetAction(Player.PlayerAction.Attack);
+        gameManager.players[GetCurrentPlayerIndex()].GetActiveModel().SetAction(Model.PlayerAction.Attack);
     }
 
     protected override List<Model> Modify(List<Model> list)

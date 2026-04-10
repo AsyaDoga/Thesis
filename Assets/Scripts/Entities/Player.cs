@@ -8,7 +8,6 @@ public class Player : MonoBehaviour
     [HideInInspector] public CharacterManager.Faction faction { protected set; get; }
     [HideInInspector] public List<Model> party { protected set; get; }
 
-    [HideInInspector] public PlayerAction action { protected set; get; }
     [HideInInspector] public PlayerMovement movement { protected set; get; }
 
     [HideInInspector] public int activeCharacterIndex { protected set; get; }
@@ -49,7 +48,6 @@ public class Player : MonoBehaviour
     public void SetLeader(int leaderIndex) { this.leaderIndex = leaderIndex;}
     public void SetDeploymentArea(int areaIndex) { deploymentArea = areaIndex;}
     public void SetMovement(PlayerMovement movement) { this.movement = movement; }
-    public void SetAction(PlayerAction action) { this.action = action; }
     public void AddCharacter(Model character)
     {
         if (party == null) party = new List<Model>();
@@ -71,7 +69,8 @@ public class Player : MonoBehaviour
 
     public virtual void ResetRound()
     {
-        SetAction(PlayerAction.None);
+        foreach (Model m in party)
+            m.SetAction(Model.PlayerAction.None);
         SetActiveCharacter(-1);
         SetRelatedCharacter(-1);
         activeCharacters = new List<int>();
@@ -113,14 +112,18 @@ public class Player : MonoBehaviour
     {
         return activeCharacters.Count < party.Count;
     }
-
-    public enum PlayerAction
+    public void CheckForBrokenMorale()
     {
-        None,
-        Assist,
-        Dodge,
-        Attack,
+        int aliveModelsCount = 0;
+        foreach (Model m in party)
+            if (m.state != Model.State.DEAD) aliveModelsCount++;
+
+        if (aliveModelsCount < (party.Count / 2.0f))
+            foreach (Model m in party)
+                if (m.state != Model.State.DEAD && m.state != Model.State.INCAPACITATED)
+                    m.SetState(Model.State.PANICKED);
     }
+    
     public enum PlayerMovement
     {
         Idle,

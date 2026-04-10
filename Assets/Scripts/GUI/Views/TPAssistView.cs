@@ -34,7 +34,7 @@ public class TPAssistView : TacticalPhaseView
         CheckForNextScreen();
 
         player.SetRelatedCharacter(index);
-        player.SetAction(Player.PlayerAction.Assist);
+        player.GetActiveModel().SetAction(Model.PlayerAction.Assist);
     }
     protected override List<Model> Modify(List<Model> list)
     {

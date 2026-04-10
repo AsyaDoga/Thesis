@@ -65,7 +65,7 @@ public class GolemBehaviour : EnemyBehaviour
         {
             case EnemyAI.EnemyState.Idle:
                 if (!enemy.IsOneOfTheActiveCharacters(player.relatedCharacterIndex) ||
-                        player.action != Player.PlayerAction.Attack)
+                        player.GetActiveModel().action != Model.PlayerAction.Attack)
                     break;
 
                 enemy.ChangeState(EnemyAI.EnemyState.Deciding);
@@ -95,7 +95,7 @@ public class GolemBehaviour : EnemyBehaviour
                 }           
                 return;
             case EnemyAI.EnemyState.Dodge:
-                enemy.SetAction(Player.PlayerAction.Dodge);
+                enemy.GetActiveModel().SetAction(Model.PlayerAction.Dodge);
                 enemy.ChangeState(EnemyAI.EnemyState.MoveTowardsAttacker);
                 reactive(view, player, enemy, afterAction);
                 break;
@@ -105,7 +105,7 @@ public class GolemBehaviour : EnemyBehaviour
                 enemy.ChangeState(EnemyAI.EnemyState.Idle);
                 break;
             case EnemyAI.EnemyState.MeleeAttack:
-                enemy.SetAction(Player.PlayerAction.Attack);
+                enemy.GetActiveModel().SetAction(Model.PlayerAction.Attack);
                 enemy.ChangeState(EnemyAI.EnemyState.Idle);
                 break;
         }

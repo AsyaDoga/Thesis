@@ -28,7 +28,7 @@ public class TPDodgeView : TacticalPhaseView
         CheckForNextScreen();
 
         player.SetRelatedCharacter(index);
-        player.SetAction(Player.PlayerAction.Dodge);
+        player.GetActiveModel().SetAction(Model.PlayerAction.Dodge);
     }
 
     protected override List<Model> Modify(List<Model> list)

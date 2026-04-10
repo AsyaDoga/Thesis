@@ -82,7 +82,7 @@ class GargoyleBehaviour : EnemyBehaviour
         {
             case EnemyAI.EnemyState.Idle:
                 if (!enemy.IsOneOfTheActiveCharacters(player.relatedCharacterIndex) ||
-                    player.action != Player.PlayerAction.Attack)
+                    player.GetActiveModel().action != Model.PlayerAction.Attack)
                     break;
                
                 enemy.ChangeState(EnemyAI.EnemyState.Deciding);
@@ -110,7 +110,7 @@ class GargoyleBehaviour : EnemyBehaviour
                 });
                 break;
             case EnemyAI.EnemyState.Dodge:              
-                enemy.SetAction(Player.PlayerAction.Dodge);
+                enemy.GetActiveModel().SetAction(Model.PlayerAction.Dodge);
                 if (isNextActionMove)
                 {
                     enemy.ChangeState(EnemyAI.EnemyState.MoveTowardsAttacker);

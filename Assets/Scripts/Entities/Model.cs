@@ -8,6 +8,8 @@ public class Model
     public int index;
     public Character character { private set; get; }
     public Weapon chosenWeapon { private set; get; }
+    public PlayerAction action { protected set; get; }
+
     public State state { private set; get; }
 
     public int HP { private set; get; }
@@ -19,8 +21,9 @@ public class Model
 
     public int currentActivationPoints { private set; get; }
     public void SetActivated(bool activated) { isActivated = activated; }
-
     public void SetWeapon(Weapon weapon) { chosenWeapon = weapon; }
+    public void SetAction(PlayerAction action) { this.action = action; }
+    public void SetState(State newState) { state = newState; }
 
     public Model(Character character, int index)
     {
@@ -38,6 +41,7 @@ public class Model
     {
         currentActivationPoints += change;
     }
+
     public State AddWound()
     {
         HP--;
@@ -47,7 +51,13 @@ public class Model
             state = State.DEAD;
         return state;
     }
-
+    public enum PlayerAction
+    {
+        None,
+        Assist,
+        Dodge,
+        Attack,
+    }
     public enum State
     {
         IDLE,

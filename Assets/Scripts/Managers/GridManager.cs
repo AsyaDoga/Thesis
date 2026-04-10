@@ -11,7 +11,7 @@ public class GridManager : MonoBehaviour
     private Sizes[] availableAreas;
     private const int GRID_LENGTH = 100;
     private const int GRID_WIDTH = 100;
-    private const int PIECE_MULTIPLIER = 5;
+    private const int PIECE_MULTIPLIER = 8;
 
     private ArrayList pieces;
     private int fullArea;
