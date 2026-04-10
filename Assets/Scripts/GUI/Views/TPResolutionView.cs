@@ -26,19 +26,25 @@ public class TPResolutionView : AView
         UIManager.ActivateNextButton(false);
         UIManager.ActivateBackButton(false);
 
-        int totalActivationPoints = gameManager.players[gameManager.activePlayerIndex].GetTotalActivationPoints();
-        bool isNextTurnEnemy = gameManager.IsCurrentPlayerEnemy() && totalActivationPoints > 0;
-        UIManager.OverrideNextButton(() => UIManager.Show(isNextTurnEnemy ? ( totalActivationPoints > 0 ? 
-                                                                            UIManager.GetView<TPMovementView>() :
-                                                                            UIManager.GetView<EndPhaseView>() ) :
-                                                         (gameManager.IsCurrentPlayerEnemy() ? 
-                                                                            UIManager.GetView<EndPhaseView>() :
-                                                                            UIManager.GetView<TPResolutionEndView>())));
+        UIManager.OverrideNextButton(NextAction());
 
         state = State.IDLE;
         infoText.text = "";
         CleanContainer();
         Calculate();
+    }
+
+    System.Action NextAction()
+    {
+        int totalActivationPoints = gameManager.players[gameManager.activePlayerIndex].GetTotalActivationPoints();
+        bool isNextTurnEnemy = gameManager.IsCurrentPlayerEnemy() && totalActivationPoints > 0;
+
+        return () => UIManager.Show(isNextTurnEnemy ? (totalActivationPoints > 0 ?
+                                                                            UIManager.GetView<TPMovementView>() :
+                                                                            UIManager.GetView<EndPhaseView>()) :
+                                                         (gameManager.IsCurrentPlayerEnemy() ?
+                                                                            UIManager.GetView<EndPhaseView>() :
+                                                                            UIManager.GetView<TPResolutionEndView>()));
     }
 
     void Calculate()
@@ -49,7 +55,6 @@ public class TPResolutionView : AView
         if (gameManager.isPvP)
         {
             PlayerDecision(activePlayer, reactivePlayer);
-            //PlayerDecision(reactivePlayer, activePlayer, true);
         }
         else
         {
@@ -74,6 +79,25 @@ public class TPResolutionView : AView
         switch (player.action)
         {
             case Player.PlayerAction.Attack:
+
+                bool isCorrectTarget = otherPlayer.IsOneOfTheActiveCharacters(player.relatedCharacterIndex);
+                bool isEnemy = player.GetType() == typeof(EnemyAI);
+                bool isDefendingEnemy = otherPlayer.GetType() == typeof(EnemyAI);
+
+                if (isCorrectTarget &&
+                    otherPlayer.action == Player.PlayerAction.Attack)
+                {
+                    PerformConfrontation(player, otherPlayer, isEnemy, isDefendingEnemy);
+                    return;
+                }
+                else
+                {
+                    UIManager.OverrideNextButton(delegate
+                    {
+                        PerformAttack(otherPlayer, player);
+                        UIManager.OverrideNextButton(NextAction());
+                    });
+                }
                 PerformAttack(player, otherPlayer);
                 break;
             case Player.PlayerAction.Assist:
@@ -116,15 +140,9 @@ public class TPResolutionView : AView
         string attackingName = attackingPlayer.GetActiveModel().character.name;
         string defendingName = defendingPlayer.GetActiveModel().character.name;
 
+        infoText.text = attackingName + " is attacking. " + (isEnemy ? "" : "Roll to decide whether it's successful.");
 
-        if (isCorrectTarget &&
-            defendingPlayer.action == Player.PlayerAction.Attack)
-        {
-            PerformConfrontation(attackingPlayer, defendingPlayer, isEnemy, isDefendingEnemy);
-            return;
-        }
 
-        infoText.text = attackingName + " is attacking. " + ( isEnemy ? "" : "Roll to decide whether it's successful.");
         List<Hit> hits = CalculateHits(attackingPlayer, isEnemy);
 
         Utility.Instance.DoActionWaitUntil(() => state == State.CALCULATING_HIT_DONE,
@@ -133,6 +151,7 @@ public class TPResolutionView : AView
                 if (hits.Count == 0)
                 {
                     infoText.text = attackingName + " failed to attack!";
+                    state = State.ATTACK_DONE;
                     UIManager.ActivateNextButton(true);
                     return;
                 }
@@ -222,7 +241,7 @@ public class TPResolutionView : AView
         ResolutionDiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
         rde.Initialize(attackingModel.character.sprite, rolls, delegate
         {
-            state = State.APPLYING_DAMAGE_DONE;
+            state = State.ATTACK_DONE;
 
             int wounds = 0;
             for (int i = 0; i < rolls; i++)
@@ -306,7 +325,7 @@ public class TPResolutionView : AView
                 if (wins[1] > 0) //both critical hit
                 {
                     infoText.text = "Both of them were critical hits so you will both hit. \n Roll to apply damage.";
-                    Utility.Instance.DoActionWaitUntil(() => state == State.APPLYING_DAMAGE_DONE, delegate
+                    Utility.Instance.DoActionWaitUntil(() => state == State.ATTACK_DONE, delegate
                     {
                         infoText.text = "Now the other player.";
                         ApplyDamage(reactivePlayer.GetActiveModel().chosenWeapon.GetWeaponPower(reactivePlayer), reactivePlayer.GetActiveModel(), activePlayer.GetActiveModel(), wins[1], isDefendingEnemy);
@@ -344,7 +363,7 @@ public class TPResolutionView : AView
         DODGING,
         DODGING_DONE,
         APPLYING_DAMAGE,
-        APPLYING_DAMAGE_DONE,
+        ATTACK_DONE,
         CONFRONTING,
         CONFRONTING_DONE,
     }
