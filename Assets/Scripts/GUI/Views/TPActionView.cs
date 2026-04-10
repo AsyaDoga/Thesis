@@ -27,7 +27,7 @@ public class TPActionView : ViewWithPic
 
         base.DoShow(args);
 
-        assistButton.enabled = gameManager.players[GetActivePlayerIndex()].party.Count > 1;
+        assistButton.enabled = gameManager.players[GetActivePlayerIndex()].HasModelOtherThanCurrent();
 
         gameManager.players[GetReactivePlayerIndex()].ResetActivations();
     }

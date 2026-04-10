@@ -23,7 +23,7 @@ public class PartySelectionView : PartySelectionTutorialView
         {
             for (int i = 0; i < gameManager.players.Length; i++)
                 if (gameManager.players[i].GetType() != typeof(EnemyAI))
-                    for (int j = 0; j < characters.Count; j++)
+                    for (int j = 0; j < characters[i].Count; j++)
                         gameManager.players[i].AddCharacter(new Model(characters[i][j], j));
 
             UIManager.ShowNext();

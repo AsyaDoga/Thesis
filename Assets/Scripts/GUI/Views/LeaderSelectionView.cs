@@ -11,6 +11,7 @@ public class LeaderSelectionView : LeaderSelectionTutorialView
     {
         base.DoShow(args);
         UIManager.ActivateNextButton(false);
+        UIManager.ActivateBackButton(false);
     }
     protected override Model[] GetLeaderSelections(int playerIndex)
     {

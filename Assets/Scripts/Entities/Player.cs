@@ -108,6 +108,14 @@ public class Player : MonoBehaviour
                 hasActivatable = true;
         return hasActivatable;
     }
+    public bool HasModelOtherThanCurrent()
+    {
+        bool has = false;
+        foreach (Model m in party)
+            if (m.state != Model.State.DEAD && m != GetActiveModel())
+                has = true;
+        return has;
+    }
     public bool CanStillReact()
     {
         return activeCharacters.Count < party.Count;

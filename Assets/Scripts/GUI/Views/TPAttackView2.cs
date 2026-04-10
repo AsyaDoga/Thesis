@@ -34,7 +34,9 @@ public class TPAttackView2 : ViewWithPic
                 ebtn.SetAction(delegate
                 {
                     GetCurrentPlayer().GetActiveModel().SetWeapon(weapon);
-                    UIManager.Show(UIManager.GetView<TPAttackView4>());
+                    UIManager.Show(GetCurrentPlayer().HasModelOtherThanCurrent() ? 
+                                                    UIManager.GetView<TPAttackView5>() : 
+                                                    UIManager.GetView<TPAttackView4>());
                 });
         }
     }

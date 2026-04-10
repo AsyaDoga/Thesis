@@ -12,7 +12,11 @@ public abstract class TacticalPhaseView : CarouselView
         base.DoShow(args);
         UIManager.ActivateNextButton(false);
 
-        currentPlayer.Initialize(gameManager.players[GetCurrentPlayerIndex()].GetLeader().character.sprite);
+        // TODO change here to current player, not leader
+        Player p = gameManager.players[GetCurrentPlayerIndex()];
+
+        currentPlayer.Initialize(p.activeCharacterIndex >= 0 ?
+                        p.GetActiveModel().character.sprite : p.GetLeader().character.sprite);
 
         List<Model> playerCharacters = Modify(gameManager.players[GetShownPlayerIndex()].party);
 
@@ -26,7 +30,7 @@ public abstract class TacticalPhaseView : CarouselView
             }, playerCharacters[a].index); 
         }
     }
-  
+
     protected virtual void SetNextScreen()
     {
         Player player = gameManager.players[GetCurrentPlayerIndex()];

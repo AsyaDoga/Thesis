@@ -176,7 +176,7 @@ public class TPResolutionView : AView
         bool isEnemy = attackingPlayer.GetType() == typeof(EnemyAI);
         bool isDefendingEnemy = defendingPlayer.GetType() == typeof(EnemyAI);
         string attackingName = attackingPlayer.GetActiveModel().character.name;
-        string defendingName = defendingPlayer.GetActiveModel().character.name;
+        string defendingName = defendingPlayer.activeCharacters.Count > 0 ? defendingPlayer.GetActiveModel().character.name : ""; 
 
         infoText.text = attackingName + " is attacking. " + (isEnemy ? "" : "Roll to decide whether it's successful.");
 
@@ -265,7 +265,7 @@ public class TPResolutionView : AView
 
         int weaponPower = attackingPlayer.GetActiveModel().chosenWeapon.GetWeaponPower(attackingPlayer);
         Model attackingModel = attackingPlayer.GetActiveModel();
-        Model attackedModel = attackedPlayer.GetActiveModel();
+        Model attackedModel = attackedPlayer.party[attackingPlayer.relatedCharacterIndex];
 
         infoText.text = (isEnemy ? attackingModel.character.name + " is rolling " : "Roll") + " for damage.";
 

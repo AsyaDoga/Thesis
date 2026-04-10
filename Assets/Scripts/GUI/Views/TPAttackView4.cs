@@ -27,6 +27,7 @@ public class TPAttackView4 : ViewWithPic
         UIManager.ActivateNextButton(true);
 
         int sta = GetCurrentPlayer().GetActiveModel().character.Stamina;
+
         int strikeValue = gameManager.isReacting ? 1 : GetCurrentPlayer().GetActiveModel().chosenWeapon.strike.Calculate(sta);
         GetCurrentPlayer().GetActiveModel().strikeValue = strikeValue;
 

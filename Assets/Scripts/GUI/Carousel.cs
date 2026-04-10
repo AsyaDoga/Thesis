@@ -69,15 +69,15 @@ public class Carousel : MonoBehaviour
             foreach (Transform child in contentArea)
             {
                 PlayerPic p = child.GetComponent<PlayerPic>();
-                if(p != pic)
+                if (p != pic)
                 {
                     if (p.IsSelected()) chosenPicCount--;
-                }     
-                p.SetSelected(false);
+                    p.SetSelected(false);
+                }
             }
         }
 
-        if (moreThanOne && pic.IsSelected()) chosenPicCount--;
+        if (pic.IsSelected()) chosenPicCount--;
 
         bool isAdding = !pic.IsSelected();
         pic.SetSelected(isAdding);

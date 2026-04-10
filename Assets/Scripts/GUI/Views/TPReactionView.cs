@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,6 +6,7 @@ using UnityEngine.UI;
 
 public class TPReactionView : TacticalPhaseView
 {
+    int chosenIndex;
     public override void Initialize()
     {
     }
@@ -15,7 +17,18 @@ public class TPReactionView : TacticalPhaseView
         base.DoShow(args);
 
         UIManager.ActivateNextButton(true);
-        UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPActionView>(), false, true));
+        UIManager.OverrideNextButton(delegate 
+        {
+            if (playerModels.HasChosenAtLeastOne())
+            {
+                Player player = gameManager.players[GetCurrentPlayerIndex()];
+                player.AddActiveCharacter(chosenIndex);
+                player.GetActiveModel().ChangeActivationPoints(-1);
+                UIManager.Show(UIManager.GetView<TPReactionView2>());
+            }
+            else
+                UIManager.Show(UIManager.GetView<TPActionView>());
+        });
 
         if (gameManager.IsCurrentPlayerEnemy())
             UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPResolutionView>()));
@@ -35,14 +48,7 @@ public class TPReactionView : TacticalPhaseView
 
         playerModels.HandleSelection(pic);
 
-        if (playerModels.HasChosenAtLeastOne())
-            UIManager.OverrideNextButton(delegate
-            {
-                Player player = gameManager.players[GetCurrentPlayerIndex()];
-                player.AddActiveCharacter(index);
-                player.GetActiveModel().ChangeActivationPoints(-1);
-                UIManager.Show(UIManager.GetView<TPReactionView2>());
-            });        
+        chosenIndex = index;
     }
 
     protected override List<Model> Modify(List<Model> list)

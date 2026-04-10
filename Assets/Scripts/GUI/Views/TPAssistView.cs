@@ -38,8 +38,8 @@ public class TPAssistView : TacticalPhaseView
     }
     protected override List<Model> Modify(List<Model> list)
     {
-        List<Model> result = list;
-        list.RemoveAt(gameManager.players[GetCurrentPlayerIndex()].activeCharacterIndex);
+        List<Model> result = new List<Model>(list);
+        result.RemoveAt(gameManager.players[GetCurrentPlayerIndex()].activeCharacterIndex);
         return result;
     }
 }

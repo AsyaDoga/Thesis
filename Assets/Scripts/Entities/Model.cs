@@ -17,12 +17,14 @@ public class Model
 
     public int strikeValue;
 
+    public int friendlyFireIndex;
+
     public bool isActivated {  private set; get; }
 
     public int currentActivationPoints { private set; get; }
     public void SetActivated(bool activated) { isActivated = activated; }
     public void SetWeapon(Weapon weapon) { chosenWeapon = weapon; }
-    public void SetAction(PlayerAction action) { this.action = action; }
+    public void SetAction(PlayerAction action) { this.action = action; friendlyFireIndex = 0; }
     public void SetState(State newState) { state = newState; }
 
     public Model(Character character, int index)
@@ -32,6 +34,7 @@ public class Model
         ResetActivationPoints();
         wounds = 0;
         HP = character.HP;
+        friendlyFireIndex = 0;
     }
     public void ResetActivationPoints()
     {

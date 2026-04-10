@@ -25,7 +25,7 @@ public class TPReactionView2 : ViewWithPic
     public override void DoShow(object args)
     {
         base.DoShow(args);
-        assistButton.enabled = gameManager.players[GetReactivePlayerIndex()].party.Count > 1;
+        assistButton.enabled = gameManager.players[GetActivePlayerIndex()].HasModelOtherThanCurrent();
     }
 
     protected override Player GetCurrentPlayer()
