@@ -8,7 +8,7 @@ public class InitiativeCheckPlayer : MonoBehaviour
     [SerializeField] TextMeshProUGUI moraleObj;
     [SerializeField] PlayerPic playerPic;
 
-    public Dice dice;
+    public Dice20 dice;
 
     private int morale;
 
