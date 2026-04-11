@@ -12,6 +12,7 @@ public class ResolutionDiceElement : MonoBehaviour
     Dice20[] diceList;
     public void Initialize(Sprite sprite, int numberOfDice, Action afterAction, bool auto = false)
     {
+        Utility.Instance.CleanUp(diceContainer);
         playerPic.Initialize(sprite);
 
         diceList = new Dice20[numberOfDice];

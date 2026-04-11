@@ -24,7 +24,7 @@ public class Model
     public int currentActivationPoints { private set; get; }
     public void SetActivated(bool activated) { isActivated = activated; }
     public void SetWeapon(Weapon weapon) { chosenWeapon = weapon; }
-    public void SetAction(PlayerAction action) { this.action = action; friendlyFireIndex = 0; }
+    public void SetAction(PlayerAction action) { this.action = action; friendlyFireIndex = -1; }
     public void SetState(State newState) { state = newState; }
 
     public Model(Character character, int index)

@@ -197,6 +197,7 @@ public class TPResolutionView : AView
                 foreach (Hit hit in hits)
                     if (!hit.isCritical) nonCriticals++;
 
+
                 if (isCorrectTarget && nonCriticals > 0 &&
                     defendingPlayer.GetActiveModel().action == Model.PlayerAction.Dodge)
                 {
@@ -223,7 +224,7 @@ public class TPResolutionView : AView
                 }
                 else 
                 {
-                    ApplyDamage(attackingPlayer,defendingPlayer,hits.Count, isEnemy, isDone);
+                    ApplyDamage(attackingPlayer, defendingPlayer, hits.Count, isEnemy, isDone);
                 }
             });
     }
@@ -237,21 +238,53 @@ public class TPResolutionView : AView
         Model attackingModel = player.GetActiveModel();
 
         List<Hit> hitList = new List<Hit>();
+        int friendlyFireCount = 0;
 
         //attack rolls
         ResolutionDiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
         rde.Initialize(attackingModel.character.sprite, attackingModel.strikeValue, delegate
         {
-            state = State.CALCULATING_HIT_DONE;
+            if (state != State.FRIENDLY_FIRE)
+                state = State.CALCULATING_HIT_DONE;
+            else
+            {
+                infoText.text = "You hit an allied model. Roll to save.";
+                Model firedModel = player.party[attackingModel.friendlyFireIndex];
+                bool saved = true;
+
+                rde.Initialize(firedModel.character.sprite, friendlyFireCount, delegate
+                {
+                    infoText.text = saved ? "You saved!" : firedModel.character.name + " went into panic state!";
+                    Utility.Instance.DoActionAfter(1f, () => state = State.CALCULATING_HIT_DONE);
+                }, isEnemy);
+                Dice[] dice = rde.GetDice();
+                foreach(Dice d in dice)
+                {
+                    if (d.GetResult() > firedModel.character.Morale)
+                    {
+                        firedModel.SetState(Model.State.PANICKED);
+                        saved = false;
+                    }
+                }
+            }
         }, isEnemy);
-        Dice[] dice = rde.GetDice();
+        Dice[] dice = rde.GetDice();       
 
         for (int i = 0; i < dice.Length; i++)
         {           
             bool isAttackSuccesful = dice[i].GetResult() <= (player == gameManager.players[gameManager.activePlayerIndex] ? attackingModel.character.Offense : attackingModel.character.Defense);
             if (isAttackSuccesful)
             {
-                hitList.Add(new Hit { isCritical = dice[i].GetResult() == 1});
+                hitList.Add(new Hit { 
+                    isCritical = dice[i].GetResult() == 1,
+                });
+            }
+            if (dice[i].GetResult() > 16 && 
+                attackingModel.chosenWeapon.type == Weapon.WeaponType.Ranged &&
+                attackingModel.friendlyFireIndex >= 0)
+            {
+                friendlyFireCount++;
+                state = State.FRIENDLY_FIRE;
             }
         }
         
@@ -402,5 +435,7 @@ public class TPResolutionView : AView
         ATTACK_DONE,
         CONFRONTING,
         CONFRONTING_DONE,
+        FRIENDLY_FIRE,
+        FRIENDLY_FIRE_DONE,
     }
 }

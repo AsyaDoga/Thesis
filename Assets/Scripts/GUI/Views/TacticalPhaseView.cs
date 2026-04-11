@@ -12,9 +12,7 @@ public abstract class TacticalPhaseView : CarouselView
         base.DoShow(args);
         UIManager.ActivateNextButton(false);
 
-        // TODO change here to current player, not leader
         Player p = gameManager.players[GetCurrentPlayerIndex()];
-
         currentPlayer.Initialize(p.activeCharacterIndex >= 0 ?
                         p.GetActiveModel().character.sprite : p.GetLeader().character.sprite);
 
