@@ -131,6 +131,12 @@ public class Player : MonoBehaviour
                 if (m.state != Model.State.DEAD && m.state != Model.State.INCAPACITATED)
                     m.SetState(Model.State.PANICKED);
     }
+
+    public bool IsActiveModelPanicked()
+    {
+        return party[activeCharacterIndex].state == Model.State.PANICKED ||
+               party[activeCharacterIndex].state == Model.State.DEAD;
+    }
     
     public enum PlayerMovement
     {

@@ -14,7 +14,10 @@ public class TPActivationView : TacticalPhaseView
 
         base.DoShow(args);
 
-        UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPMovementView>()));
+        UIManager.OverrideNextButton(() => UIManager.Show(
+            gameManager.players[GetCurrentPlayerIndex()].GetActiveModel().state == Model.State.PANICKED ?
+            UIManager.GetView<PanickedView>() :
+            UIManager.GetView<TPMovementView>()));
     }
 
     protected override int GetCurrentPlayerIndex()
@@ -25,7 +28,10 @@ public class TPActivationView : TacticalPhaseView
     {
         return GetCurrentPlayerIndex();
     }
-
+    protected override bool ShowLeader()
+    {
+        return true;
+    }
     protected override void ButtonAction(PlayerPic pic, int index)
     {
         base.ButtonAction(pic, index);
@@ -42,7 +48,7 @@ public class TPActivationView : TacticalPhaseView
         List<Model> result = new List<Model>();
         foreach(Model m in list)
         {
-            if (m.currentActivationPoints > 0 && m.state != Model.State.INCAPACITATED)
+            if (m.currentActivationPoints > 0 && m.state != Model.State.INCAPACITATED && m.state != Model.State.DEAD)
                 result.Add(m);
         }
         return result;

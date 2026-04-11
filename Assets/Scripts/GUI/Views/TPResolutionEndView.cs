@@ -41,7 +41,7 @@ public class TPResolutionEndView : AView
         UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<EndPhaseView>()));
         UIManager.ActivateNextButton(noActivationPoints);
 
-        playerPic.Initialize(gameManager.players[gameManager.activePlayerIndex].GetActiveModel().character.sprite);
+        playerPic.Initialize(gameManager.players[gameManager.activePlayerIndex].GetLeader().character.sprite);
     }
 
     public override void DoHide()

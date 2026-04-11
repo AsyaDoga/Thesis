@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using TMPro;
@@ -79,12 +79,6 @@ public class TPResolutionView : AView
     void PlayerDecision(Player player, Player otherPlayer)
     {
         reactions = otherPlayer.activeCharacters;
-        bool isCorrectTarget = otherPlayer.IsOneOfTheActiveCharacters(player.relatedCharacterIndex);
-        if (isCorrectTarget)
-        {
-            otherPlayer.SetActiveCharacter(player.relatedCharacterIndex);
-            reactions.Remove(player.relatedCharacterIndex);
-        }
 
         switch (player.GetActiveModel().action)
         {
@@ -92,6 +86,12 @@ public class TPResolutionView : AView
 
                 bool isEnemy = player.GetType() == typeof(EnemyAI);
                 bool isDefendingEnemy = otherPlayer.GetType() == typeof(EnemyAI);
+                bool isCorrectTarget = otherPlayer.IsOneOfTheActiveCharacters(player.relatedCharacterIndex);
+                if (isCorrectTarget)
+                {
+                    otherPlayer.SetActiveCharacter(player.relatedCharacterIndex);
+                    reactions.Remove(player.relatedCharacterIndex);
+                }
 
                 if (isCorrectTarget && otherPlayer.GetActiveModel().action == Model.PlayerAction.Attack)
                 {
@@ -106,11 +106,12 @@ public class TPResolutionView : AView
                 infoText.text = "Nothing happened";
                 break;
             case Model.PlayerAction.Dodge:
-                if (isCorrectTarget && otherPlayer.GetActiveModel().action != Model.PlayerAction.Attack)
-                {
-                    state = State.IDLE;
-                    infoText.text = "Nothing happened";
-                }
+                state = State.IDLE;
+                infoText.text = "Nothing happened";
+                break;
+            case Model.PlayerAction.None:
+                state = State.IDLE;
+                infoText.text = "Nothing happened";
                 break;
         }
 
@@ -121,36 +122,49 @@ public class TPResolutionView : AView
     {
         foreach (int i in reactions)
         {
-            while (state != State.IDLE)
-                yield return new WaitForSeconds(0.1f);
-
-            state = State.DECIDING;
-            otherPlayer.SetActiveCharacter(i);
-            UIManager.ActivateNextButton(true);
-
-            UIManager.OverrideNextButton(delegate
+            if (state == State.IDLE)
             {
-                UIManager.ActivateNextButton(false);
+                state = State.DECIDING;
+                otherPlayer.SetActiveCharacter(i);
+                ReactivePlayerDecision(player, otherPlayer);
+                
+            }
+            else
+            {
+                while (state != State.IDLE)
+                    yield return new WaitForSeconds(0.1f);
 
-                switch (otherPlayer.GetActiveModel().action)
+                state = State.DECIDING;
+                otherPlayer.SetActiveCharacter(i);
+                UIManager.ActivateNextButton(true);
+
+                UIManager.OverrideNextButton(delegate
                 {
-                    case Model.PlayerAction.Attack:
-                        PerformAttack(otherPlayer, player);
-                        break;
-                    case Model.PlayerAction.Dodge:
-                        state = State.IDLE;
-                        break;
-                    case Model.PlayerAction.Assist:
-                        state = State.IDLE;
-                        break;
-                }
-            });                
+                    UIManager.ActivateNextButton(false);
+                    ReactivePlayerDecision(player, otherPlayer);
+                });
+            }         
         }
         Utility.Instance.DoActionWaitUntil(() => state == State.IDLE, delegate
         {
             UIManager.OverrideNextButton(NextAction());
             UIManager.ActivateNextButton(true);
         });
+    }
+    void ReactivePlayerDecision(Player player, Player otherPlayer)
+    {
+        switch (otherPlayer.GetActiveModel().action)
+        {
+            case Model.PlayerAction.Attack:
+                PerformAttack(otherPlayer, player);
+                break;
+            case Model.PlayerAction.Dodge:
+                state = State.IDLE;
+                break;
+            case Model.PlayerAction.Assist:
+                state = State.IDLE;
+                break;
+        }
     }
     int PerformDodge(Model dodgingModel, bool inLoS, int dodgeCount, bool isEnemy)
     {
@@ -254,6 +268,7 @@ public class TPResolutionView : AView
 
                 rde.Initialize(firedModel.character.sprite, friendlyFireCount, delegate
                 {
+                    //? NO DAMAGE AFTER THİS
                     infoText.text = saved ? "You saved!" : firedModel.character.name + " went into panic state!";
                     Utility.Instance.DoActionAfter(1f, () => state = State.CALCULATING_HIT_DONE);
                 }, isEnemy);
@@ -273,12 +288,6 @@ public class TPResolutionView : AView
         for (int i = 0; i < dice.Length; i++)
         {           
             bool isAttackSuccesful = dice[i].GetResult() <= (player == gameManager.players[gameManager.activePlayerIndex] ? attackingModel.character.Offense : attackingModel.character.Defense);
-            if (isAttackSuccesful)
-            {
-                hitList.Add(new Hit { 
-                    isCritical = dice[i].GetResult() == 1,
-                });
-            }
             if (dice[i].GetResult() > 16 && 
                 attackingModel.chosenWeapon.type == Weapon.WeaponType.Ranged &&
                 attackingModel.friendlyFireIndex >= 0)
@@ -286,6 +295,13 @@ public class TPResolutionView : AView
                 friendlyFireCount++;
                 state = State.FRIENDLY_FIRE;
             }
+            else if (isAttackSuccesful)
+            {
+                hitList.Add(new Hit { 
+                    isCritical = dice[i].GetResult() == 1,
+                });
+            }
+            
         }
         
         return hitList;

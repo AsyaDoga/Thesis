@@ -13,8 +13,8 @@ public abstract class TacticalPhaseView : CarouselView
         UIManager.ActivateNextButton(false);
 
         Player p = gameManager.players[GetCurrentPlayerIndex()];
-        currentPlayer.Initialize(p.activeCharacterIndex >= 0 ?
-                        p.GetActiveModel().character.sprite : p.GetLeader().character.sprite);
+        currentPlayer.Initialize(ShowLeader() ?
+                        p.GetLeader().character.sprite : p.GetActiveModel().character.sprite);
 
         List<Model> playerCharacters = Modify(gameManager.players[GetShownPlayerIndex()].party);
 
@@ -34,8 +34,11 @@ public abstract class TacticalPhaseView : CarouselView
         Player player = gameManager.players[GetCurrentPlayerIndex()];
 
         if (isReaction() && gameManager.isPvP)
-            UIManager.OverrideNextButton(() => UIManager.Show(player.CanStillReact() ? UIManager.GetView<TPReactionView>() :
-                                                                                       UIManager.GetView<TPActionView>(), false, true));
+            UIManager.OverrideNextButton(() => 
+            UIManager.Show(player.CanStillReact() ? UIManager.GetView<TPReactionView>() :
+                          (gameManager.players[GetActivePlayerIndex()].IsActiveModelPanicked() ?
+                                                                UIManager.GetView<TPResolutionView>() :
+                                                                UIManager.GetView<TPActionView>())));
         else
             UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPResolutionView>(), false, true));
     }
@@ -64,5 +67,11 @@ public abstract class TacticalPhaseView : CarouselView
     protected virtual List<Model> Modify(List<Model> list)
     {
         return list;
+    }
+    protected virtual bool ShowLeader()
+    {
+        Player p = gameManager.players[GetCurrentPlayerIndex()];
+        return p.activeCharacterIndex < 0;
+
     }
 }
