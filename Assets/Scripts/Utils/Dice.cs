@@ -44,8 +44,7 @@ public class Dice: MonoBehaviour
     }
     public int GetResult()
     {
-        return 17;
-        //return result;
+        return result;
     }
 
     protected virtual int GetMax()
