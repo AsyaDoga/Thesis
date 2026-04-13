@@ -140,7 +140,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -304,6 +304,7 @@ MonoBehaviour:
   button: {fileID: 2329343812616249801}
   image: {fileID: 2279666985827066363}
   selectedObj: {fileID: 497236738738622555}
+  index: 0
 --- !u!1 &8267658803992681730
 GameObject:
   m_ObjectHideFlags: 0

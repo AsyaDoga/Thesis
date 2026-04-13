@@ -17,6 +17,7 @@ public class Carousel : MonoBehaviour
     public RectTransform contentArea;
     public HorizontalLayoutGroup HLG;
     public RectTransform sampleListItem;
+    public RectTransform viewport;
 
     [Header("Page Settings")]
     public float swipeThreshold = 50f;
@@ -32,28 +33,66 @@ public class Carousel : MonoBehaviour
         Reset();
     }
 
+    Vector3 prevClick = Vector3.zero;
+    Vector3 nextClick = Vector3.zero;
+    int currentItem;
+
     void Update()
     {
-        int currentItem = Mathf.RoundToInt((0 - contentArea.localPosition.x / (sampleListItem.rect.width + HLG.spacing))); 
+        float itemWidth = sampleListItem.rect.width;
+        int currentIt = Mathf.RoundToInt((0 - contentArea.localPosition.x / (itemWidth + HLG.spacing))); ;
 
-        if (!Input.GetMouseButton(0) && !isSnapped)
+        if (Input.GetMouseButtonDown(0) && CheckMousePosition())
         {
-            scrollRect.velocity = Vector2.zero;
-            snapSpeed += snapForce * Time.deltaTime;
-            contentArea.localPosition = new Vector3(
-                        Mathf.MoveTowards(contentArea.localPosition.x, 0 - (currentItem * (sampleListItem.rect.width + HLG.spacing)), snapSpeed),
-                        contentArea.localPosition.y,
-                        contentArea.localPosition.z);
+            prevClick = Input.mousePosition;
+            currentItem = Mathf.RoundToInt((0 - contentArea.localPosition.x / (itemWidth + HLG.spacing)));
+        }
+        if (Input.GetMouseButtonUp(0))
+        {
+            nextClick = Input.mousePosition;
+            if (prevClick.x > nextClick.x) currentItem = Math.Min(contentArea.childCount - 1, currentItem + 1);
+            if (prevClick.x < nextClick.x) currentItem = Math.Max(0, currentItem - 1);
+            if (!CheckMousePosition())
+            {
+                prevClick = Vector3.zero;
+                nextClick = Vector3.zero;
+                return;
+            }
+        }
 
-            if (contentArea.localPosition.x == 0 - (currentItem * (sampleListItem.rect.width + HLG.spacing)))
+        if ( !Input.GetMouseButton(0) && !isSnapped)
+        {
+            Snap();
+
+            if (contentArea.localPosition.x == 0 - (currentItem * (itemWidth + HLG.spacing)))
                 isSnapped = true;
         }
 
-        if (contentArea.localPosition.x != 0 - (currentItem * (sampleListItem.rect.width + HLG.spacing)))
+        if (CheckMousePosition() && Input.GetMouseButton(0) && contentArea.localPosition.x != 0 - (currentIt * (itemWidth + HLG.spacing)))
         {
             isSnapped = false;
         }
 
+    }
+
+    void Snap()
+    {
+        scrollRect.velocity = Vector2.zero;
+        snapSpeed += snapForce * Time.deltaTime;
+        contentArea.localPosition = new Vector3(
+                    Mathf.MoveTowards(contentArea.localPosition.x, 0 - (currentItem * (sampleListItem.rect.width + HLG.spacing)), snapSpeed),
+                    contentArea.localPosition.y,
+                    contentArea.localPosition.z);
+    }
+    bool CheckMousePosition()
+    {
+        Vector2 localMousePosition = viewport.InverseTransformPoint(Input.mousePosition);
+
+        if (viewport.rect.Contains(localMousePosition))
+        {
+            return true;
+        }
+        return false;
     }
 
     public void SetText(String text)

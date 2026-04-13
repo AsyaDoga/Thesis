@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Alchemy.Editor;
+
 using Alchemy.Serialization;
 
 [AlchemySerialize]
