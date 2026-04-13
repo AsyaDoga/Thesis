@@ -17,7 +17,7 @@ public class Weapon : ScriptableObject
 
     public int GetWeaponPower(Player p)
     {
-        return Power.Calculate(p.GetActiveModel().character.Agility);
+        return Power.Calculate(p.GetActiveModel().character.Toughness);
     }
 
     public enum WeaponType
@@ -31,7 +31,7 @@ public class Weapon : ScriptableObject
 [Serializable]
 public abstract class Strike
 {
-    public abstract int Calculate(int val);
+    public abstract int Calculate(int sta);
 }
 
 [Serializable]
@@ -49,18 +49,18 @@ class NumberStrike : Strike
 [Serializable]
 public abstract class Power
 {
-    public abstract int Calculate(int ag);
+    public abstract int Calculate(int t);
 }
 
 [Serializable]
 class SumPower : Power
 {
     public int amount;
-    public override int Calculate(int ag) { return ag + amount; }
+    public override int Calculate(int t) { return t + amount; }
 }
 [Serializable]
 class NumberPower : Power
 {
     public int amount;
-    public override int Calculate(int ag) { return amount; }
+    public override int Calculate(int t) { return amount; }
 }

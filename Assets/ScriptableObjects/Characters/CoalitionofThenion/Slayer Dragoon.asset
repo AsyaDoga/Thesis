@@ -26,4 +26,7 @@ MonoBehaviour:
   Armor: 5
   HP: 2
   Morale: 15
-  weapons: []
+  weapons:
+  - {fileID: 11400000, guid: 635ec3682f87cc247a813dc0a7c2427f, type: 2}
+  - {fileID: 11400000, guid: b4f476bc0a83d0d45a49df1a5e69015d, type: 2}
+  - {fileID: 11400000, guid: 76ce5745ed9e2c84286f20701694543d, type: 2}

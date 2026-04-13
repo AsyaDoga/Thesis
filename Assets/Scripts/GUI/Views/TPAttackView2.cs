@@ -27,6 +27,8 @@ public class TPAttackView2 : ViewWithPic
             if (weapon.type == Weapon.WeaponType.Melee)
                 ebtn.SetAction(delegate
                 {
+                    Debug.Log(weapon.GetWeaponPower(GetCurrentPlayer()));
+                    Debug.Log(weapon.strike.Calculate(2));
                     GetCurrentPlayer().GetActiveModel().SetWeapon(weapon);
                     UIManager.Show(UIManager.GetView<TPAttackView3>());
                 });

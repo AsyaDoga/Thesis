@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3980f166b777f5044b1a99749f531a6f, type: 3}
+  m_Name: Greatsword
+  m_EditorClassIdentifier: 
+  type: 0
+  Power:
+    rid: 2009465782472278088
+  strike:
+    rid: 3474504332677480553
+  Reach: 2
+  Qty: 1
+  Weight: 3
+  references:
+    version: 2
+    RefIds:
+    - rid: 2009465782472278088
+      type: {class: SumPower, ns: , asm: Assembly-CSharp}
+      data:
+        amount: 2
+    - rid: 3474504332677480553
+      type: {class: SumStrike, ns: , asm: Assembly-CSharp}
+      data:
+        amount: -1

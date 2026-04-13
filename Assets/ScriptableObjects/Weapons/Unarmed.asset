@@ -16,18 +16,18 @@ MonoBehaviour:
   Power:
     rid: 2009465782472278088
   strike:
-    rid: 2009465782472278086
+    rid: 3474504332677480553
   Reach: 0
   Qty: 0
   Weight: 0
   references:
     version: 2
     RefIds:
-    - rid: 2009465782472278086
-      type: {class: NumberStrike, ns: , asm: Assembly-CSharp}
-      data:
-        amount: 1
     - rid: 2009465782472278088
       type: {class: SumPower, ns: , asm: Assembly-CSharp}
       data:
-        amount: 2
+        amount: -3
+    - rid: 3474504332677480553
+      type: {class: SumStrike, ns: , asm: Assembly-CSharp}
+      data:
+        amount: 0

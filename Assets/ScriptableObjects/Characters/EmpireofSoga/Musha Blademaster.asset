@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32f597d9a69cc3b43a5038441a34fc1b, type: 3}
   m_Name: Musha Blademaster
   m_EditorClassIdentifier: 
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300000, guid: 51352be04ae5594418f6296b2fc1abe4, type: 3}
   roles: 0100000005000000
   size: 1
   Stamina: 2
@@ -26,4 +26,8 @@ MonoBehaviour:
   Armor: 2
   HP: 2
   Morale: 17
-  weapons: []
+  weapons:
+  - {fileID: 11400000, guid: 3f244525590d970459a9d5a494950fc2, type: 2}
+  - {fileID: 11400000, guid: 2a2c74245a8699c4c9c4e73b7ecedeaa, type: 2}
+  - {fileID: 11400000, guid: c7db45428cfc7a0469480d6e9706c95c, type: 2}
+  - {fileID: 11400000, guid: 76ce5745ed9e2c84286f20701694543d, type: 2}

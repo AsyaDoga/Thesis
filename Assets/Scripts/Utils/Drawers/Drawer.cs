@@ -3,6 +3,7 @@ using UnityEditor;
 using System;
 using System.Linq;
 using System.Collections.Generic;
+using System.Collections;
 
 public abstract class Drawer : PropertyDrawer
 {
@@ -33,7 +34,8 @@ public abstract class Drawer : PropertyDrawer
             {
                 var name = kvp.Key;
                 var type = kvp.Value;
-                menu.AddItem(new GUIContent(name), type.FullName == typeName, () => {
+                menu.AddItem(new GUIContent(name), type.FullName == typeName, () =>
+                {
                     property.managedReferenceValue = Activator.CreateInstance(type);
                     property.serializedObject.ApplyModifiedProperties();
                 });
@@ -56,15 +58,17 @@ public abstract class Drawer : PropertyDrawer
         return EditorGUI.GetPropertyHeight(property, label, true) + EditorGUIUtility.singleLineHeight;
     }
 
-     void BuildTypeMap()
+    void BuildTypeMap()
     {
-        var baseType = GetTypeOfDrawer();
         typeMap = AppDomain.CurrentDomain.GetAssemblies()
-            .SelectMany(asm => {
+            .SelectMany(asm =>
+            {
                 try { return asm.GetTypes(); }
                 catch { return Type.EmptyTypes; }
             })
-            .Where(t => !t.IsAbstract && baseType.IsAssignableFrom(t))
+            .Where(t => !t.IsAbstract && (typeof(EnemyBehaviour).IsAssignableFrom(t)
+                                            || typeof(Strike).IsAssignableFrom(t)
+                                            || typeof(Power).IsAssignableFrom(t)))
             .ToDictionary(t => ObjectNames.NicifyVariableName(t.Name), t => t);
     }
 

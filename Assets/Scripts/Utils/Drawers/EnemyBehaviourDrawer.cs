@@ -7,6 +7,6 @@ public class EnemyBehaviourDrawer : Drawer
 {
     public override Type GetTypeOfDrawer()
     {
-        return typeof(EnemyBehaviour);
+        return typeof(EnemyBehaviour); 
     }
 }

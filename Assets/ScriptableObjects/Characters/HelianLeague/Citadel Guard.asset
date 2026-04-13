@@ -27,5 +27,6 @@ MonoBehaviour:
   HP: 2
   Morale: 14
   weapons:
-  - {fileID: 11400000, guid: c7db45428cfc7a0469480d6e9706c95c, type: 2}
+  - {fileID: 11400000, guid: dc8aa29236492184ea67ead359174e52, type: 2}
+  - {fileID: 11400000, guid: b4f476bc0a83d0d45a49df1a5e69015d, type: 2}
   - {fileID: 11400000, guid: 76ce5745ed9e2c84286f20701694543d, type: 2}
