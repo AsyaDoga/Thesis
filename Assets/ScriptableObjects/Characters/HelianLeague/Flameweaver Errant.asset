@@ -10,22 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 32f597d9a69cc3b43a5038441a34fc1b, type: 3}
-  m_Name: ClanChampion
+  m_Name: Flameweaver Errant
   m_EditorClassIdentifier: 
-  sprite: {fileID: 21300000, guid: 0449875cb97300245b23cd18b27fd051, type: 3}
-  roles: 01000000
+  sprite: {fileID: 21300000, guid: 555bb15b28376204abfc16c208c4a9df, type: 3}
+  roles: 0a0000000c000000
   size: 1
   Stamina: 2
   Speed: 5
-  Offense: 16
-  Defense: 12
-  Accuracy: 12
+  Offense: 14
+  Defense: 14
+  Accuracy: 8
   Intellect: 13
-  Agility: 10
-  Toughness: 13
-  Armor: 5
-  HP: 3
-  Morale: 17
-  weapons:
-  - {fileID: 11400000, guid: c7db45428cfc7a0469480d6e9706c95c, type: 2}
-  - {fileID: 11400000, guid: 76ce5745ed9e2c84286f20701694543d, type: 2}
+  Agility: 12
+  Toughness: 12
+  Armor: 3
+  HP: 2
+  Morale: 16
+  weapons: []

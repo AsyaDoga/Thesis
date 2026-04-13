@@ -29,6 +29,18 @@ public class Character : ScriptableObject
         MYSTIC,
         MARKSMAN,
         BERSERKER,
+        MAGE,
+        SORCERER,
+        SUMMONER,
+        WIZARD,
+        ARTIFICER,
+        ENCHANTER,
+        SOLDIER,
+        VITALIST,
+        RANGER,
+        SENTINEL,
+        ROGUE,
+        ASSASSIN,
     }
     public enum Size
     {
