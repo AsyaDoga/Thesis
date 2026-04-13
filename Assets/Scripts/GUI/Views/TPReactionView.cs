@@ -17,6 +17,8 @@ public class TPReactionView : TacticalPhaseView
         base.DoShow(args);
 
         UIManager.ActivateNextButton(true);
+
+        playerModels.Reset();
         UIManager.OverrideNextButton(delegate 
         {
             if (playerModels.HasChosenAtLeastOne())
@@ -24,10 +26,17 @@ public class TPReactionView : TacticalPhaseView
                 Player player = gameManager.players[GetCurrentPlayerIndex()];
                 player.AddActiveCharacter(chosenIndex);
                 player.GetActiveModel().ChangeActivationPoints(-1);
-                UIManager.Show(UIManager.GetView<TPReactionView2>());
+
+                UIManager.Show(player.IsActiveModelPanicked() ?
+                                UIManager.GetView<PanickedView>() :
+                                UIManager.GetView<TPReactionView2>());
             }
             else
-                UIManager.Show(UIManager.GetView<TPActionView>());
+            {
+                UIManager.Show(gameManager.players[GetActivePlayerIndex()].IsActiveModelPanicked() ?
+                                                                UIManager.GetView<TPResolutionView>() :
+                                                                UIManager.GetView<TPActionView>());
+            }
         });
 
         if (gameManager.IsCurrentPlayerEnemy())

@@ -15,9 +15,11 @@ public class TPReactionView2 : ViewWithPic
         assistButton.onClick.RemoveAllListeners();
         assistButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPAssistView>(), false, true));
 
+        attackButton.enabled = true;
         attackButton.onClick.RemoveAllListeners();
         attackButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPAttackView1>(), false, true));
 
+        dodgeButton.enabled = true;
         dodgeButton.onClick.RemoveAllListeners();
         dodgeButton.onClick.AddListener(() => UIManager.Show(UIManager.GetView<TPDodgeView>(), false, true));
     }
@@ -25,7 +27,9 @@ public class TPReactionView2 : ViewWithPic
     public override void DoShow(object args)
     {
         base.DoShow(args);
-        assistButton.enabled = gameManager.players[GetActivePlayerIndex()].HasModelOtherThanCurrent();
+        assistButton.enabled = gameManager.players[GetActivePlayerIndex()].HasModelOtherThanCurrent() && 
+                                !GetCurrentPlayer().IsActiveModelPanicked();
+        attackButton.enabled = !GetCurrentPlayer().IsActiveModelPanicked();
     }
 
     protected override Player GetCurrentPlayer()

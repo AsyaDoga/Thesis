@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using TMPro;
 using Unity.Burst.CompilerServices;
+using Unity.VisualScripting;
 using UnityEngine;
 using static UnityEditor.PlayerSettings;
 
@@ -78,7 +79,7 @@ public class TPResolutionView : AView
 
     void PlayerDecision(Player player, Player otherPlayer)
     {
-        reactions = otherPlayer.activeCharacters;
+        reactions = new List<int>(otherPlayer.activeCharacters);
 
         switch (player.GetActiveModel().action)
         {
@@ -98,7 +99,7 @@ public class TPResolutionView : AView
                     PerformConfrontation(player, otherPlayer, isEnemy, isDefendingEnemy);
                     break;
                 }
-                            
+
                 PerformAttack(player, otherPlayer);
                 break;
             case Model.PlayerAction.Assist:
@@ -211,7 +212,6 @@ public class TPResolutionView : AView
                 foreach (Hit hit in hits)
                     if (!hit.isCritical) nonCriticals++;
 
-
                 if (isCorrectTarget && nonCriticals > 0 &&
                     defendingPlayer.GetActiveModel().action == Model.PlayerAction.Dodge)
                 {
@@ -322,7 +322,7 @@ public class TPResolutionView : AView
         ResolutionDiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
         rde.Initialize(attackingModel.character.sprite, rolls, delegate
         {
-            //state = State.ATTACK_DONE;
+            state = isDone ? State.IDLE : State.ATTACK_DONE;
 
             int wounds = 0;
             for (int i = 0; i < rolls; i++)
@@ -335,6 +335,12 @@ public class TPResolutionView : AView
                 Model.State modelState = attackedModel.AddWound();
                 attackedPlayer.CheckForBrokenMorale();
 
+                if (modelState == Model.State.DEAD)
+                {
+                    infoText.text = attackedModel.character.name + " is already dead.";
+                    return;
+                }
+
                 for (int j = 1; j < wounds; j++)
                     modelState = attackedModel.AddWound();
                 infoText.text = attackedModel.character.name + " got " + wounds + " wound.";
@@ -344,9 +350,7 @@ public class TPResolutionView : AView
                     infoText.text += "\nAnd became incapacitated. It cannot receive any \nactivation points or react.";
             }
             else 
-                infoText.text = "The damage didn't get through the armor.";
-            
-            state = isDone ? State.IDLE : State.ATTACK_DONE;
+                infoText.text = "The damage didn't get through the armor.";      
         }, isEnemy);      
     }
 

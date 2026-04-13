@@ -29,6 +29,7 @@ public class Carousel : MonoBehaviour
     void Start()
     {
         isSnapped = false;
+        Reset();
     }
 
     void Update()
@@ -95,5 +96,10 @@ public class Carousel : MonoBehaviour
             if (child.GetComponent<PlayerPic>().IsSelected())
                 list.Add(child.GetComponent<PlayerPic>());
         return list;
+    }
+
+    public void Reset()
+    {
+        chosenPicCount = 0;
     }
 }

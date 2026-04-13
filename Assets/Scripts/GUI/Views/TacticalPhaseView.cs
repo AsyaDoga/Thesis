@@ -40,7 +40,7 @@ public abstract class TacticalPhaseView : CarouselView
                                                                 UIManager.GetView<TPResolutionView>() :
                                                                 UIManager.GetView<TPActionView>())));
         else
-            UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPResolutionView>(), false, true));
+            UIManager.OverrideNextButton(() => UIManager.Show(UIManager.GetView<TPResolutionView>()));
     }
     protected override void CheckForNextScreen()
     {
