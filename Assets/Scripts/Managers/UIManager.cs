@@ -14,6 +14,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private List<AView> views;
     [SerializeField] private Button backButton;
     [SerializeField] private Button nextButton;
+    [SerializeField] private Button homeButton;
     private AView _currentView;
     private readonly Stack<AView> _history = new Stack<AView>();
 
@@ -55,9 +56,11 @@ public class UIManager : MonoBehaviour
 
         backButton.onClick.RemoveAllListeners();
         nextButton.onClick.RemoveAllListeners();
+        homeButton.onClick.RemoveAllListeners();
 
         backButton.onClick.AddListener(ShowLast);
         nextButton.onClick.AddListener(ShowNext);
+        homeButton.onClick.AddListener(() => SceneManager.LoadScene(0));
 
         ActivateBackButton(true);
         ActivateNextButton(true);
