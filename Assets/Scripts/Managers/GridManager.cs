@@ -5,19 +5,21 @@ using System.Linq;
 
 public class GridManager : MonoBehaviour
 {
-    public GridUI gridUI;
+    [SerializeField] GridUI gridUI;
+    [SerializeField] GameObject terrainManagerPrefab;
 
-    private LinkedList<Sizes> availableAreasList;
-    private Sizes[] availableAreas;
-    private const int GRID_LENGTH = 100;
-    private const int GRID_WIDTH = 100;
-    private const int PIECE_MULTIPLIER = 8;
+    TerrainManager terrainManager;
 
-    private ArrayList pieces;
-    private int fullArea;
+    LinkedList<Sizes> availableAreasList;
+    ArrayList pieces;
+    List<TerrainType> forbiddenTerrains;
+    Dictionary<TerrainType, int> terrainTypeCounts;
 
-    private TerrainManager terrainManager;
-    public GameObject terrainManagerPrefab;
+    const int GRID_LENGTH = 100;
+    const int GRID_WIDTH = 100;
+    const float PIECE_MULTIPLIER = 5.55f; // for table size 18x18 inches
+
+    float fullArea;
 
     public void Initialize()
     {
@@ -38,6 +40,8 @@ public class GridManager : MonoBehaviour
         fullArea = 0;
         UpdateTheAvailableAreas();
         pieces = null;
+        forbiddenTerrains = new List<TerrainType>();
+        terrainTypeCounts = new Dictionary<TerrainType, int>();
     }
 
     /// <summary>
@@ -45,43 +49,51 @@ public class GridManager : MonoBehaviour
     /// </summary>
     public void CreateNewGrid()
     {
-        //Reset();
         int cntr = 0;
         while (!IsTheGridFullEnough() && cntr < 100)
         {
             ChooseNewPiece();
             cntr++;
         }
-        //Debug.Log(GetFullPercentage() + " " + cntr);
+        Debug.Log(GetFullPercentage() + " " + cntr);
 
         gridUI.Initialize(GRID_LENGTH, GRID_WIDTH, pieces);
     }
 
     void ChooseNewPiece()
     {
+        //PrintList(availableAreasList);
         bool aPieceFound = false;
 
-        Terrain terrain = terrainManager.CreateATerrain();
-        int randomWidth = terrain.width * PIECE_MULTIPLIER;
-        int randomLength = terrain.length * PIECE_MULTIPLIER;
+        Terrain terrain = terrainManager.CreateATerrain(forbiddenTerrains);
+        foreach(TerrainType tt in terrain.terrainTypes)
+            if (tt != null && terrainTypeCounts.ContainsKey(tt) && tt.maxCountOnMap == terrainTypeCounts[tt])
+                forbiddenTerrains.Add(tt);
 
-        ArrayList leftPieces = new ArrayList();
-        for (int i = 0; i < availableAreas.Length; i++) leftPieces.Add(i);
-       
-        int maxWidth = int.MaxValue;
-        int maxLength = int.MaxValue;
+        float randomWidth = terrain.width * PIECE_MULTIPLIER;
+        float randomLength = terrain.length * PIECE_MULTIPLIER;
+        //Debug.Log(randomWidth + " " + randomLength);
+
+        ArrayList leftPieces = new ArrayList(availableAreasList);
+
+        float availableWidth  = -1;
+        float availableLength  = -1;
+        int minWidth = ((TerrainType)terrain.terrainTypes[0]).minWidth;
+        int minLength = ((TerrainType)terrain.terrainTypes[0]).minLength;
+        int maxWidth = ((TerrainType)terrain.terrainTypes[0]).maxWidth;
+        int maxLength = ((TerrainType)terrain.terrainTypes[0]).maxLength;
 
         int randomIndex = Random.Range(0, leftPieces.Count - 1);
         leftPieces.Remove(randomIndex);
 
         while (!aPieceFound)
         {
-            Sizes availableArea = availableAreas[randomIndex];
+            Sizes availableArea =  availableAreasList.ElementAt(randomIndex);
             if (availableArea.hor_end - availableArea.hor_start >= randomWidth &&
                 availableArea.ver_end - availableArea.ver_start >= randomLength)
             {
-                int hor_start = Random.Range(availableArea.hor_start, availableArea.hor_end - randomWidth);
-                int ver_start = Random.Range(availableArea.ver_start, availableArea.ver_end - randomLength);
+                float hor_start = Random.Range(availableArea.hor_start, availableArea.hor_end - randomWidth);
+                float ver_start = Random.Range(availableArea.ver_start, availableArea.ver_end - randomLength);
                 AddNewPiece(new MapPiece(new Sizes(hor_start, hor_start + randomWidth, ver_start, ver_start + randomLength), terrain));
                 aPieceFound = true; 
             }
@@ -89,23 +101,32 @@ public class GridManager : MonoBehaviour
             {
                 if (leftPieces.Count <= 0)
                 {
-                    // TODO DEBUG HERE
-                    int minWidth = ((TerrainType)terrain.terrainTypes[0]).minWidth;
-                    int minLength = ((TerrainType)terrain.terrainTypes[0]).minLength;
+                    // if the min sizesof the piece does not fit any available area
+                    if (minWidth > availableWidth || minLength > availableLength)
+                    {
+                        ChooseNewPiece();
+                        return;
+                    }
 
-                    //Debug.Log(randomWidth + "   ++  " + randomLength);
+                    //Debug.Log(maxWidth + "   ++  " + maxLength);
 
-                    randomWidth = Random.Range(minWidth, maxWidth) * PIECE_MULTIPLIER;
-                    randomLength = Random.Range(minLength, maxLength) * PIECE_MULTIPLIER;
+                    randomWidth = Random.Range(minWidth, availableWidth) * PIECE_MULTIPLIER;
+                    randomLength = Random.Range(minLength, availableLength) * PIECE_MULTIPLIER;
 
-                   // Debug.Log(minWidth + "   --  " + maxWidth);
+                    // Debug.Log(minWidth + "   --  " + maxWidth);
 
-                    for (int i = 0; i < availableAreas.Length; i++) leftPieces.Add(i);
+                    leftPieces = new ArrayList(availableAreasList);
                 }
                 else
                 {
-                    maxWidth = Mathf.Min(maxWidth, availableArea.hor_end - availableArea.hor_start);
-                    maxLength = Mathf.Min(maxLength, availableArea.ver_end - availableArea.ver_start);
+                    if (minWidth <= (availableArea.hor_end - availableArea.hor_start) / PIECE_MULTIPLIER &&
+                        minLength <= (availableArea.ver_end - availableArea.ver_start) / PIECE_MULTIPLIER)
+                    {
+                        availableWidth = Mathf.Min(maxWidth, availableArea.hor_end - availableArea.hor_start) / PIECE_MULTIPLIER;
+                        availableLength = Mathf.Min(maxLength, availableArea.ver_end - availableArea.ver_start) / PIECE_MULTIPLIER;
+                        //Debug.Log("----- " + availableWidth + " " + availableLength);
+
+                    }
 
                     randomIndex = Random.Range(0, leftPieces.Count - 1);
                     leftPieces.RemoveAt(randomIndex);
@@ -135,9 +156,7 @@ public class GridManager : MonoBehaviour
             hor_end = GRID_WIDTH,
             ver_start = 0,
             ver_end = GRID_LENGTH
-        });
-        
-        availableAreas = availableAreasList.ToArray();
+        });     
     }
     void UpdateTheAvailableAreas(Sizes pieceSizes)
     {
@@ -214,8 +233,6 @@ public class GridManager : MonoBehaviour
             currentNode = currentNode.Next;
             i++;
         }
-
-        availableAreas = availableAreasList.ToArray();
     }
 
     LinkedListNode<Sizes> UpdateCurrentNode(LinkedListNode<Sizes> currentNode, LinkedListNode<Sizes> newNode, LinkedListNode<Sizes> willBeRemovedNode)
@@ -295,12 +312,12 @@ public class GridManager : MonoBehaviour
     }
     public struct Sizes
     {
-        public int hor_start;
-        public int hor_end;
-        public int ver_start;
-        public int ver_end;
+        public float hor_start;
+        public float hor_end;
+        public float ver_start;
+        public float ver_end;
 
-        public Sizes(int hor_start, int hor_end, int ver_start, int ver_end)
+        public Sizes(float hor_start, float hor_end, float ver_start, float ver_end)
         {
             this.hor_start = hor_start;
             this.hor_end = hor_end;

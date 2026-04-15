@@ -1,5 +1,8 @@
 
+using NUnit.Framework;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class TerrainManager : MonoBehaviour
@@ -22,19 +25,19 @@ public class TerrainManager : MonoBehaviour
     // Probability of having a third terrain type on top of it
     private const float thirdTerrainProb = 0.5f;
 
-    public Terrain CreateATerrain()
+    public Terrain CreateATerrain(List<TerrainType> forbiddenTerrains)
     {
-        TerrainType baseTerrain = ChooseBaseTerrain();
+        TerrainType baseTerrain = ChooseBaseTerrain(forbiddenTerrains);
         TerrainType secondTerrain = null;
         TerrainType thirdTerrain = null;
 
         if (IsThereASecondTerrain())
         {
-            secondTerrain = ChooseAdditionalTerrain(baseTerrain);
+            secondTerrain = ChooseAdditionalTerrain(baseTerrain, forbiddenTerrains);
 
-            if (IsThereAThirdTerrain() && secondTerrain.combinableTerrains.Length > 0 && secondTerrain.composability != TerrainComposabilities.NON_STANDALONE_ENVIRONMENT)
+            if (IsThereAThirdTerrain() && secondTerrain != null && secondTerrain.composability != TerrainComposabilities.NON_STANDALONE_ENVIRONMENT)
             {
-                thirdTerrain = ChooseAdditionalTerrain(secondTerrain);
+                thirdTerrain = ChooseAdditionalTerrain(secondTerrain, forbiddenTerrains);
             }
         }
 
@@ -45,21 +48,26 @@ public class TerrainManager : MonoBehaviour
                             0, arrayList, baseTerrain.material);
     }
 
-    private TerrainType ChooseBaseTerrain()
+    private TerrainType ChooseBaseTerrain(List<TerrainType> forbiddenTerrains)
     {
         float randProb = Random.Range(0, 100) / 100f;
-        if (randProb < baseAsBaseProb)
+        List<TerrainType> list1 = new List<TerrainType>(baseEnvironments).Except(forbiddenTerrains).ToList();
+        List<TerrainType> list2 = new List<TerrainType>(optionalEnvironments).Except(forbiddenTerrains).ToList();
+        List<TerrainType> list3 = new List<TerrainType>(mostlyOptionalEnvironments).Except(forbiddenTerrains).ToList();
+
+        if (randProb < baseAsBaseProb && list1.Count > 0)
         {
-            return baseEnvironments[Random.Range(0, baseEnvironments.Length)];
+            return list1[Random.Range(0, list1.Count)];
         }
-        else if (randProb < optionalAsBaseProb + baseAsBaseProb)
+        else if (randProb < optionalAsBaseProb + baseAsBaseProb && list2.Count > 0)
         {
-            return optionalEnvironments[Random.Range(0, optionalEnvironments.Length)];
+            return list2[Random.Range(0, list2.Count)];
         }
-        else 
+        else if (list3.Count > 0)
         {
-            return mostlyOptionalEnvironments[Random.Range(0, mostlyOptionalEnvironments.Length)];
+            return list3[Random.Range(0, list3.Count)];
         }
+        else return ChooseBaseTerrain(forbiddenTerrains);
     }
 
     private bool IsThereASecondTerrain()
@@ -67,11 +75,14 @@ public class TerrainManager : MonoBehaviour
         return Random.Range(0, 100) / 100f < secondTerrainProb;
     }
 
-    private TerrainType ChooseAdditionalTerrain(TerrainType baseTerrain)
+    private TerrainType ChooseAdditionalTerrain(TerrainType baseTerrain, List<TerrainType> forbiddenTerrains)
     {
-        TerrainType randTerrain = baseTerrain.combinableTerrains[Random.Range(0, baseTerrain.combinableTerrains.Length)];
+        List<TerrainType> list = new List<TerrainType>(baseTerrain.combinableTerrains).Except(forbiddenTerrains).ToList();
 
-        return randTerrain;
+        if (list.Count > 0) 
+        return list[Random.Range(0, list.Count)];
+
+        return null;
     }
 
     private bool IsThereAThirdTerrain()
