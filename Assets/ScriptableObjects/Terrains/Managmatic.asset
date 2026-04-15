@@ -17,7 +17,7 @@ MonoBehaviour:
   minLength: 0
   maxLength: 0
   minCountOnMap: 0
-  maxCountOnMap: 0
+  maxCountOnMap: 2
   combinableTerrains: []
   composability: 3
   material: {fileID: 0}

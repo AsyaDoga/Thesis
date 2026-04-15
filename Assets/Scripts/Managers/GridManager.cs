@@ -66,10 +66,16 @@ public class GridManager : MonoBehaviour
         bool aPieceFound = false;
 
         Terrain terrain = terrainManager.CreateATerrain(forbiddenTerrains);
-        foreach(TerrainType tt in terrain.terrainTypes)
+
+        foreach (TerrainType tt in terrain.terrainTypes)
+        {
+            if (!tt) continue;
+            if (!terrainTypeCounts.ContainsKey(tt))terrainTypeCounts.Add(tt, 0);
+            terrainTypeCounts[tt] += 1;
             if (tt != null && terrainTypeCounts.ContainsKey(tt) && tt.maxCountOnMap == terrainTypeCounts[tt])
                 forbiddenTerrains.Add(tt);
-
+        }
+            
         float randomWidth = terrain.width * PIECE_MULTIPLIER;
         float randomLength = terrain.length * PIECE_MULTIPLIER;
         //Debug.Log(randomWidth + " " + randomLength);
@@ -104,6 +110,9 @@ public class GridManager : MonoBehaviour
                     // if the min sizesof the piece does not fit any available area
                     if (minWidth > availableWidth || minLength > availableLength)
                     {
+                        foreach (TerrainType tt in terrain.terrainTypes)
+                            if (tt)
+                                terrainTypeCounts.Remove(tt);
                         ChooseNewPiece();
                         return;
                     }
