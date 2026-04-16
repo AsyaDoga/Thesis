@@ -91,6 +91,7 @@ public class GridManager : MonoBehaviour
 
         int randomIndex = Random.Range(0, leftPieces.Count - 1);
         leftPieces.Remove(randomIndex);
+        Sizes availableA = new Sizes();
 
         while (!aPieceFound)
         {
@@ -117,14 +118,15 @@ public class GridManager : MonoBehaviour
                         return;
                     }
 
-                    //Debug.Log(maxWidth + "   ++  " + maxLength);
+                   // Debug.Log(maxWidth + "   ++  " + maxLength);
 
                     randomWidth = Random.Range(minWidth, availableWidth) * PIECE_MULTIPLIER;
                     randomLength = Random.Range(minLength, availableLength) * PIECE_MULTIPLIER;
 
+                    leftPieces.Add(availableA);
                     // Debug.Log(minWidth + "   --  " + maxWidth);
 
-                    leftPieces = new ArrayList(availableAreasList);
+                    //leftPieces = new ArrayList(availableAreasList);
                 }
                 else
                 {
@@ -133,8 +135,8 @@ public class GridManager : MonoBehaviour
                     {
                         availableWidth = Mathf.Min(maxWidth, availableArea.hor_end - availableArea.hor_start) / PIECE_MULTIPLIER;
                         availableLength = Mathf.Min(maxLength, availableArea.ver_end - availableArea.ver_start) / PIECE_MULTIPLIER;
-                        //Debug.Log("----- " + availableWidth + " " + availableLength);
-
+                       // Debug.Log("----- " + availableWidth + " " + availableLength);
+                        availableA = availableArea;
                     }
 
                     randomIndex = Random.Range(0, leftPieces.Count - 1);

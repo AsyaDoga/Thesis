@@ -80,7 +80,7 @@ public class TerrainManager : MonoBehaviour
         List<TerrainType> list = new List<TerrainType>(baseTerrain.combinableTerrains).Except(forbiddenTerrains).ToList();
 
         if (list.Count > 0) 
-        return list[Random.Range(0, list.Count)];
+            return list[Random.Range(0, list.Count)];
 
         return null;
     }
