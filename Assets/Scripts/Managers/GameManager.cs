@@ -24,6 +24,7 @@ public class GameManager : MonoBehaviour
     [HideInInspector] public int startingPlayerIndex;
     [HideInInspector] public int activePlayerIndex;
     [HideInInspector] public int initiativeCheckWinnerIndex;
+    [HideInInspector] public int roundCount;
 
     [HideInInspector] public bool isTutorial;
     [HideInInspector] public bool isPvP;
@@ -62,10 +63,12 @@ public class GameManager : MonoBehaviour
                 break;
             case TUTORIAL_SCENE_NO:
                 try { characterManager = GameObject.Find("CharacterManager").GetComponent<CharacterManager>(); } catch { };
+                roundCount = 0;
                 isTutorial = true;
                 SetPlayers(2);
                 break;
             case GUIDANCE_SCENE_NO:
+                roundCount = 0;
                 try { characterManager = GameObject.Find("CharacterManager").GetComponent<CharacterManager>(); } catch { };
                 try { enemyManager = GameObject.Find("EnemyManager").GetComponent<EnemyManager>(); } catch { };
                 break;

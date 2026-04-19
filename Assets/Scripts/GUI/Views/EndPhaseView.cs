@@ -15,14 +15,22 @@ public class EndPhaseView : AView
         base.DoShow(args);
 
         UIManager.ActivateBackButton(false);
+        UIManager.CleanUp();
+
         text.text = "Discard any unspent activation tokens.";
 
         foreach (Player p in gameManager.players)
             p.ResetRound();
 
+        gameManager.roundCount++;
         gameManager.activePlayerIndex = gameManager.activePlayerIndex == 0 ? 1 : 0;
 
-        UIManager.CleanUp();
+        if (gameManager.roundCount > 5)
+        {
+            text.text = "5 rounds are complete, game is over.";
+            UIManager.OverrideNextButton(() => SceneManager.LoadScene(0));
+            return;
+        }
 
         int i = 0;
         foreach (Player p in gameManager.players)
