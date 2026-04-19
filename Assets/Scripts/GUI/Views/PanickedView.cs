@@ -20,7 +20,7 @@ public class PanickedView : ViewWithPic
 
         infoText.text = "You are in a panicked state.\nPerform a morale roll.";
 
-        ResolutionDiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, container).GetComponent<ResolutionDiceElement>();
+        DiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, container).GetComponent<DiceElement>();
         rde.Initialize(GetCurrentPlayer().GetActiveModel().character.sprite, 1, delegate
         {
             bool panicked = rde.GetDice()[0].GetResult() <= GetCurrentPlayer().GetActiveModel().character.Morale;
@@ -31,7 +31,7 @@ public class PanickedView : ViewWithPic
                 {
                     infoText.text = "Perform an entire run towards the nearest edge.";
                     Destroy(rde.gameObject);
-                    ResolutionQuestionElement rqe = Utility.Instance.CreateObject(questionElementPrefab, container).GetComponent<ResolutionQuestionElement>();
+                    QuestionElement rqe = Utility.Instance.CreateObject(questionElementPrefab, container).GetComponent<QuestionElement>();
                     rqe.Initialize("Is the model out of the map?", delegate
                     { // yes
                         Destroy(rqe.gameObject);

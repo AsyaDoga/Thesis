@@ -294,6 +294,7 @@ MonoBehaviour:
   HLG: {fileID: 1404259354785947543}
   sampleListItem: {fileID: 6614738203081080448, guid: 6ddf0dd59fa89ac449cd7325b9ec2de4,
     type: 3}
+  viewport: {fileID: 2891460469058221658}
   swipeThreshold: 50
   snapForce: 5
 --- !u!1001 &1175836169173092593

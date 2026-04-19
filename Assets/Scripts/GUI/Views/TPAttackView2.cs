@@ -17,7 +17,6 @@ public class TPAttackView2 : ViewWithPic
         base.DoShow(args);
 
         UIManager.ActivateNextButton(false);
-        UIManager.ActivateBackButton(false);
 
         Weapon[] weapons = GetCurrentPlayer().GetActiveModel().character.weapons;
         foreach (Weapon weapon in weapons)
@@ -27,8 +26,6 @@ public class TPAttackView2 : ViewWithPic
             if (weapon.type == Weapon.WeaponType.Melee)
                 ebtn.SetAction(delegate
                 {
-                    Debug.Log(weapon.GetWeaponPower(GetCurrentPlayer()));
-                    Debug.Log(weapon.strike.Calculate(2));
                     GetCurrentPlayer().GetActiveModel().SetWeapon(weapon);
                     UIManager.Show(UIManager.GetView<TPAttackView3>());
                 });
@@ -46,11 +43,7 @@ public class TPAttackView2 : ViewWithPic
     public override void DoHide()
     {
         base.DoHide();
-
-        foreach (Transform child in buttonContainer)
-        {
-            Destroy(child.gameObject);
-        }
+        Utility.Instance.CleanUp(buttonContainer);
     }
 
     protected override Player GetCurrentPlayer()

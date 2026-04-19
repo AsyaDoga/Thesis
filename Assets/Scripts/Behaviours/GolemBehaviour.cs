@@ -12,17 +12,17 @@ public class GolemBehaviour : EnemyBehaviour
         switch(enemy.state)
         {
             case EnemyAI.EnemyState.Idle:
-                ResolutionQuestionElement rqe = CreateQuestionElement(view.questionElementPrefab, view.container);
+                QuestionElement rqe = CreateQuestionElement(view.questionElementPrefab, view.container);
                 rqe.Initialize("Is " + enemyName + " engaged with any models?", delegate
                 { // yes
                     enemy.ChangeState(EnemyAI.EnemyState.WalkIntoBaseContact);
                     move(view, enemy, player, afterAction);
                 }, delegate
                 { // no
-                    ResolutionQuestionElement rqe = CreateQuestionElement(view.questionElementPrefab, view.container);
+                    QuestionElement rqe = CreateQuestionElement(view.questionElementPrefab, view.container);
                     rqe.Initialize("Has " + enemyName + " a line of sight with any model?", delegate
                     { // yes LoS
-                        ResolutionQuestionElement rqe = CreateQuestionElement(view.questionElementPrefab, view.container);
+                        QuestionElement rqe = CreateQuestionElement(view.questionElementPrefab, view.container);
                         rqe.Initialize("Is that model within 3'' of " + enemyName + " ?", delegate
                         { // yes 3''
                             enemy.ChangeState(EnemyAI.EnemyState.WalkIntoBaseContact);
@@ -75,10 +75,10 @@ public class GolemBehaviour : EnemyBehaviour
 
                 else
                 {
-                    ResolutionQuestionElement rqe = CreateQuestionElement(view.questionElementPrefab, view.elementsContainer);
+                    QuestionElement rqe = CreateQuestionElement(view.questionElementPrefab, view.elementsContainer);
                     rqe.Initialize("Is there a line of sight with " + enemy.GetActiveModel().character.name + " ? ", delegate
                     { // yes LoS
-                        ResolutionQuestionElement rqe = CreateQuestionElement(view.questionElementPrefab, view.elementsContainer);
+                        QuestionElement rqe = CreateQuestionElement(view.questionElementPrefab, view.elementsContainer);
                         rqe.Initialize("Is the attacker within 0'' with " + enemy.GetActiveModel().character.name + "?", delegate
                         { // yes
                             Attack(enemy, 0);

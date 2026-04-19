@@ -37,10 +37,10 @@ public abstract class EnemyBehaviour
     {
         Utility.Instance.CleanUp(container);
     }
-    protected ResolutionQuestionElement CreateQuestionElement(GameObject prefab, Transform container)
+    protected QuestionElement CreateQuestionElement(GameObject prefab, Transform container)
     {
         CleanUp(container);
-        ResolutionQuestionElement rqe = Utility.Instance.CreateObject(prefab, container).GetComponent<ResolutionQuestionElement>();
+        QuestionElement rqe = Utility.Instance.CreateObject(prefab, container).GetComponent<QuestionElement>();
         return rqe;
     }
 }

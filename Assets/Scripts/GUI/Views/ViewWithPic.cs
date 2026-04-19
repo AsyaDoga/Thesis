@@ -22,4 +22,15 @@ public abstract class ViewWithPic: AView
     {
         return GetActivePlayerIndex() == 0 ? 1 : 0;
     }
+
+    protected void CheckForNextScreen()
+    {
+        if (gameManager.isReacting && gameManager.isPvP)
+            UIManager.Show(GetCurrentPlayer().CanStillReact() ? UIManager.GetView<TPReactionView>() :
+                          (gameManager.players[GetActivePlayerIndex()].IsActiveModelPanicked() ?
+                                                                UIManager.GetView<TPResolutionView>() :
+                                                                UIManager.GetView<TPActionView>()));
+        else
+            UIManager.Show(UIManager.GetView<TPResolutionView>());
+    }
 }

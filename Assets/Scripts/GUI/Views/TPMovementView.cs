@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,7 +8,7 @@ public class TPMovementView : ViewWithPic
     [SerializeField] Button idleButton;
     [SerializeField] Button runButton;
     [SerializeField] GameObject buttons;
-    [SerializeField] GameObject text;
+    [SerializeField] TextMeshProUGUI text;
     [SerializeField] public Transform container;
     [SerializeField] public GameObject questionElementPrefab;
 
@@ -30,7 +29,8 @@ public class TPMovementView : ViewWithPic
 
         bool isEnemy = gameManager.IsCurrentPlayerEnemy();
         buttons.SetActive(!isEnemy);
-        text.SetActive(!isEnemy);
+        text.text = "Choose movement";
+        text.gameObject.SetActive(!isEnemy);
         Utility.Instance.CleanUp(container);
 
         if (isEnemy)
@@ -46,15 +46,34 @@ public class TPMovementView : ViewWithPic
 
     void ButtonAction()
     {
-        if (gameManager.isPvP)
-            UIManager.Show(UIManager.GetView<TPReactionView>());
-        else
-            UIManager.Show(gameManager.IsCurrentPlayerEnemy() ? UIManager.GetView<TPChooseClosestView>() : 
-                                                                UIManager.GetView<TPActionView>());
+        UIManager.ActivateNextButton(true);
+        UIManager.OverrideNextButton(delegate
+        {
+            if (gameManager.isPvP)
+                UIManager.Show(UIManager.GetView<TPReactionView>());
+            else
+                UIManager.Show(gameManager.IsCurrentPlayerEnemy() ? UIManager.GetView<TPChooseClosestView>() :                                                                  UIManager.GetView<TPActionView>());
+        });
+        
     }
     void ButtonAction(Player.PlayerMovement movement)
     {
         ButtonAction();
         gameManager.players[GetActivePlayerIndex()].SetMovement(movement);
+
+        Character ch = gameManager.players[GetActivePlayerIndex()].GetActiveModel().character;
+        switch (movement)
+        {
+            case Player.PlayerMovement.Idle:
+                text.text = ch.name + " is idle.";
+                break;
+            case Player.PlayerMovement.Walk:
+                text.text = ch.name + " can move " + ch.Speed + " inches.";
+                break;
+            case Player.PlayerMovement.Run:
+                text.text = ch.name + " can move " + (ch.Speed * 2) + " inches.";
+                break;
+
+        }
     }
 }

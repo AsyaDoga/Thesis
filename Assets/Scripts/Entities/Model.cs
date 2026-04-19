@@ -60,6 +60,7 @@ public class Model
         Assist,
         Dodge,
         Attack,
+        Deathblow,
     }
     public enum State
     {

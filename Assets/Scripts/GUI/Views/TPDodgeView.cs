@@ -35,9 +35,10 @@ public class TPDodgeView : TacticalPhaseView
     {
         if (gameManager.isReacting)
         {
-            List<Model> result = new List<Model>();
-            result.Add(gameManager.players[gameManager.activePlayerIndex].GetActiveModel());
-            return result;
+            return new List<Model>
+            {
+                gameManager.players[gameManager.activePlayerIndex].GetActiveModel()
+            };
         }
         else
             return list;

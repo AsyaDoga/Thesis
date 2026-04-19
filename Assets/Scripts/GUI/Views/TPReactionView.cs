@@ -16,6 +16,7 @@ public class TPReactionView : TacticalPhaseView
 
         base.DoShow(args);
 
+        UIManager.ActivateBackButton(false);
         UIManager.ActivateNextButton(true);
 
         playerModels.Reset();

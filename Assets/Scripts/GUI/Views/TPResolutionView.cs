@@ -109,6 +109,9 @@ public class TPResolutionView : AView
                 state = State.IDLE;
                 infoText.text = "Nothing happened";
                 break;
+            case Model.PlayerAction.Deathblow:
+                Deathblow(player.GetActiveModel(), otherPlayer.party[player.relatedCharacterIndex]);
+                break;
             case Model.PlayerAction.None:
                 state = State.IDLE;
                 infoText.text = "Nothing happened";
@@ -164,6 +167,9 @@ public class TPResolutionView : AView
             case Model.PlayerAction.Assist:
                 state = State.IDLE;
                 break;
+            case Model.PlayerAction.Deathblow:
+                Deathblow(otherPlayer.GetActiveModel(), player.party[otherPlayer.relatedCharacterIndex]);
+                break;
         }
     }
     int PerformDodge(Model dodgingModel, bool inLoS, int dodgeCount, bool isEnemy)
@@ -173,7 +179,7 @@ public class TPResolutionView : AView
                                 "Roll to perform a dodge.";
         int dodgePerformed = 0;
 
-        ResolutionDiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
+        DiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<DiceElement>();
         rde.Initialize(dodgingModel.character.sprite, dodgeCount, delegate
         {
             state = State.DODGING_DONE;
@@ -254,7 +260,7 @@ public class TPResolutionView : AView
         int friendlyFireCount = 0;
 
         //attack rolls
-        ResolutionDiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
+        DiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<DiceElement>();
         rde.Initialize(attackingModel.character.sprite, attackingModel.strikeValue, delegate
         {
             if (state != State.FRIENDLY_FIRE)
@@ -267,7 +273,6 @@ public class TPResolutionView : AView
 
                 rde.Initialize(firedModel.character.sprite, friendlyFireCount, delegate
                 {
-                    //? NO DAMAGE AFTER THİS
                     infoText.text = saved ? "You saved!" : firedModel.character.name + " went into panic state!";
                     Utility.Instance.DoActionAfter(1f, () => state = State.CALCULATING_HIT_DONE);
                 }, isEnemy);
@@ -318,7 +323,7 @@ public class TPResolutionView : AView
         infoText.text = (isEnemy ? attackingModel.character.name + " is rolling " : "Roll") + " for damage.";
 
         //damage roll
-        ResolutionDiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
+        DiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<DiceElement>();
         rde.Initialize(attackingModel.character.sprite, rolls, delegate
         {
             state = isDone ? State.IDLE : State.ATTACK_DONE;
@@ -362,7 +367,7 @@ public class TPResolutionView : AView
 
         List<Hit> hitListActive = new List<Hit>();
 
-        ResolutionDiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
+        DiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<DiceElement>();
         rde.Initialize(activePlayer.GetActiveModel().character.sprite, activePlayer.GetActiveModel().strikeValue, delegate
         {
             if (opponentRolled)
@@ -376,7 +381,7 @@ public class TPResolutionView : AView
              hitListActive.Add(new Hit { isCritical = dice[i].GetResult() == 1, value = dice[i].GetResult()});
         }
 
-        ResolutionDiceElement rde2 = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<ResolutionDiceElement>();
+        DiceElement rde2 = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<DiceElement>();
         rde2.Initialize(reactivePlayer.GetActiveModel().character.sprite, reactivePlayer.GetActiveModel().strikeValue, delegate
         {
             if (opponentRolled)
@@ -429,12 +434,32 @@ public class TPResolutionView : AView
         });    
     }
 
+    void Deathblow(Model attackingModel, Model target)
+    {
+        CleanContainer();
+        state = State.DEATHBLOW;
+
+        infoText.text = attackingModel.character.name + " performed a deathblow and " + target.character.name + " died.";
+        target.SetState(Model.State.DEAD);
+        state = State.IDLE;
+
+        /*QuestionElement rqe = Utility.Instance.CreateObject(questionElementPrefab, elementsContainer).GetComponent<QuestionElement>();
+        rqe.Initialize("Are you still in base contact with " + target.character.name + " ?", attackingModel.character.sprite, delegate
+        { // yes
+            Destroy(rqe.gameObject);
+            infoText.text = target.character.name + " died...";
+            target.SetState(Model.State.DEAD);
+            state = State.IDLE;
+        }, delegate
+        { // no
+            infoText.text = "Nothing happened.";
+            state = State.IDLE;
+        });*/
+    }
+
     void CleanContainer()
     {
-        foreach (Transform child in elementsContainer)
-        {
-            Destroy(child.gameObject);
-        }
+        Utility.Instance.CleanUp(elementsContainer);
     }
     struct Hit
     {
@@ -456,5 +481,6 @@ public class TPResolutionView : AView
         CONFRONTING_DONE,
         FRIENDLY_FIRE,
         FRIENDLY_FIRE_DONE,
+        DEATHBLOW,
     }
 }

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4372227283201224948}
   - component: {fileID: 4454564768153982184}
   m_Layer: 0
-  m_Name: ResolutionDiceElement
+  m_Name: DiceElement
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

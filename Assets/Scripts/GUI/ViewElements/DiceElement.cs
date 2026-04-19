@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ResolutionDiceElement : MonoBehaviour
+public class DiceElement : MonoBehaviour
 {
     [SerializeField] GameObject dice20Prefab;
     [SerializeField] PlayerPic playerPic;
