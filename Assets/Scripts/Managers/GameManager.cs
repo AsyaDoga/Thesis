@@ -69,6 +69,7 @@ public class GameManager : MonoBehaviour
                 break;
             case GUIDANCE_SCENE_NO:
                 roundCount = 0;
+                isTutorial = false;
                 try { characterManager = GameObject.Find("CharacterManager").GetComponent<CharacterManager>(); } catch { };
                 try { enemyManager = GameObject.Find("EnemyManager").GetComponent<EnemyManager>(); } catch { };
                 break;

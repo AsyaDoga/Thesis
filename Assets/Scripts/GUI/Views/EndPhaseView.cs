@@ -25,7 +25,7 @@ public class EndPhaseView : AView
         gameManager.roundCount++;
         gameManager.activePlayerIndex = gameManager.activePlayerIndex == 0 ? 1 : 0;
 
-        if (gameManager.roundCount > 5)
+        if (gameManager.roundCount >= 5)
         {
             text.text = "5 rounds are complete, game is over.";
             UIManager.OverrideNextButton(() => SceneManager.LoadScene(0));
