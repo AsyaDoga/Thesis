@@ -138,6 +138,15 @@ public class Player : MonoBehaviour
                party[activeCharacterIndex].state == Model.State.DEAD;
     }
     
+    public bool IsAnyPerforming(Model.PlayerAction action)
+    {
+        bool performing = false;
+        foreach (Model m in party)
+            if (m.action == action)
+                performing = true;
+        return performing;
+    }
+    
     public enum PlayerMovement
     {
         Idle,

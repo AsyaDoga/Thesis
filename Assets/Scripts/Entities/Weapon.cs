@@ -11,13 +11,22 @@ public class Weapon : ScriptableObject
     public WeaponType type;
     [SerializeReference] public Power Power;
     [SerializeReference] public Strike strike;
-    public int Reach;
+    [SerializeReference] public Reach Reach;
     public int Qty;
     public int Weight;
+    public int Accuracy;
 
     public int GetWeaponPower(Player p)
     {
         return Power.Calculate(p.GetActiveModel().character.Toughness);
+    }
+    public int GetAccuracy(Player p, int distance)
+    {
+        int[] reach = Reach.Calculate();
+        int accuracy = p.GetActiveModel().character.Accuracy;
+        return reach.Length <= 1 ? accuracy:
+                                  (distance <= reach[0] ? accuracy : 
+                                                        (distance <= reach[1] ? accuracy - 6 : 100));
     }
 
     public enum WeaponType
@@ -63,4 +72,23 @@ class NumberPower : Power
 {
     public int amount;
     public override int Calculate(int t) { return amount; }
+}
+[Serializable]
+public abstract class Reach
+{    
+    public abstract int[] Calculate();
+}
+
+[Serializable]
+class NormalReach : Reach
+{
+    public int val;
+    public override int[] Calculate() { return new int[] { val }; }
+}
+[Serializable]
+class RangedReach : Reach
+{
+    public int val1;
+    public int val2;
+    public override int[] Calculate() { return new int[] { val1, val2 }; }
 }

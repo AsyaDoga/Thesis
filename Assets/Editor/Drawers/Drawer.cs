@@ -68,7 +68,8 @@ public abstract class Drawer : PropertyDrawer
             })
             .Where(t => !t.IsAbstract && (typeof(EnemyBehaviour).IsAssignableFrom(t)
                                             || typeof(Strike).IsAssignableFrom(t)
-                                            || typeof(Power).IsAssignableFrom(t)))
+                                            || typeof(Power).IsAssignableFrom(t)
+                                            || typeof(Reach).IsAssignableFrom(t)))
             .ToDictionary(t => ObjectNames.NicifyVariableName(t.Name), t => t);
     }
 

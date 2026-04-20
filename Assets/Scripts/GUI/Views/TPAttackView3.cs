@@ -28,7 +28,7 @@ public class TPAttackView3 : ViewWithPic
         UIManager.ActivateNextButton(false);
         UIManager.ActivateBackButton(false);
 
-        text.text = string.Format(text.text, GetCurrentPlayer().GetActiveModel().chosenWeapon.Reach);
+        text.text = string.Format(text.text, GetCurrentPlayer().GetActiveModel().chosenWeapon.Reach.Calculate()[0]);
     }
 
     public override void DoHide()

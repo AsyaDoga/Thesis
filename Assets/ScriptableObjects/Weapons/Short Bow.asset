@@ -14,20 +14,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 1
   Power:
-    rid: 3474504332677480548
+    rid: 3474504460682920102
   strike:
-    rid: 3474504332677480550
-  Reach: 0
+    rid: 3474504460682920101
+  Reach:
+    rid: 3474504460682920079
   Qty: 1
   Weight: 2
+  Accuracy: 0
   references:
     version: 2
     RefIds:
-    - rid: 3474504332677480548
-      type: {class: NumberPower, ns: , asm: Assembly-CSharp}
+    - rid: 3474504460682920079
+      type: {class: RangedReach, ns: , asm: Assembly-CSharp}
+      data:
+        val1: 20
+        val2: 40
+    - rid: 3474504460682920101
+      type: {class: SumStrike, ns: , asm: Assembly-CSharp}
       data:
         amount: 0
-    - rid: 3474504332677480550
-      type: {class: NumberStrike, ns: , asm: Assembly-CSharp}
+    - rid: 3474504460682920102
+      type: {class: SumPower, ns: , asm: Assembly-CSharp}
       data:
         amount: 0

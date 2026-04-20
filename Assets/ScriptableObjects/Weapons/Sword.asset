@@ -17,9 +17,11 @@ MonoBehaviour:
     rid: 2009465782472278088
   strike:
     rid: 3474504332677480553
-  Reach: 1
+  Reach:
+    rid: 3474504460682920074
   Qty: 1
   Weight: 1
+  Accuracy: 0
   references:
     version: 2
     RefIds:
@@ -31,3 +33,7 @@ MonoBehaviour:
       type: {class: SumStrike, ns: , asm: Assembly-CSharp}
       data:
         amount: 0
+    - rid: 3474504460682920074
+      type: {class: NormalReach, ns: , asm: Assembly-CSharp}
+      data:
+        val: 1

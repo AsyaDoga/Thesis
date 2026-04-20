@@ -14668,6 +14668,8 @@ MonoBehaviour:
     type: 3}
   picElementPrefab: {fileID: 4287531985285804547, guid: 25996864fdddcb74293972a98d54e04f,
     type: 3}
+  inputElementPrefab: {fileID: 126474877603983652, guid: ee6f919e191db9c48a33ff6a90c111d4,
+    type: 3}
   elementsContainer: {fileID: 4153443926823661860}
 --- !u!1001 &9147348200690244589
 PrefabInstance:

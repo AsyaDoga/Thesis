@@ -12,6 +12,7 @@ public class TPResolutionView : AView
     [SerializeField] public GameObject diceElementPrefab;
     [SerializeField] public GameObject questionElementPrefab;
     [SerializeField] public GameObject picElementPrefab;
+    [SerializeField] public GameObject inputElementPrefab;
     [SerializeField] public Transform elementsContainer;
 
     State state;
@@ -108,7 +109,8 @@ public class TPResolutionView : AView
                 break;
             case Model.PlayerAction.Dodge:
                 state = State.IDLE;
-                DodgeMovement(player.GetActiveModel());
+                if (!otherPlayer.IsAnyPerforming(Model.PlayerAction.Attack))
+                    DodgeMovement(player.GetActiveModel());
                 break;
             case Model.PlayerAction.Deathblow:
                 Deathblow(player.GetActiveModel(), otherPlayer.party[player.relatedCharacterIndex]);
@@ -215,9 +217,8 @@ public class TPResolutionView : AView
         string attackingName = attackingPlayer.GetActiveModel().character.name;
         string defendingName = defendingPlayer.activeCharacters.Count > 0 ? defendingPlayer.GetActiveModel().character.name : ""; 
 
-        infoText.text = attackingName + " is attacking. " + (isEnemy ? "" : "Roll to decide whether it's successful.");
 
-        List<Hit> hits = CalculateHits(attackingPlayer, isEnemy);
+        List<Hit> hits = CalculateHits(attackingPlayer, isEnemy, defendingPlayer);
 
         Utility.Instance.DoActionWaitUntil(() => state == State.CALCULATING_HIT_DONE,
             delegate
@@ -266,7 +267,7 @@ public class TPResolutionView : AView
     }
 
 
-    List<Hit> CalculateHits(Player player, bool isEnemy)
+    List<Hit> CalculateHits(Player player, bool isEnemy, Player defendingPlayer)
     {
         CleanContainer();
         state = State.CALCULATING_HIT;
@@ -276,56 +277,79 @@ public class TPResolutionView : AView
         List<Hit> hitList = new List<Hit>();
         int friendlyFireCount = 0;
 
-        //attack rolls
-        DiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<DiceElement>();
-        rde.Initialize(attackingModel.character.sprite, attackingModel.strikeValue, delegate
+        InputElement ie = CheckRange(player, defendingPlayer);
+        Utility.Instance.DoActionWaitUntil(() => !ie || ie.IsFilled(), delegate
         {
-            if (state != State.FRIENDLY_FIRE)
-                state = State.CALCULATING_HIT_DONE;
-            else
-            {
-                infoText.text = "You hit an allied model. Roll to save.";
-                Model firedModel = player.party[attackingModel.friendlyFireIndex];
-                bool saved = true;
+            infoText.text = attackingModel.character.name + " is attacking. " + (isEnemy ? "" : "Roll to decide whether it's successful.");
+            if (ie != null) Destroy(ie.gameObject);
 
-                rde.Initialize(firedModel.character.sprite, friendlyFireCount, delegate
+            //attack rolls
+            DiceElement rde = Utility.Instance.CreateObject(diceElementPrefab, elementsContainer).GetComponent<DiceElement>();
+            Debug.Log(attackingModel.strikeValue);
+            rde.Initialize(attackingModel.character.sprite, attackingModel.strikeValue, delegate
+            {
+                if (state != State.FRIENDLY_FIRE)
+                    state = State.CALCULATING_HIT_DONE;
+                else
                 {
-                    infoText.text = saved ? "You saved!" : firedModel.character.name + " went into panic state!";
-                    Utility.Instance.DoActionAfter(1f, () => state = State.CALCULATING_HIT_DONE);
-                }, isEnemy);
-                Dice[] dice = rde.GetDice();
-                foreach(Dice d in dice)
-                {
-                    if (d.GetResult() > firedModel.character.Morale)
+                    infoText.text = "You hit an allied model. Roll to save.";
+                    Model firedModel = player.party[attackingModel.friendlyFireIndex];
+                    bool saved = true;
+
+                    rde.Initialize(firedModel.character.sprite, friendlyFireCount, delegate
                     {
-                        firedModel.SetState(Model.State.PANICKED);
-                        saved = false;
+                        infoText.text = saved ? "You saved!" : firedModel.character.name + " went into panic state!";
+                        Utility.Instance.DoActionAfter(1f, () => state = State.CALCULATING_HIT_DONE);
+                    }, isEnemy);
+                    Dice[] dice = rde.GetDice();
+                    foreach (Dice d in dice)
+                    {
+                        if (d.GetResult() > firedModel.character.Morale)
+                        {
+                            firedModel.SetState(Model.State.PANICKED);
+                            saved = false;
+                        }
                     }
                 }
-            }
-        }, isEnemy);
-        Dice[] dice = rde.GetDice();       
+            }, isEnemy);
+            Dice[] dice = rde.GetDice();
 
-        for (int i = 0; i < dice.Length; i++)
-        {           
-            bool isAttackSuccesful = dice[i].GetResult() <= (player == gameManager.players[gameManager.activePlayerIndex] ? attackingModel.character.Offense : attackingModel.character.Defense);
-            if (dice[i].GetResult() > 16 && 
-                attackingModel.chosenWeapon.type == Weapon.WeaponType.Ranged &&
-                attackingModel.friendlyFireIndex >= 0)
+            for (int i = 0; i < dice.Length; i++)
             {
-                friendlyFireCount++;
-                state = State.FRIENDLY_FIRE;
+                bool isAttackSuccesful = dice[i].GetResult() <= ((attackingModel.chosenWeapon.type == Weapon.WeaponType.Ranged) ?
+                                                                attackingModel.chosenWeapon.GetAccuracy(player, ie.GetValue()) :
+                                                                ((player == gameManager.players[gameManager.activePlayerIndex] ? attackingModel.character.Offense : attackingModel.character.Defense)));
+                if (dice[i].GetResult() > 16 &&
+                    attackingModel.chosenWeapon.type == Weapon.WeaponType.Ranged &&
+                    attackingModel.friendlyFireIndex >= 0)
+                {
+                    friendlyFireCount++;
+                    state = State.FRIENDLY_FIRE;
+                }
+                else if (isAttackSuccesful)
+                {
+                    hitList.Add(new Hit
+                    {
+                        isCritical = dice[i].GetResult() == 1,
+                    });
+                }
+
             }
-            else if (isAttackSuccesful)
-            {
-                hitList.Add(new Hit { 
-                    isCritical = dice[i].GetResult() == 1,
-                });
-            }
-            
-        }
-        
+        });
+           
         return hitList;
+    }
+
+    InputElement CheckRange(Player attackingPlayer, Player attackedPlayer)
+    {
+        if (attackingPlayer.GetActiveModel().chosenWeapon.type == Weapon.WeaponType.Ranged)
+        {
+            InputElement ie = Utility.Instance.CreateObject(inputElementPrefab, elementsContainer).GetComponent<InputElement>();
+            ie.Initialize(attackingPlayer.GetActiveModel().character.sprite, attackedPlayer.GetActiveModel().character.sprite);
+            infoText.text = "What is the distance between the models?";
+            return ie;
+        }
+        return null;
     }
 
     void ApplyDamage(Player attackingPlayer, Player attackedPlayer, int rolls, bool isEnemy = false, bool isDone = true)
