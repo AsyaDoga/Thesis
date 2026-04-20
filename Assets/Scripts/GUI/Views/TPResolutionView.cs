@@ -11,6 +11,7 @@ public class TPResolutionView : AView
     [SerializeField] public TextMeshProUGUI infoText;
     [SerializeField] public GameObject diceElementPrefab;
     [SerializeField] public GameObject questionElementPrefab;
+    [SerializeField] public GameObject picElementPrefab;
     [SerializeField] public Transform elementsContainer;
 
     State state;
@@ -107,7 +108,7 @@ public class TPResolutionView : AView
                 break;
             case Model.PlayerAction.Dodge:
                 state = State.IDLE;
-                infoText.text = "Nothing happened";
+                DodgeMovement(player.GetActiveModel());
                 break;
             case Model.PlayerAction.Deathblow:
                 Deathblow(player.GetActiveModel(), otherPlayer.party[player.relatedCharacterIndex]);
@@ -162,7 +163,8 @@ public class TPResolutionView : AView
                 PerformAttack(otherPlayer, player);
                 break;
             case Model.PlayerAction.Dodge:
-                state = State.IDLE;
+                //state = State.IDLE;
+                DodgeMovement(otherPlayer.GetActiveModel());
                 break;
             case Model.PlayerAction.Assist:
                 state = State.IDLE;
@@ -174,6 +176,7 @@ public class TPResolutionView : AView
     }
     int PerformDodge(Model dodgingModel, bool inLoS, int dodgeCount, bool isEnemy)
     {
+        state = State.DODGING;
         CleanContainer();
         infoText.text = isEnemy ? dodgingModel.character.name + " is performing a dodge." : 
                                 "Roll to perform a dodge.";
@@ -187,6 +190,20 @@ public class TPResolutionView : AView
         if (rde.GetDice()[0].GetResult() <= dodgingModel.character.Agility / (inLoS ? 2 : 1))
             dodgePerformed++;
         return dodgePerformed;
+    }
+    void DodgeMovement(Model dodgingModel)
+    {
+        if (dodgingModel.state == Model.State.DEAD || dodgingModel.state == Model.State.INCAPACITATED)
+        {
+            infoText.text = "Nothing happened";
+            return;
+        }
+        state = State.DODGING;
+        CleanContainer();
+        infoText.text = dodgingModel.character.name + " can move up to " + (dodgingModel.character.Speed / 2) + " inches to any direction.";
+        PicElement pe = Utility.Instance.CreateObject(picElementPrefab, elementsContainer).GetComponent<PicElement>();
+        pe.Initialize(dodgingModel.character.sprite);
+        Utility.Instance.DoActionAfter(0.1f, () => state = State.IDLE);
     }
 
     void PerformAttack(Player attackingPlayer, Player defendingPlayer, bool isDone = true)
@@ -221,7 +238,7 @@ public class TPResolutionView : AView
                     defendingPlayer.GetActiveModel().action == Model.PlayerAction.Dodge)
                 {
                     dodged = PerformDodge(defendingPlayer.GetActiveModel(), inLoS, nonCriticals, isDefendingEnemy);
-                    state = State.DODGING;
+                    
 
                     Utility.Instance.DoActionWaitUntil(() => state == State.DODGING_DONE, delegate
                     {

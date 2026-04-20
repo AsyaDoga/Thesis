@@ -14666,6 +14666,8 @@ MonoBehaviour:
     type: 3}
   questionElementPrefab: {fileID: 126474877603983652, guid: 57f2d14e5a7eb874e8cf9789acf5bb64,
     type: 3}
+  picElementPrefab: {fileID: 4287531985285804547, guid: 25996864fdddcb74293972a98d54e04f,
+    type: 3}
   elementsContainer: {fileID: 4153443926823661860}
 --- !u!1001 &9147348200690244589
 PrefabInstance:
