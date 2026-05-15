@@ -42,7 +42,7 @@ public class GridUI : MonoBehaviour
 
             gp.ScalePiece(new Vector3((piece.sizes.ver_end - piece.sizes.ver_start) * WIDTH_MULTIPLIER, 1f, (piece.sizes.hor_end - piece.sizes.hor_start) * LENGTH_MULTIPLIER));
             gp.SetMaterial(piece.terrain.material);
-            gp.AddUI();
+            gp.AddUI(((TerrainType)piece.terrain.terrainTypes[0]).name);
 
             //Debug.Log(piece.terrain.width + " " + piece.terrain.length);
 

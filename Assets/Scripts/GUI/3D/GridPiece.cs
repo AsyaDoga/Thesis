@@ -10,6 +10,7 @@ public class GridPiece : MonoBehaviour
     public GameObject pieceUIprefab;
 
     private GridPieceUI pieceUI;
+    [SerializeField] GridPop pop;
 
     public void ScalePiece(Vector3 scales)
     {
@@ -17,9 +18,10 @@ public class GridPiece : MonoBehaviour
         piece.transform.localScale = scales * 0.1f;
     }
 
-    public void AddUI()
+    public void AddUI(string name)
     {
         pieceUI = Utility.Instance.CreateObject(pieceUIprefab, transform).GetComponent<GridPieceUI>();
+        pop.Initalize(pieceUI, name);
     }
 
     public void SetMaterial(Material material)
@@ -32,4 +34,6 @@ public class GridPiece : MonoBehaviour
         pieceUI.images[index].enabled = true;
         pieceUI.images[index].sprite = image;
     }
+
+    
 }
